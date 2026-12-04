@@ -6,5 +6,19 @@
  *   SegmentBar  segments=("done"|"current"|"todo")[] accessibilityLabel
  *   TileStrip   columns?=3|4 children=<Tile>     square tiles in a row
  *   Tile        lines variant?="text"|"media"|"on"|"dim" image? onPress? selected?
+ *   Block       picture? text meta? small?       are.na block: a picture, else a text tile
+ *   PictureBlock / TextTile / BlockGauge / BlockCaption   its parts
+ *   BlockGrid   density?="spacious"|"dense" columns? gap? rowGap?   blocks in rows
+ *   BlockStrip  items=[{key,label,picture?}] dim? label?   up to four small blocks
+ *   Rows / ListRow  title meta? side? sideInk? muted? current? onPress children?   filled rows (tap style 1)
+ *   KeyValues   rows=[[label, value]]            a table of fixed values
+ *   Stacked     title meta                       a fixed two-line entry
+ *   Note        children                         a quiet line (empty list, note under a table)
+ *   TextTabs    tabs=[{id,label,count?}] current onChange   text tabs that switch a page (tap style 2)
+ *
+ * The display switch (List / Spacious / Dense) is `@platform/ui/display` (needs react-native-svg).
  */
 export { Card, SectionLabel, SegmentBar, Tile, TileStrip, type Segment, type TileVariant } from "./blocks";
+export { Block, BlockCaption, BlockGauge, BlockGrid, BlockStrip, PictureBlock, TextTile, type GridDensity, type StripItem } from "./blockGrid";
+export { KeyValues, ListRow, Note, Rows, Stacked } from "./rows";
+export { TextTabs, type TextTab } from "./textTabs";

@@ -19,7 +19,7 @@ Still inside Marginalia (`apps/mobile/src`):
 | Where | What | Generic? | Goes to |
 |---|---|---|---|
 | `blocks/Blocks.tsx` | `Block`, `PictureBlock`, `TextTile`, `BlockGrid`, `BlockGauge`, `BlockCaption` | yes (takes plain props; `BlockStrip` takes `PostBlock`, the strip itself is generic) | molecules |
-| `blocks/DisplayButton.tsx`, `display/` | List / Spacious / Dense / Cards icon button and its saved choice | the switch, the icon and a choice store are; the page names (library, topics) are not | molecules (`DisplaySwitch`, `createChoiceStore`) |
+| `blocks/DisplayButton.tsx`, `display/` | List / Spacious / Dense / Cards icon button and its saved choice | the switch, the icon and a persisted store are; the page names (library, topics) are not | `@platform/ui/display` (`DisplaySwitch`), storage (`createPersistedStore`) |
 | `nav/parts.tsx` | `Page`, `Section`, `Rows`, `FilledRow`, `KeyValues`, `TextLink`, `Note`, `Tabs` (text tabs with counts), `Segments`, `Stacked`, `Headline` | yes | molecules (rows, table, text tabs) and layout (page, section) |
 | `nav/Sheet.tsx` | bottom sheet: scrim, title, Close, Escape, pinned area, follow-end, keyboard | yes | layout |
 | `nav/Shell.tsx` | header with breadcrumb ("Topics / Ikebana"), back link, brand, collapsing header, bottom text tab bar with counts, toast | the pieces are (`Header`, `Breadcrumb`, `BackLink`, `TabBar`, `Collapsible`, `Toast`); the shell's own wiring is product | layout |
@@ -47,7 +47,8 @@ new platform without touching its imports, then move its imports when it likes.
 ```
 src/theme      tokens.ts (the only file with visual values), ThemeProvider, hooks, preference, lint rules
 src/atoms      Text (Body, Title, Meta, Excerpt), Button, IconButton, Icon, Chip, Badge, TextField, Toggle, Option, Row, Stack
-src/molecules  Card, Block family, BlockGrid, ListRow / Rows, KeyValues (table), SectionLabel, SegmentBar, TileStrip, TextTabs, DisplaySwitch
+src/molecules  Card, Block family, BlockGrid, BlockStrip, ListRow / Rows, KeyValues (table), Stacked, Note, SectionLabel, SegmentBar, TileStrip, TextTabs
+src/display    DisplaySwitch (separate entry: icons need react-native-svg)
 src/layout     Page, Section, Header + Breadcrumb + BackLink, TabBar, Sheet, Modal, EmptyState, Loading, Toast
 src/forms      useForm, Field, FormScroll (keyboard), SubmitButton, FormError
 ```
@@ -128,8 +129,18 @@ no visual change (web screenshots before and after, pixel compared, plus its e2e
 
 1. Package, theme moved, atoms (incl. `Icon`, `Toggle`, `Badge`, `Option`). Old `@platform/app` paths
    re-export.
-2. Molecules: blocks and grids, rows and tables, text tabs, `DisplaySwitch` with `createChoiceStore`.
+2. Molecules: blocks and grids, rows and tables, text tabs, `DisplaySwitch` with `createPersistedStore`.
 3. Global layout: page, header and breadcrumb, tab bar, sheet, modal, empty / loading, toast.
 4. Forms: `useForm`, fields, `FormScroll` with the keyboard follower.
-5. Copier template (its dependency on `@platform/ui` lands in phase 1): new apps start from a `Page` with a header, tab bar and one
+5. Media (Ian, 2026-12-04: the players are generic enough): a separate entry `@platform/ui/media` with
+   optional peers `expo-audio`, `expo-video`, `react-native-webview`. Generic: the progress parts
+   (`ProgressBar`, `Scrubber`, `Gauge`), the player look's tokens (track, round head, play button, drawn
+   icons), `AudioPlayer` (transport: play/pause, back 15, forward 30, scrubber, times, speed) and
+   `MiniPlayer` dock driven by a player state, the audio engine (`AudioEngine` over expo-audio with
+   lock-screen metadata, plus a fake for tests), `VideoPlayer` (poster, tap to play, controls) over
+   `VideoSurface` (expo-video / HTML video), the player clock (`playerClock`, element and expo bindings,
+   play / pause / completed events) and the YouTube embed. Stays in Marginalia: the podcast shelf, store,
+   downloads and progress events, episode notes, YouTube lesson segments and questions, the player sheet's
+   module link.
+6. Copier template (its dependency on `@platform/ui` lands in phase 1): new apps start from a `Page` with a header, tab bar and one
    form.

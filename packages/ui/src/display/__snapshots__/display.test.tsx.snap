@@ -1,0 +1,1921 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`each mode's icon: dark 1`] = `
+<>
+  <View
+    accessibilityLabel="Display: Spacious. Show as Dense"
+    accessibilityRole="button"
+    accessibilityState={
+      {
+        "busy": undefined,
+        "checked": undefined,
+        "disabled": undefined,
+        "expanded": undefined,
+        "selected": undefined,
+      }
+    }
+    accessibilityValue={
+      {
+        "max": undefined,
+        "min": undefined,
+        "now": undefined,
+        "text": undefined,
+      }
+    }
+    accessible={true}
+    collapsable={false}
+    focusable={true}
+    onBlur={[Function]}
+    onClick={[Function]}
+    onFocus={[Function]}
+    onResponderGrant={[Function]}
+    onResponderMove={[Function]}
+    onResponderRelease={[Function]}
+    onResponderTerminate={[Function]}
+    onResponderTerminationRequest={[Function]}
+    onStartShouldSetResponder={[Function]}
+    style={
+      [
+        {
+          "alignItems": "center",
+          "justifyContent": "center",
+          "minHeight": 44,
+          "minWidth": 44,
+        },
+        false,
+      ]
+    }
+    testID="d-spacious"
+  >
+    <View
+      testID="d-spacious-spacious"
+    >
+      <RNSVGSvgView
+        accessible={false}
+        align="xMidYMid"
+        aria-hidden={true}
+        bbHeight={20}
+        bbWidth={20}
+        focusable={false}
+        height={20}
+        meetOrSlice={0}
+        minX={0}
+        minY={0}
+        pointerEvents="none"
+        style={
+          [
+            {
+              "backgroundColor": "transparent",
+              "borderWidth": 0,
+            },
+            {
+              "flex": 0,
+              "height": 20,
+              "width": 20,
+            },
+          ]
+        }
+        vbHeight={24}
+        vbWidth={24}
+        width={20}
+      >
+        <RNSVGGroup
+          fill={
+            {
+              "payload": 4278190080,
+              "type": 0,
+            }
+          }
+        >
+          <RNSVGRect
+            fill={
+              {
+                "payload": 4293256677,
+                "type": 0,
+              }
+            }
+            height={8}
+            propList={
+              [
+                "fill",
+              ]
+            }
+            width={8}
+            x={3}
+            y={3}
+          />
+          <RNSVGRect
+            fill={
+              {
+                "payload": 4293256677,
+                "type": 0,
+              }
+            }
+            height={8}
+            propList={
+              [
+                "fill",
+              ]
+            }
+            width={8}
+            x={13}
+            y={3}
+          />
+          <RNSVGRect
+            fill={
+              {
+                "payload": 4293256677,
+                "type": 0,
+              }
+            }
+            height={8}
+            propList={
+              [
+                "fill",
+              ]
+            }
+            width={8}
+            x={3}
+            y={13}
+          />
+          <RNSVGRect
+            fill={
+              {
+                "payload": 4293256677,
+                "type": 0,
+              }
+            }
+            height={8}
+            propList={
+              [
+                "fill",
+              ]
+            }
+            width={8}
+            x={13}
+            y={13}
+          />
+        </RNSVGGroup>
+      </RNSVGSvgView>
+    </View>
+  </View>
+  <View
+    accessibilityLabel="Display: Dense. Show as List"
+    accessibilityRole="button"
+    accessibilityState={
+      {
+        "busy": undefined,
+        "checked": undefined,
+        "disabled": undefined,
+        "expanded": undefined,
+        "selected": undefined,
+      }
+    }
+    accessibilityValue={
+      {
+        "max": undefined,
+        "min": undefined,
+        "now": undefined,
+        "text": undefined,
+      }
+    }
+    accessible={true}
+    collapsable={false}
+    focusable={true}
+    onBlur={[Function]}
+    onClick={[Function]}
+    onFocus={[Function]}
+    onResponderGrant={[Function]}
+    onResponderMove={[Function]}
+    onResponderRelease={[Function]}
+    onResponderTerminate={[Function]}
+    onResponderTerminationRequest={[Function]}
+    onStartShouldSetResponder={[Function]}
+    style={
+      [
+        {
+          "alignItems": "center",
+          "justifyContent": "center",
+          "minHeight": 44,
+          "minWidth": 44,
+        },
+        false,
+      ]
+    }
+    testID="d-dense"
+  >
+    <View
+      testID="d-dense-dense"
+    >
+      <RNSVGSvgView
+        accessible={false}
+        align="xMidYMid"
+        aria-hidden={true}
+        bbHeight={20}
+        bbWidth={20}
+        focusable={false}
+        height={20}
+        meetOrSlice={0}
+        minX={0}
+        minY={0}
+        pointerEvents="none"
+        style={
+          [
+            {
+              "backgroundColor": "transparent",
+              "borderWidth": 0,
+            },
+            {
+              "flex": 0,
+              "height": 20,
+              "width": 20,
+            },
+          ]
+        }
+        vbHeight={24}
+        vbWidth={24}
+        width={20}
+      >
+        <RNSVGGroup
+          fill={
+            {
+              "payload": 4278190080,
+              "type": 0,
+            }
+          }
+        >
+          <RNSVGRect
+            fill={
+              {
+                "payload": 4293256677,
+                "type": 0,
+              }
+            }
+            height={5}
+            propList={
+              [
+                "fill",
+              ]
+            }
+            width={5}
+            x={3}
+            y={3}
+          />
+          <RNSVGRect
+            fill={
+              {
+                "payload": 4293256677,
+                "type": 0,
+              }
+            }
+            height={5}
+            propList={
+              [
+                "fill",
+              ]
+            }
+            width={5}
+            x={10}
+            y={3}
+          />
+          <RNSVGRect
+            fill={
+              {
+                "payload": 4293256677,
+                "type": 0,
+              }
+            }
+            height={5}
+            propList={
+              [
+                "fill",
+              ]
+            }
+            width={5}
+            x={17}
+            y={3}
+          />
+          <RNSVGRect
+            fill={
+              {
+                "payload": 4293256677,
+                "type": 0,
+              }
+            }
+            height={5}
+            propList={
+              [
+                "fill",
+              ]
+            }
+            width={5}
+            x={3}
+            y={10}
+          />
+          <RNSVGRect
+            fill={
+              {
+                "payload": 4293256677,
+                "type": 0,
+              }
+            }
+            height={5}
+            propList={
+              [
+                "fill",
+              ]
+            }
+            width={5}
+            x={10}
+            y={10}
+          />
+          <RNSVGRect
+            fill={
+              {
+                "payload": 4293256677,
+                "type": 0,
+              }
+            }
+            height={5}
+            propList={
+              [
+                "fill",
+              ]
+            }
+            width={5}
+            x={17}
+            y={10}
+          />
+          <RNSVGRect
+            fill={
+              {
+                "payload": 4293256677,
+                "type": 0,
+              }
+            }
+            height={5}
+            propList={
+              [
+                "fill",
+              ]
+            }
+            width={5}
+            x={3}
+            y={17}
+          />
+          <RNSVGRect
+            fill={
+              {
+                "payload": 4293256677,
+                "type": 0,
+              }
+            }
+            height={5}
+            propList={
+              [
+                "fill",
+              ]
+            }
+            width={5}
+            x={10}
+            y={17}
+          />
+          <RNSVGRect
+            fill={
+              {
+                "payload": 4293256677,
+                "type": 0,
+              }
+            }
+            height={5}
+            propList={
+              [
+                "fill",
+              ]
+            }
+            width={5}
+            x={17}
+            y={17}
+          />
+        </RNSVGGroup>
+      </RNSVGSvgView>
+    </View>
+  </View>
+  <View
+    accessibilityLabel="Display: List. Show as Cards"
+    accessibilityRole="button"
+    accessibilityState={
+      {
+        "busy": undefined,
+        "checked": undefined,
+        "disabled": undefined,
+        "expanded": undefined,
+        "selected": undefined,
+      }
+    }
+    accessibilityValue={
+      {
+        "max": undefined,
+        "min": undefined,
+        "now": undefined,
+        "text": undefined,
+      }
+    }
+    accessible={true}
+    collapsable={false}
+    focusable={true}
+    onBlur={[Function]}
+    onClick={[Function]}
+    onFocus={[Function]}
+    onResponderGrant={[Function]}
+    onResponderMove={[Function]}
+    onResponderRelease={[Function]}
+    onResponderTerminate={[Function]}
+    onResponderTerminationRequest={[Function]}
+    onStartShouldSetResponder={[Function]}
+    style={
+      [
+        {
+          "alignItems": "center",
+          "justifyContent": "center",
+          "minHeight": 44,
+          "minWidth": 44,
+        },
+        false,
+      ]
+    }
+    testID="d-list"
+  >
+    <View
+      testID="d-list-list"
+    >
+      <RNSVGSvgView
+        accessible={false}
+        align="xMidYMid"
+        aria-hidden={true}
+        bbHeight={20}
+        bbWidth={20}
+        focusable={false}
+        height={20}
+        meetOrSlice={0}
+        minX={0}
+        minY={0}
+        pointerEvents="none"
+        style={
+          [
+            {
+              "backgroundColor": "transparent",
+              "borderWidth": 0,
+            },
+            {
+              "flex": 0,
+              "height": 20,
+              "width": 20,
+            },
+          ]
+        }
+        vbHeight={24}
+        vbWidth={24}
+        width={20}
+      >
+        <RNSVGGroup
+          fill={
+            {
+              "payload": 4278190080,
+              "type": 0,
+            }
+          }
+        >
+          <RNSVGPath
+            d="M3 5 H21 M3 12 H21 M3 19 H21"
+            fill={
+              {
+                "payload": 4278190080,
+                "type": 0,
+              }
+            }
+            propList={
+              [
+                "stroke",
+                "strokeWidth",
+                "strokeLinecap",
+              ]
+            }
+            stroke={
+              {
+                "payload": 4293256677,
+                "type": 0,
+              }
+            }
+            strokeLinecap={2}
+            strokeWidth={2}
+          />
+        </RNSVGGroup>
+      </RNSVGSvgView>
+    </View>
+  </View>
+  <View
+    accessibilityLabel="Display: Cards. Show as Spacious"
+    accessibilityRole="button"
+    accessibilityState={
+      {
+        "busy": undefined,
+        "checked": undefined,
+        "disabled": undefined,
+        "expanded": undefined,
+        "selected": undefined,
+      }
+    }
+    accessibilityValue={
+      {
+        "max": undefined,
+        "min": undefined,
+        "now": undefined,
+        "text": undefined,
+      }
+    }
+    accessible={true}
+    collapsable={false}
+    focusable={true}
+    onBlur={[Function]}
+    onClick={[Function]}
+    onFocus={[Function]}
+    onResponderGrant={[Function]}
+    onResponderMove={[Function]}
+    onResponderRelease={[Function]}
+    onResponderTerminate={[Function]}
+    onResponderTerminationRequest={[Function]}
+    onStartShouldSetResponder={[Function]}
+    style={
+      [
+        {
+          "alignItems": "center",
+          "justifyContent": "center",
+          "minHeight": 44,
+          "minWidth": 44,
+        },
+        false,
+      ]
+    }
+    testID="d-cards"
+  >
+    <View
+      testID="d-cards-cards"
+    >
+      <RNSVGSvgView
+        accessible={false}
+        align="xMidYMid"
+        aria-hidden={true}
+        bbHeight={20}
+        bbWidth={20}
+        focusable={false}
+        height={20}
+        meetOrSlice={0}
+        minX={0}
+        minY={0}
+        pointerEvents="none"
+        style={
+          [
+            {
+              "backgroundColor": "transparent",
+              "borderWidth": 0,
+            },
+            {
+              "flex": 0,
+              "height": 20,
+              "width": 20,
+            },
+          ]
+        }
+        vbHeight={24}
+        vbWidth={24}
+        width={20}
+      >
+        <RNSVGGroup
+          fill={
+            {
+              "payload": 4278190080,
+              "type": 0,
+            }
+          }
+        >
+          <RNSVGRect
+            fill={
+              {
+                "payload": 4293256677,
+                "type": 0,
+              }
+            }
+            height={8}
+            propList={
+              [
+                "fill",
+              ]
+            }
+            width={18}
+            x={3}
+            y={3}
+          />
+          <RNSVGRect
+            fill={
+              {
+                "payload": 4293256677,
+                "type": 0,
+              }
+            }
+            height={8}
+            propList={
+              [
+                "fill",
+              ]
+            }
+            width={18}
+            x={3}
+            y={13}
+          />
+        </RNSVGGroup>
+      </RNSVGSvgView>
+    </View>
+  </View>
+</>
+`;
+
+exports[`each mode's icon: light 1`] = `
+<>
+  <View
+    accessibilityLabel="Display: Spacious. Show as Dense"
+    accessibilityRole="button"
+    accessibilityState={
+      {
+        "busy": undefined,
+        "checked": undefined,
+        "disabled": undefined,
+        "expanded": undefined,
+        "selected": undefined,
+      }
+    }
+    accessibilityValue={
+      {
+        "max": undefined,
+        "min": undefined,
+        "now": undefined,
+        "text": undefined,
+      }
+    }
+    accessible={true}
+    collapsable={false}
+    focusable={true}
+    onBlur={[Function]}
+    onClick={[Function]}
+    onFocus={[Function]}
+    onResponderGrant={[Function]}
+    onResponderMove={[Function]}
+    onResponderRelease={[Function]}
+    onResponderTerminate={[Function]}
+    onResponderTerminationRequest={[Function]}
+    onStartShouldSetResponder={[Function]}
+    style={
+      [
+        {
+          "alignItems": "center",
+          "justifyContent": "center",
+          "minHeight": 44,
+          "minWidth": 44,
+        },
+        false,
+      ]
+    }
+    testID="d-spacious"
+  >
+    <View
+      testID="d-spacious-spacious"
+    >
+      <RNSVGSvgView
+        accessible={false}
+        align="xMidYMid"
+        aria-hidden={true}
+        bbHeight={20}
+        bbWidth={20}
+        focusable={false}
+        height={20}
+        meetOrSlice={0}
+        minX={0}
+        minY={0}
+        pointerEvents="none"
+        style={
+          [
+            {
+              "backgroundColor": "transparent",
+              "borderWidth": 0,
+            },
+            {
+              "flex": 0,
+              "height": 20,
+              "width": 20,
+            },
+          ]
+        }
+        vbHeight={24}
+        vbWidth={24}
+        width={20}
+      >
+        <RNSVGGroup
+          fill={
+            {
+              "payload": 4278190080,
+              "type": 0,
+            }
+          }
+        >
+          <RNSVGRect
+            fill={
+              {
+                "payload": 4281545523,
+                "type": 0,
+              }
+            }
+            height={8}
+            propList={
+              [
+                "fill",
+              ]
+            }
+            width={8}
+            x={3}
+            y={3}
+          />
+          <RNSVGRect
+            fill={
+              {
+                "payload": 4281545523,
+                "type": 0,
+              }
+            }
+            height={8}
+            propList={
+              [
+                "fill",
+              ]
+            }
+            width={8}
+            x={13}
+            y={3}
+          />
+          <RNSVGRect
+            fill={
+              {
+                "payload": 4281545523,
+                "type": 0,
+              }
+            }
+            height={8}
+            propList={
+              [
+                "fill",
+              ]
+            }
+            width={8}
+            x={3}
+            y={13}
+          />
+          <RNSVGRect
+            fill={
+              {
+                "payload": 4281545523,
+                "type": 0,
+              }
+            }
+            height={8}
+            propList={
+              [
+                "fill",
+              ]
+            }
+            width={8}
+            x={13}
+            y={13}
+          />
+        </RNSVGGroup>
+      </RNSVGSvgView>
+    </View>
+  </View>
+  <View
+    accessibilityLabel="Display: Dense. Show as List"
+    accessibilityRole="button"
+    accessibilityState={
+      {
+        "busy": undefined,
+        "checked": undefined,
+        "disabled": undefined,
+        "expanded": undefined,
+        "selected": undefined,
+      }
+    }
+    accessibilityValue={
+      {
+        "max": undefined,
+        "min": undefined,
+        "now": undefined,
+        "text": undefined,
+      }
+    }
+    accessible={true}
+    collapsable={false}
+    focusable={true}
+    onBlur={[Function]}
+    onClick={[Function]}
+    onFocus={[Function]}
+    onResponderGrant={[Function]}
+    onResponderMove={[Function]}
+    onResponderRelease={[Function]}
+    onResponderTerminate={[Function]}
+    onResponderTerminationRequest={[Function]}
+    onStartShouldSetResponder={[Function]}
+    style={
+      [
+        {
+          "alignItems": "center",
+          "justifyContent": "center",
+          "minHeight": 44,
+          "minWidth": 44,
+        },
+        false,
+      ]
+    }
+    testID="d-dense"
+  >
+    <View
+      testID="d-dense-dense"
+    >
+      <RNSVGSvgView
+        accessible={false}
+        align="xMidYMid"
+        aria-hidden={true}
+        bbHeight={20}
+        bbWidth={20}
+        focusable={false}
+        height={20}
+        meetOrSlice={0}
+        minX={0}
+        minY={0}
+        pointerEvents="none"
+        style={
+          [
+            {
+              "backgroundColor": "transparent",
+              "borderWidth": 0,
+            },
+            {
+              "flex": 0,
+              "height": 20,
+              "width": 20,
+            },
+          ]
+        }
+        vbHeight={24}
+        vbWidth={24}
+        width={20}
+      >
+        <RNSVGGroup
+          fill={
+            {
+              "payload": 4278190080,
+              "type": 0,
+            }
+          }
+        >
+          <RNSVGRect
+            fill={
+              {
+                "payload": 4281545523,
+                "type": 0,
+              }
+            }
+            height={5}
+            propList={
+              [
+                "fill",
+              ]
+            }
+            width={5}
+            x={3}
+            y={3}
+          />
+          <RNSVGRect
+            fill={
+              {
+                "payload": 4281545523,
+                "type": 0,
+              }
+            }
+            height={5}
+            propList={
+              [
+                "fill",
+              ]
+            }
+            width={5}
+            x={10}
+            y={3}
+          />
+          <RNSVGRect
+            fill={
+              {
+                "payload": 4281545523,
+                "type": 0,
+              }
+            }
+            height={5}
+            propList={
+              [
+                "fill",
+              ]
+            }
+            width={5}
+            x={17}
+            y={3}
+          />
+          <RNSVGRect
+            fill={
+              {
+                "payload": 4281545523,
+                "type": 0,
+              }
+            }
+            height={5}
+            propList={
+              [
+                "fill",
+              ]
+            }
+            width={5}
+            x={3}
+            y={10}
+          />
+          <RNSVGRect
+            fill={
+              {
+                "payload": 4281545523,
+                "type": 0,
+              }
+            }
+            height={5}
+            propList={
+              [
+                "fill",
+              ]
+            }
+            width={5}
+            x={10}
+            y={10}
+          />
+          <RNSVGRect
+            fill={
+              {
+                "payload": 4281545523,
+                "type": 0,
+              }
+            }
+            height={5}
+            propList={
+              [
+                "fill",
+              ]
+            }
+            width={5}
+            x={17}
+            y={10}
+          />
+          <RNSVGRect
+            fill={
+              {
+                "payload": 4281545523,
+                "type": 0,
+              }
+            }
+            height={5}
+            propList={
+              [
+                "fill",
+              ]
+            }
+            width={5}
+            x={3}
+            y={17}
+          />
+          <RNSVGRect
+            fill={
+              {
+                "payload": 4281545523,
+                "type": 0,
+              }
+            }
+            height={5}
+            propList={
+              [
+                "fill",
+              ]
+            }
+            width={5}
+            x={10}
+            y={17}
+          />
+          <RNSVGRect
+            fill={
+              {
+                "payload": 4281545523,
+                "type": 0,
+              }
+            }
+            height={5}
+            propList={
+              [
+                "fill",
+              ]
+            }
+            width={5}
+            x={17}
+            y={17}
+          />
+        </RNSVGGroup>
+      </RNSVGSvgView>
+    </View>
+  </View>
+  <View
+    accessibilityLabel="Display: List. Show as Cards"
+    accessibilityRole="button"
+    accessibilityState={
+      {
+        "busy": undefined,
+        "checked": undefined,
+        "disabled": undefined,
+        "expanded": undefined,
+        "selected": undefined,
+      }
+    }
+    accessibilityValue={
+      {
+        "max": undefined,
+        "min": undefined,
+        "now": undefined,
+        "text": undefined,
+      }
+    }
+    accessible={true}
+    collapsable={false}
+    focusable={true}
+    onBlur={[Function]}
+    onClick={[Function]}
+    onFocus={[Function]}
+    onResponderGrant={[Function]}
+    onResponderMove={[Function]}
+    onResponderRelease={[Function]}
+    onResponderTerminate={[Function]}
+    onResponderTerminationRequest={[Function]}
+    onStartShouldSetResponder={[Function]}
+    style={
+      [
+        {
+          "alignItems": "center",
+          "justifyContent": "center",
+          "minHeight": 44,
+          "minWidth": 44,
+        },
+        false,
+      ]
+    }
+    testID="d-list"
+  >
+    <View
+      testID="d-list-list"
+    >
+      <RNSVGSvgView
+        accessible={false}
+        align="xMidYMid"
+        aria-hidden={true}
+        bbHeight={20}
+        bbWidth={20}
+        focusable={false}
+        height={20}
+        meetOrSlice={0}
+        minX={0}
+        minY={0}
+        pointerEvents="none"
+        style={
+          [
+            {
+              "backgroundColor": "transparent",
+              "borderWidth": 0,
+            },
+            {
+              "flex": 0,
+              "height": 20,
+              "width": 20,
+            },
+          ]
+        }
+        vbHeight={24}
+        vbWidth={24}
+        width={20}
+      >
+        <RNSVGGroup
+          fill={
+            {
+              "payload": 4278190080,
+              "type": 0,
+            }
+          }
+        >
+          <RNSVGPath
+            d="M3 5 H21 M3 12 H21 M3 19 H21"
+            fill={
+              {
+                "payload": 4278190080,
+                "type": 0,
+              }
+            }
+            propList={
+              [
+                "stroke",
+                "strokeWidth",
+                "strokeLinecap",
+              ]
+            }
+            stroke={
+              {
+                "payload": 4281545523,
+                "type": 0,
+              }
+            }
+            strokeLinecap={2}
+            strokeWidth={2}
+          />
+        </RNSVGGroup>
+      </RNSVGSvgView>
+    </View>
+  </View>
+  <View
+    accessibilityLabel="Display: Cards. Show as Spacious"
+    accessibilityRole="button"
+    accessibilityState={
+      {
+        "busy": undefined,
+        "checked": undefined,
+        "disabled": undefined,
+        "expanded": undefined,
+        "selected": undefined,
+      }
+    }
+    accessibilityValue={
+      {
+        "max": undefined,
+        "min": undefined,
+        "now": undefined,
+        "text": undefined,
+      }
+    }
+    accessible={true}
+    collapsable={false}
+    focusable={true}
+    onBlur={[Function]}
+    onClick={[Function]}
+    onFocus={[Function]}
+    onResponderGrant={[Function]}
+    onResponderMove={[Function]}
+    onResponderRelease={[Function]}
+    onResponderTerminate={[Function]}
+    onResponderTerminationRequest={[Function]}
+    onStartShouldSetResponder={[Function]}
+    style={
+      [
+        {
+          "alignItems": "center",
+          "justifyContent": "center",
+          "minHeight": 44,
+          "minWidth": 44,
+        },
+        false,
+      ]
+    }
+    testID="d-cards"
+  >
+    <View
+      testID="d-cards-cards"
+    >
+      <RNSVGSvgView
+        accessible={false}
+        align="xMidYMid"
+        aria-hidden={true}
+        bbHeight={20}
+        bbWidth={20}
+        focusable={false}
+        height={20}
+        meetOrSlice={0}
+        minX={0}
+        minY={0}
+        pointerEvents="none"
+        style={
+          [
+            {
+              "backgroundColor": "transparent",
+              "borderWidth": 0,
+            },
+            {
+              "flex": 0,
+              "height": 20,
+              "width": 20,
+            },
+          ]
+        }
+        vbHeight={24}
+        vbWidth={24}
+        width={20}
+      >
+        <RNSVGGroup
+          fill={
+            {
+              "payload": 4278190080,
+              "type": 0,
+            }
+          }
+        >
+          <RNSVGRect
+            fill={
+              {
+                "payload": 4281545523,
+                "type": 0,
+              }
+            }
+            height={8}
+            propList={
+              [
+                "fill",
+              ]
+            }
+            width={18}
+            x={3}
+            y={3}
+          />
+          <RNSVGRect
+            fill={
+              {
+                "payload": 4281545523,
+                "type": 0,
+              }
+            }
+            height={8}
+            propList={
+              [
+                "fill",
+              ]
+            }
+            width={18}
+            x={3}
+            y={13}
+          />
+        </RNSVGGroup>
+      </RNSVGSvgView>
+    </View>
+  </View>
+</>
+`;
+
+exports[`each mode's icon: turn (light) 1`] = `
+<>
+  <View
+    accessibilityLabel="Display: Spacious. Show as Dense"
+    accessibilityRole="button"
+    accessibilityState={
+      {
+        "busy": undefined,
+        "checked": undefined,
+        "disabled": undefined,
+        "expanded": undefined,
+        "selected": undefined,
+      }
+    }
+    accessibilityValue={
+      {
+        "max": undefined,
+        "min": undefined,
+        "now": undefined,
+        "text": undefined,
+      }
+    }
+    accessible={true}
+    collapsable={false}
+    focusable={true}
+    onBlur={[Function]}
+    onClick={[Function]}
+    onFocus={[Function]}
+    onResponderGrant={[Function]}
+    onResponderMove={[Function]}
+    onResponderRelease={[Function]}
+    onResponderTerminate={[Function]}
+    onResponderTerminationRequest={[Function]}
+    onStartShouldSetResponder={[Function]}
+    style={
+      [
+        {
+          "alignItems": "center",
+          "justifyContent": "center",
+          "minHeight": 44,
+          "minWidth": 44,
+        },
+        false,
+      ]
+    }
+    testID="d-spacious"
+  >
+    <View
+      testID="d-spacious-spacious"
+    >
+      <RNSVGSvgView
+        accessible={false}
+        align="xMidYMid"
+        aria-hidden={true}
+        bbHeight={20}
+        bbWidth={20}
+        focusable={false}
+        height={20}
+        meetOrSlice={0}
+        minX={0}
+        minY={0}
+        pointerEvents="none"
+        style={
+          [
+            {
+              "backgroundColor": "transparent",
+              "borderWidth": 0,
+            },
+            {
+              "flex": 0,
+              "height": 20,
+              "width": 20,
+            },
+          ]
+        }
+        vbHeight={24}
+        vbWidth={24}
+        width={20}
+      >
+        <RNSVGGroup
+          fill={
+            {
+              "payload": 4278190080,
+              "type": 0,
+            }
+          }
+        >
+          <RNSVGRect
+            fill={
+              {
+                "payload": 4293256677,
+                "type": 0,
+              }
+            }
+            height={8}
+            propList={
+              [
+                "fill",
+              ]
+            }
+            width={8}
+            x={3}
+            y={3}
+          />
+          <RNSVGRect
+            fill={
+              {
+                "payload": 4293256677,
+                "type": 0,
+              }
+            }
+            height={8}
+            propList={
+              [
+                "fill",
+              ]
+            }
+            width={8}
+            x={13}
+            y={3}
+          />
+          <RNSVGRect
+            fill={
+              {
+                "payload": 4293256677,
+                "type": 0,
+              }
+            }
+            height={8}
+            propList={
+              [
+                "fill",
+              ]
+            }
+            width={8}
+            x={3}
+            y={13}
+          />
+          <RNSVGRect
+            fill={
+              {
+                "payload": 4293256677,
+                "type": 0,
+              }
+            }
+            height={8}
+            propList={
+              [
+                "fill",
+              ]
+            }
+            width={8}
+            x={13}
+            y={13}
+          />
+        </RNSVGGroup>
+      </RNSVGSvgView>
+    </View>
+  </View>
+  <View
+    accessibilityLabel="Display: Dense. Show as List"
+    accessibilityRole="button"
+    accessibilityState={
+      {
+        "busy": undefined,
+        "checked": undefined,
+        "disabled": undefined,
+        "expanded": undefined,
+        "selected": undefined,
+      }
+    }
+    accessibilityValue={
+      {
+        "max": undefined,
+        "min": undefined,
+        "now": undefined,
+        "text": undefined,
+      }
+    }
+    accessible={true}
+    collapsable={false}
+    focusable={true}
+    onBlur={[Function]}
+    onClick={[Function]}
+    onFocus={[Function]}
+    onResponderGrant={[Function]}
+    onResponderMove={[Function]}
+    onResponderRelease={[Function]}
+    onResponderTerminate={[Function]}
+    onResponderTerminationRequest={[Function]}
+    onStartShouldSetResponder={[Function]}
+    style={
+      [
+        {
+          "alignItems": "center",
+          "justifyContent": "center",
+          "minHeight": 44,
+          "minWidth": 44,
+        },
+        false,
+      ]
+    }
+    testID="d-dense"
+  >
+    <View
+      testID="d-dense-dense"
+    >
+      <RNSVGSvgView
+        accessible={false}
+        align="xMidYMid"
+        aria-hidden={true}
+        bbHeight={20}
+        bbWidth={20}
+        focusable={false}
+        height={20}
+        meetOrSlice={0}
+        minX={0}
+        minY={0}
+        pointerEvents="none"
+        style={
+          [
+            {
+              "backgroundColor": "transparent",
+              "borderWidth": 0,
+            },
+            {
+              "flex": 0,
+              "height": 20,
+              "width": 20,
+            },
+          ]
+        }
+        vbHeight={24}
+        vbWidth={24}
+        width={20}
+      >
+        <RNSVGGroup
+          fill={
+            {
+              "payload": 4278190080,
+              "type": 0,
+            }
+          }
+        >
+          <RNSVGRect
+            fill={
+              {
+                "payload": 4293256677,
+                "type": 0,
+              }
+            }
+            height={5}
+            propList={
+              [
+                "fill",
+              ]
+            }
+            width={5}
+            x={3}
+            y={3}
+          />
+          <RNSVGRect
+            fill={
+              {
+                "payload": 4293256677,
+                "type": 0,
+              }
+            }
+            height={5}
+            propList={
+              [
+                "fill",
+              ]
+            }
+            width={5}
+            x={10}
+            y={3}
+          />
+          <RNSVGRect
+            fill={
+              {
+                "payload": 4293256677,
+                "type": 0,
+              }
+            }
+            height={5}
+            propList={
+              [
+                "fill",
+              ]
+            }
+            width={5}
+            x={17}
+            y={3}
+          />
+          <RNSVGRect
+            fill={
+              {
+                "payload": 4293256677,
+                "type": 0,
+              }
+            }
+            height={5}
+            propList={
+              [
+                "fill",
+              ]
+            }
+            width={5}
+            x={3}
+            y={10}
+          />
+          <RNSVGRect
+            fill={
+              {
+                "payload": 4293256677,
+                "type": 0,
+              }
+            }
+            height={5}
+            propList={
+              [
+                "fill",
+              ]
+            }
+            width={5}
+            x={10}
+            y={10}
+          />
+          <RNSVGRect
+            fill={
+              {
+                "payload": 4293256677,
+                "type": 0,
+              }
+            }
+            height={5}
+            propList={
+              [
+                "fill",
+              ]
+            }
+            width={5}
+            x={17}
+            y={10}
+          />
+          <RNSVGRect
+            fill={
+              {
+                "payload": 4293256677,
+                "type": 0,
+              }
+            }
+            height={5}
+            propList={
+              [
+                "fill",
+              ]
+            }
+            width={5}
+            x={3}
+            y={17}
+          />
+          <RNSVGRect
+            fill={
+              {
+                "payload": 4293256677,
+                "type": 0,
+              }
+            }
+            height={5}
+            propList={
+              [
+                "fill",
+              ]
+            }
+            width={5}
+            x={10}
+            y={17}
+          />
+          <RNSVGRect
+            fill={
+              {
+                "payload": 4293256677,
+                "type": 0,
+              }
+            }
+            height={5}
+            propList={
+              [
+                "fill",
+              ]
+            }
+            width={5}
+            x={17}
+            y={17}
+          />
+        </RNSVGGroup>
+      </RNSVGSvgView>
+    </View>
+  </View>
+  <View
+    accessibilityLabel="Display: List. Show as Cards"
+    accessibilityRole="button"
+    accessibilityState={
+      {
+        "busy": undefined,
+        "checked": undefined,
+        "disabled": undefined,
+        "expanded": undefined,
+        "selected": undefined,
+      }
+    }
+    accessibilityValue={
+      {
+        "max": undefined,
+        "min": undefined,
+        "now": undefined,
+        "text": undefined,
+      }
+    }
+    accessible={true}
+    collapsable={false}
+    focusable={true}
+    onBlur={[Function]}
+    onClick={[Function]}
+    onFocus={[Function]}
+    onResponderGrant={[Function]}
+    onResponderMove={[Function]}
+    onResponderRelease={[Function]}
+    onResponderTerminate={[Function]}
+    onResponderTerminationRequest={[Function]}
+    onStartShouldSetResponder={[Function]}
+    style={
+      [
+        {
+          "alignItems": "center",
+          "justifyContent": "center",
+          "minHeight": 44,
+          "minWidth": 44,
+        },
+        false,
+      ]
+    }
+    testID="d-list"
+  >
+    <View
+      testID="d-list-list"
+    >
+      <RNSVGSvgView
+        accessible={false}
+        align="xMidYMid"
+        aria-hidden={true}
+        bbHeight={20}
+        bbWidth={20}
+        focusable={false}
+        height={20}
+        meetOrSlice={0}
+        minX={0}
+        minY={0}
+        pointerEvents="none"
+        style={
+          [
+            {
+              "backgroundColor": "transparent",
+              "borderWidth": 0,
+            },
+            {
+              "flex": 0,
+              "height": 20,
+              "width": 20,
+            },
+          ]
+        }
+        vbHeight={24}
+        vbWidth={24}
+        width={20}
+      >
+        <RNSVGGroup
+          fill={
+            {
+              "payload": 4278190080,
+              "type": 0,
+            }
+          }
+        >
+          <RNSVGPath
+            d="M3 5 H21 M3 12 H21 M3 19 H21"
+            fill={
+              {
+                "payload": 4278190080,
+                "type": 0,
+              }
+            }
+            propList={
+              [
+                "stroke",
+                "strokeWidth",
+                "strokeLinecap",
+              ]
+            }
+            stroke={
+              {
+                "payload": 4293256677,
+                "type": 0,
+              }
+            }
+            strokeLinecap={2}
+            strokeWidth={2}
+          />
+        </RNSVGGroup>
+      </RNSVGSvgView>
+    </View>
+  </View>
+  <View
+    accessibilityLabel="Display: Cards. Show as Spacious"
+    accessibilityRole="button"
+    accessibilityState={
+      {
+        "busy": undefined,
+        "checked": undefined,
+        "disabled": undefined,
+        "expanded": undefined,
+        "selected": undefined,
+      }
+    }
+    accessibilityValue={
+      {
+        "max": undefined,
+        "min": undefined,
+        "now": undefined,
+        "text": undefined,
+      }
+    }
+    accessible={true}
+    collapsable={false}
+    focusable={true}
+    onBlur={[Function]}
+    onClick={[Function]}
+    onFocus={[Function]}
+    onResponderGrant={[Function]}
+    onResponderMove={[Function]}
+    onResponderRelease={[Function]}
+    onResponderTerminate={[Function]}
+    onResponderTerminationRequest={[Function]}
+    onStartShouldSetResponder={[Function]}
+    style={
+      [
+        {
+          "alignItems": "center",
+          "justifyContent": "center",
+          "minHeight": 44,
+          "minWidth": 44,
+        },
+        false,
+      ]
+    }
+    testID="d-cards"
+  >
+    <View
+      testID="d-cards-cards"
+    >
+      <RNSVGSvgView
+        accessible={false}
+        align="xMidYMid"
+        aria-hidden={true}
+        bbHeight={20}
+        bbWidth={20}
+        focusable={false}
+        height={20}
+        meetOrSlice={0}
+        minX={0}
+        minY={0}
+        pointerEvents="none"
+        style={
+          [
+            {
+              "backgroundColor": "transparent",
+              "borderWidth": 0,
+            },
+            {
+              "flex": 0,
+              "height": 20,
+              "width": 20,
+            },
+          ]
+        }
+        vbHeight={24}
+        vbWidth={24}
+        width={20}
+      >
+        <RNSVGGroup
+          fill={
+            {
+              "payload": 4278190080,
+              "type": 0,
+            }
+          }
+        >
+          <RNSVGRect
+            fill={
+              {
+                "payload": 4293256677,
+                "type": 0,
+              }
+            }
+            height={8}
+            propList={
+              [
+                "fill",
+              ]
+            }
+            width={18}
+            x={3}
+            y={3}
+          />
+          <RNSVGRect
+            fill={
+              {
+                "payload": 4293256677,
+                "type": 0,
+              }
+            }
+            height={8}
+            propList={
+              [
+                "fill",
+              ]
+            }
+            width={18}
+            x={3}
+            y={13}
+          />
+        </RNSVGGroup>
+      </RNSVGSvgView>
+    </View>
+  </View>
+</>
+`;
