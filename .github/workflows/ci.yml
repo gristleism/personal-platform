@@ -34,6 +34,8 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - name: RELEASES is valid (tags it would create)
+        run: scripts/tag-releases.sh --dry-run
 
       - name: Packages - typecheck
         run: pnpm typecheck
@@ -71,3 +73,23 @@ jobs:
           path: ${{ runner.temp }}/demo-app/apps/mobile/test-results/
           retention-days: 7
           if-no-files-found: ignore
+
+  # Tags the releases listed in RELEASES once the checks passed on main (scripts/tag-releases.sh).
+  release:
+    name: Tag releases
+    needs: check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+      - name: Create missing tags
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          scripts/tag-releases.sh
