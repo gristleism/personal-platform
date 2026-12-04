@@ -1,7 +1,7 @@
 # personal-platform
 
 Shared platform for Ian's personal apps, extracted from Better Everyday: Sign in with Apple and device
-tokens, a Cloudflare Worker + D1 kit, an Expo kit with the are.na-style design system, dev/ops tooling
+tokens, a Cloudflare Worker + D1 kit (with a background job queue), a job worker kit for the Mac mini, an Expo kit with the are.na-style design system, dev/ops tooling
 (verify, merge-when-green, heartbeat, deploy status), and a Copier template for new apps. Features stay in
 each app; the platform holds only what every app needs.
 
@@ -13,6 +13,7 @@ packages/api         @platform/api        Hono-on-Workers kit + migrations/     
 packages/ui          @platform/ui         theme + component library (atoms, molecules, layout, forms) (README, DESIGN)
 packages/app         @platform/app        Expo / React Native kit: auth, http, errors, telemetry, widget (README)
 packages/tooling     @platform/tooling    scripts as bins, platform.config.json, vendoring (README)
+packages/worker      @platform/worker     an app's job worker: claim loop, runClaude, LaunchAgent (README)
 tsconfig.base.json, eslint.config.base.mjs  shared configs the packages (and apps) extend
 template/ + copier.yml                      Copier template of a new app
 scripts/new-app.sh                          make a new app (copier copy + vendor + install)
@@ -23,6 +24,7 @@ scripts/new-app.sh                          make a new app (copier copy + vendor
 - [packages/ui/README.md](packages/ui/README.md) and [DESIGN.md](packages/ui/DESIGN.md)
 - [packages/app/README.md](packages/app/README.md)
 - [packages/tooling/README.md](packages/tooling/README.md)
+- [packages/worker/README.md](packages/worker/README.md)
 
 ## How apps use it
 
@@ -64,7 +66,7 @@ secrets `CLOUDFLARE_API_TOKEN`/`CLOUDFLARE_ACCOUNT_ID`, `OWNER_SETUP_TOKEN`) and
 
 ## Checks
 
-`pnpm install && pnpm typecheck && pnpm lint && pnpm test` (all packages). CI
+`pnpm install && pnpm typecheck && pnpm lint && pnpm test` (all six packages). CI
 (`.github/workflows/ci.yml`, GitHub-hosted) runs those, then generates an app with
 `scripts/new-app.sh` and runs its typecheck, lint, API and mobile unit tests and web e2e smoke.
 
