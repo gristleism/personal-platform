@@ -49,7 +49,7 @@ secrets `CLOUDFLARE_API_TOKEN`/`CLOUDFLARE_ACCOUNT_ID`, `OWNER_SETUP_TOKEN`) and
 ## Release
 
 1. Change the platform here (PR, CI green, merge).
-2. Tag: `git tag vX.Y.Z && git push origin vX.Y.Z`.
+2. Tag: Ian creates `vX.Y.Z` on GitHub (Releases, Draft a new release, new tag on `main`). Claude sessions cannot create tags; until a tag exists, apps pin `main`'s commit sha (`--ref <sha>`), which `PLATFORM_VERSION` records either way.
 3. In each app, in its own PR: `pnpm platform:update --ref vX.Y.Z && pnpm install`, then
    `copier update --trust --vcs-ref vX.Y.Z` for template changes, then `pnpm verify`.
 
