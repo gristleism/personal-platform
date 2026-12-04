@@ -1,6 +1,11 @@
 import { act, type ReactElement } from "react";
 import { createRoot, type JsonElement, type Root, type TestInstance } from "test-renderer";
+import { SafeAreaFrameContext, SafeAreaInsetsContext } from "react-native-safe-area-context";
 import { SurfaceProvider, ThemeProvider, type Scheme, type Surface } from "../theme";
+
+/** A phone with no insets, given through context so it adds no host view to snapshots. */
+const FRAME = { x: 0, y: 0, width: 390, height: 844 };
+const INSETS = { top: 0, right: 0, bottom: 0, left: 0 };
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -17,9 +22,13 @@ export function render(el: ReactElement, look: { scheme: Scheme; surface: Surfac
   act(() => {
     root = createRoot();
     root.render(
-      <ThemeProvider scheme={look.scheme}>
-        <SurfaceProvider kind={look.surface}>{el}</SurfaceProvider>
-      </ThemeProvider>,
+      <SafeAreaFrameContext.Provider value={FRAME}>
+        <SafeAreaInsetsContext.Provider value={INSETS}>
+          <ThemeProvider scheme={look.scheme}>
+            <SurfaceProvider kind={look.surface}>{el}</SurfaceProvider>
+          </ThemeProvider>
+        </SafeAreaInsetsContext.Provider>
+      </SafeAreaFrameContext.Provider>,
     );
   });
   const all = (): TestInstance[] => root.container.queryAll(() => true);
