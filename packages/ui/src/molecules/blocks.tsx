@@ -1,28 +1,17 @@
 import type { ReactNode } from "react";
-import { Image, Platform, Pressable, Text, View, type ImageSourcePropType } from "react-native";
+import { Image, Pressable, Text, View, type ImageSourcePropType } from "react-native";
+import { TextAction, type TextActionProps } from "../atoms/textAction";
 import { useStyles, type UnitTheme } from "../theme";
 
 /**
- * Block layout, matched to the are.na reference as Marginalia's Topics screen uses it:
- * a plain top bar over a hairline, small section labels with a count, one raised card per
- * thing (title + status, subtitle, segment bar, a strip of square tiles, a footer with one
- * underlined action), chips for quick picks and a text tab bar with an underline.
+ * Block layout, matched to the are.na reference: small section labels with a count, one
+ * raised card per thing (title + status, subtitle, segment bar, a strip of square tiles, a
+ * footer with one underlined action). The top bar and tab bar are in ../layout, chips and
+ * the text action in ../atoms.
  * Every value comes from the theme; nothing here is app specific.
  */
 
 const makeStyles = (u: UnitTheme) => ({
-  topBar: {
-    flexDirection: "row" as const,
-    alignItems: "center" as const,
-    gap: u.space.sm,
-    minHeight: u.touch,
-    paddingHorizontal: u.gutter,
-    borderBottomWidth: u.hairline,
-    borderColor: u.line,
-  },
-  topTitle: { ...u.fonts.regular, ...u.type.md, color: u.fg, flex: 1 },
-  back: { width: u.touch, height: u.touch, justifyContent: "center" as const },
-  backGlyph: { ...u.fonts.regular, ...u.type.lg, color: u.fg },
   label: {
     flexDirection: "row" as const,
     justifyContent: "space-between" as const,
@@ -39,15 +28,6 @@ const makeStyles = (u: UnitTheme) => ({
   smallFg: { color: u.fg },
   footer: { flexDirection: "row" as const, justifyContent: "space-between" as const, alignItems: "center" as const, gap: u.space.md },
   footerMeta: { ...u.fonts.regular, ...u.type.sm, color: u.fg, flexShrink: 1 },
-  action: { minHeight: u.touch, justifyContent: "center" as const },
-  actionText: {
-    ...u.fonts.regular,
-    ...u.type.sm,
-    color: u.fg,
-    textDecorationLine: "underline" as const,
-    textDecorationColor: u.fg,
-    ...(Platform.OS === "web" ? ({ textUnderlineOffset: u.underlineOffset } as object) : {}),
-  },
   segRow: { flexDirection: "row" as const, gap: u.space.xs },
   seg: { flex: 1, height: u.segmentHeight, backgroundColor: u.line },
   segDone: { backgroundColor: u.fg },
@@ -73,40 +53,9 @@ const makeStyles = (u: UnitTheme) => ({
   tileTextOn: { color: u.bg },
   tileTextMedia: { color: u.onMedia },
   tileScrim: { backgroundColor: u.scrim, paddingHorizontal: u.space.xs },
-  chips: { flexDirection: "row" as const, flexWrap: "wrap" as const, gap: u.space.xs },
-  chip: {
-    minHeight: u.touch,
-    paddingHorizontal: u.space.md,
-    justifyContent: "center" as const,
-    borderWidth: u.hairline,
-    borderColor: u.line,
-  },
-  chipOn: { backgroundColor: u.fg, borderColor: u.fg },
-  tabs: { flexDirection: "row" as const, borderTopWidth: u.hairline, borderColor: u.line, backgroundColor: u.bg },
-  tab: { flex: 1, alignItems: "center" as const, justifyContent: "center" as const, minHeight: u.touch, paddingVertical: u.space.md },
-  tabOn: { borderBottomWidth: u.tabIndicator, borderColor: u.fg },
-  tabText: { ...u.fonts.regular, ...u.type.md, color: u.muted },
-  tabTextOn: { color: u.fg },
   pressed: { opacity: u.pressedOpacity },
 });
 
-/** The screen's top bar: a plain title over a hairline, an optional back control and one trailing control. */
-export function TopBar({ title, onBack, right, testID }: { title: string; onBack?: () => void; right?: ReactNode; testID?: string }) {
-  const s = useStyles(makeStyles);
-  return (
-    <View style={s.topBar} testID={testID}>
-      {onBack ? (
-        <Pressable onPress={onBack} accessibilityRole="button" accessibilityLabel="Back" style={({ pressed }) => [s.back, pressed && s.pressed]} testID={testID ? `${testID}-back` : undefined}>
-          <Text style={s.backGlyph}>‹</Text>
-        </Pressable>
-      ) : null}
-      <Text style={s.topTitle} accessibilityRole="header" numberOfLines={1}>
-        {title}
-      </Text>
-      {right}
-    </View>
-  );
-}
 
 /** A small muted label over a hairline that names a section; `count` on the right ("Peptides  3"). */
 export function SectionLabel({ label, count, testID }: { label: string; count?: string | number; testID?: string }) {
@@ -120,8 +69,6 @@ export function SectionLabel({ label, count, testID }: { label: string; count?: 
     </View>
   );
 }
-
-export type CardAction = { label: string; onPress: () => void; testID?: string };
 
 /**
  * One raised block per thing (a topic, a session, an item). Head: title and a short status; then a
@@ -142,7 +89,7 @@ export function Card({
   subtitle?: string;
   children?: ReactNode;
   footer?: string;
-  action?: CardAction;
+  action?: TextActionProps;
   testID?: string;
 }) {
   const s = useStyles(makeStyles);
@@ -166,15 +113,6 @@ export function Card({
   );
 }
 
-/** A quiet underlined text action (13), 44pt tall: the one action in a card footer or a top bar. */
-export function TextAction({ label, onPress, testID }: CardAction) {
-  const s = useStyles(makeStyles);
-  return (
-    <Pressable onPress={onPress} accessibilityRole="button" style={({ pressed }) => [s.action, pressed && s.pressed]} testID={testID}>
-      <Text style={s.actionText}>{label}</Text>
-    </Pressable>
-  );
-}
 
 export type Segment = "done" | "current" | "todo";
 
@@ -273,54 +211,5 @@ export function Tile({
   );
 }
 
-/** A small toggle for quick picks ("Too easy", "Failed a set"). */
-export function Chip({ label, selected, onPress, testID }: { label: string; selected?: boolean; onPress: () => void; testID?: string }) {
-  const s = useStyles(makeStyles);
-  return (
-    <Pressable
-      onPress={onPress}
-      accessibilityRole="button"
-      accessibilityState={{ selected: !!selected }}
-      style={({ pressed }) => [s.chip, selected && s.chipOn, pressed && s.pressed]}
-      testID={testID}
-    >
-      <Text style={[s.labelText, s.smallFg, selected && s.tileTextOn]}>{label}</Text>
-    </Pressable>
-  );
-}
 
-/** A wrapping group of chips. */
-export function Chips({ children, testID }: { children: ReactNode; testID?: string }) {
-  const s = useStyles(makeStyles);
-  return (
-    <View style={s.chips} testID={testID}>
-      {children}
-    </View>
-  );
-}
 
-export type TabItem<K extends string> = { key: K; label: string; testID?: string };
-
-/** The bottom tab bar: plain text labels, the active one in the text colour with an underline. */
-export function TextTabBar<K extends string>({ tabs, active, onSelect, bottomInset = 0 }: { tabs: TabItem<K>[]; active: K; onSelect: (key: K) => void; bottomInset?: number }) {
-  const s = useStyles(makeStyles);
-  return (
-    <View style={[s.tabs, { paddingBottom: bottomInset }]} accessibilityRole="tablist">
-      {tabs.map((t) => {
-        const on = t.key === active;
-        return (
-          <Pressable
-            key={t.key}
-            onPress={() => onSelect(t.key)}
-            accessibilityRole="tab"
-            accessibilityState={{ selected: on }}
-            style={({ pressed }) => [s.tab, on && s.tabOn, pressed && s.pressed]}
-            testID={t.testID}
-          >
-            <Text style={[s.tabText, on && s.tabTextOn]}>{t.label}</Text>
-          </Pressable>
-        );
-      })}
-    </View>
-  );
-}

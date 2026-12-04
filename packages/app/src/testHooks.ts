@@ -1,5 +1,3 @@
-import { Platform } from "react-native";
-
 /**
  * Web-only test hooks (query parameters) the platform itself reads, so
  * Playwright, perf and screenshot scripts can drive any app. They do nothing
@@ -12,20 +10,9 @@ import { Platform } from "react-native";
  *                       stand-in for Apple's native button; pressing it shows "Could not reach the
  *                       server" without any request
  */
-export function webQueryParam(name: string): string | null {
-  if (Platform.OS !== "web") return null;
-  try {
-    const search = (globalThis as { location?: { search?: string } }).location?.search ?? "";
-    return new URLSearchParams(search).get(name);
-  } catch {
-    return null;
-  }
-}
+import { webQueryParam } from "@platform/ui/web";
 
-export function forcedScheme(): "light" | "dark" | null {
-  const t = webQueryParam("theme");
-  return t === "dark" || t === "light" ? t : null;
-}
+export { forcedScheme, webQueryParam } from "@platform/ui/web";
 
 /** `?signin=1` (web only): show the sign-in screen even in fixture mode. */
 export const signInForced = (): boolean => webQueryParam("signin") === "1";

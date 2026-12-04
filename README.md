@@ -10,7 +10,8 @@ each app; the platform holds only what every app needs.
 ```
 packages/contracts   @platform/contracts  zod schemas of the platform endpoints        (README)
 packages/api         @platform/api        Hono-on-Workers kit + migrations/            (README)
-packages/app         @platform/app        Expo / React Native kit, theme, primitives   (README)
+packages/ui          @platform/ui         theme + component library (atoms, molecules, layout, forms) (README, DESIGN)
+packages/app         @platform/app        Expo / React Native kit: auth, http, errors, telemetry, widget (README)
 packages/tooling     @platform/tooling    scripts as bins, platform.config.json, vendoring (README)
 tsconfig.base.json, eslint.config.base.mjs  shared configs the packages (and apps) extend
 template/ + copier.yml                      Copier template of a new app
@@ -19,6 +20,7 @@ scripts/new-app.sh                          make a new app (copier copy + vendor
 
 - [packages/contracts/README.md](packages/contracts/README.md)
 - [packages/api/README.md](packages/api/README.md)
+- [packages/ui/README.md](packages/ui/README.md) and [DESIGN.md](packages/ui/DESIGN.md)
 - [packages/app/README.md](packages/app/README.md)
 - [packages/tooling/README.md](packages/tooling/README.md)
 

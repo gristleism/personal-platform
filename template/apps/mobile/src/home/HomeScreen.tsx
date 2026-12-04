@@ -2,9 +2,9 @@ import { useEffect, useState } from "react";
 import { ScrollView, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { signOut } from "@platform/app/auth";
-import { Body, Button, Meta, Row, Stack, Title } from "@platform/app/primitives";
-import { getThemePreference, THEME_CHOICE_LABEL, THEME_CHOICES, useThemeChoice } from "@platform/app/theme/preference";
-import { useStyles, type UnitTheme } from "@platform/app/theme";
+import { Body, Button, Meta, Row, Stack, Title } from "@platform/ui/atoms";
+import { getThemePreference, THEME_CHOICE_LABEL, THEME_CHOICES, useThemeChoice } from "@platform/ui/theme/preference";
+import { useStyles, type UnitTheme } from "@platform/ui/theme";
 import { getApiClient, type ApiClient } from "../api/client";
 import { APP_NAME } from "../appInfo";
 

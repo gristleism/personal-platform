@@ -4,8 +4,8 @@ import { View } from "react-native";
 import { Stack, type ErrorBoundaryProps } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { installGlobalErrorHandlers, reportError } from "@platform/app/errors";
-import { Body, Button, Stack as Column } from "@platform/app/primitives";
-import { ThemeProvider, useStyles, useTheme, type UnitTheme } from "@platform/app/theme";
+import { Body, Button, Stack as Column } from "@platform/ui/atoms";
+import { ThemeProvider, useStyles, useTheme, type UnitTheme } from "@platform/ui/theme";
 
 // Uncaught errors and unhandled rejections anywhere in the app are reported (js_error, POST /v1/errors).
 installGlobalErrorHandlers();

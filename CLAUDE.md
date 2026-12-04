@@ -1,11 +1,12 @@
 # personal-platform
 
-The shared base of Ian's personal apps (Better Everyday, the health tracker, ...). pnpm workspace of four
+The shared base of Ian's personal apps (Better Everyday, the health tracker, ...). pnpm workspace of five
 packages plus a Copier template. Read `README.md` first; each package has a README.
 
 - `packages/contracts` (`@platform/contracts`): zod schemas of the platform endpoints (health, telemetry, errors, Sign in with Apple, pairing, the widget's `TodaySummary` + `WidgetSource`). Change a contract here first.
 - `packages/api` (`@platform/api`): Hono-on-Workers kit (request log, CORS, body limits, `/health`, bearer tokens via `createTokenAuth`, Apple, pairing, error log + cron/queue recording, telemetry, `createTodayRoute` + `widgetTokenRestriction` for the home-screen widget, helpers) and `migrations/` (the platform tables; new apps copy them).
-- `packages/app` (`@platform/app`): Expo kit. `src/theme/tokens.ts` holds the design system's visual values (are.na reference); an app's own values go in its `apps/mobile/src/theme/appTokens.ts` (imported directly), the only other file `themeRules({tokenFiles})` exempts; `themeRules` in `eslint/theme.js` enforces that in apps (no literal colours, type values, radii, shadows, spacing numbers); primitives, storage, auth (session, Apple, pairing, `SignInScreen`), widget sources (`@platform/app/widget`: iOS keychain items the home-screen widget reads), base HTTP, error/telemetry reporters, web test hooks.
+- `packages/ui` (`@platform/ui`): the component library every app builds its screens from (design and phases: `packages/ui/DESIGN.md`; Marginalia is the reference design). `src/theme/tokens.ts` holds the design system's visual values (are.na reference); `ThemeProvider`, `useSurfaceTheme`/`useStyles`, light/dark preference; layers `src/atoms`, `src/molecules`, `src/layout` (and `src/forms`), each with snapshot tests in light, dark and the inverted surface (`src/testing/render.tsx` `snapshotLooks`); drawn icons in `src/icons` (separate entry, needs react-native-svg); `themeRules` in `eslint/theme.js` enforces that apps use tokens (an app's own values go in its `apps/mobile/src/theme/appTokens.ts`, the only other file `themeRules({tokenFiles})` exempts). Depends on nothing of ours. A snapshot change is a visual change: say so in the PR.
+- `packages/app` (`@platform/app`): Expo kit: storage re-export, auth (session, Apple, pairing, `SignInScreen`), widget sources (`@platform/app/widget`: iOS keychain items the home-screen widget reads), base HTTP, error/telemetry reporters, web test hooks. Its old `theme`, `primitives`, `storage` and `eslint` paths re-export `@platform/ui`.
 - `packages/tooling` (`@platform/tooling`): dependency-free Node/bash bins configured by the app's `platform.config.json` (verify, merge-when-green, ci-plan, heartbeat, deploy-status, check-migrations, smoke, staging-check, bootstrap-cloudflare, build-ios-asc) and `platform-vendor` (an app's `platform/` copy: `update`, `check`, `status`; `src/vendor.mjs`).
 - `template/` + `copier.yml`: a new app (`apps/api`, `apps/mobile`, `packages/shared`, `scripts/`, workflows, `platform.config.json`, `CLAUDE.md`). Files ending `.jinja` are rendered; GitHub expressions in workflow templates sit inside `{% raw %}` blocks. The template never contains the vendored files: `scripts/new-app.sh <dest> [copier args]` copies, vendors, copies the migrations, installs and runs `wrangler types`.
 
@@ -20,7 +21,7 @@ packages plus a Copier template. Read `README.md` first; each package has a READ
 
 ```
 pnpm install
-pnpm typecheck && pnpm lint && pnpm test           # all four packages
+pnpm typecheck && pnpm lint && pnpm test           # all five packages
 scripts/new-app.sh /tmp/demo-app --defaults --data app_name="Demo App"
 cd /tmp/demo-app && pnpm typecheck && pnpm lint && pnpm test && pnpm test:e2e
 ```

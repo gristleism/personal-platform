@@ -1,0 +1,730 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`top bar and tab bar: dark 1`] = `
+<>
+  <View
+    style={
+      {
+        "alignItems": "center",
+        "borderBottomWidth": 1,
+        "borderColor": "#333333",
+        "flexDirection": "row",
+        "gap": 8,
+        "minHeight": 44,
+        "paddingHorizontal": 20,
+      }
+    }
+    testID="bar"
+  >
+    <View
+      accessibilityLabel="Back"
+      accessibilityRole="button"
+      accessibilityState={
+        {
+          "busy": undefined,
+          "checked": undefined,
+          "disabled": undefined,
+          "expanded": undefined,
+          "selected": undefined,
+        }
+      }
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={true}
+      onBlur={[Function]}
+      onClick={[Function]}
+      onFocus={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        [
+          {
+            "height": 44,
+            "justifyContent": "center",
+            "width": 44,
+          },
+          false,
+        ]
+      }
+      testID="bar-back"
+    >
+      <Text
+        style={
+          {
+            "color": "#E5E5E5",
+            "fontFamily": "Helvetica Neue",
+            "fontSize": 20,
+            "fontWeight": "400",
+            "lineHeight": 26,
+          }
+        }
+      >
+        ‹
+      </Text>
+    </View>
+    <Text
+      accessibilityRole="header"
+      numberOfLines={1}
+      style={
+        {
+          "color": "#E5E5E5",
+          "flex": 1,
+          "fontFamily": "Helvetica Neue",
+          "fontSize": 16,
+          "fontWeight": "400",
+          "lineHeight": 24,
+        }
+      }
+    >
+      Today
+    </Text>
+    <Text>
+      R
+    </Text>
+  </View>
+  <View
+    accessibilityRole="tablist"
+    style={
+      [
+        {
+          "backgroundColor": "#000000",
+          "borderColor": "#333333",
+          "borderTopWidth": 1,
+          "flexDirection": "row",
+        },
+        {
+          "paddingBottom": 0,
+        },
+      ]
+    }
+  >
+    <View
+      accessibilityRole="tab"
+      accessibilityState={
+        {
+          "busy": undefined,
+          "checked": undefined,
+          "disabled": undefined,
+          "expanded": undefined,
+          "selected": true,
+        }
+      }
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={true}
+      onBlur={[Function]}
+      onClick={[Function]}
+      onFocus={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        [
+          {
+            "alignItems": "center",
+            "flex": 1,
+            "justifyContent": "center",
+            "minHeight": 44,
+            "paddingVertical": 12,
+          },
+          {
+            "borderBottomWidth": 3,
+            "borderColor": "#E5E5E5",
+          },
+          false,
+        ]
+      }
+    >
+      <Text
+        style={
+          [
+            {
+              "color": "#B2B2B2",
+              "fontFamily": "Helvetica Neue",
+              "fontSize": 16,
+              "fontWeight": "400",
+              "lineHeight": 24,
+            },
+            {
+              "color": "#E5E5E5",
+            },
+          ]
+        }
+      >
+        Today
+      </Text>
+    </View>
+    <View
+      accessibilityRole="tab"
+      accessibilityState={
+        {
+          "busy": undefined,
+          "checked": undefined,
+          "disabled": undefined,
+          "expanded": undefined,
+          "selected": false,
+        }
+      }
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={true}
+      onBlur={[Function]}
+      onClick={[Function]}
+      onFocus={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        [
+          {
+            "alignItems": "center",
+            "flex": 1,
+            "justifyContent": "center",
+            "minHeight": 44,
+            "paddingVertical": 12,
+          },
+          false,
+          false,
+        ]
+      }
+    >
+      <Text
+        style={
+          [
+            {
+              "color": "#B2B2B2",
+              "fontFamily": "Helvetica Neue",
+              "fontSize": 16,
+              "fontWeight": "400",
+              "lineHeight": 24,
+            },
+            false,
+          ]
+        }
+      >
+        Stack
+      </Text>
+    </View>
+  </View>
+</>
+`;
+
+exports[`top bar and tab bar: light 1`] = `
+<>
+  <View
+    style={
+      {
+        "alignItems": "center",
+        "borderBottomWidth": 1,
+        "borderColor": "#DEDEDE",
+        "flexDirection": "row",
+        "gap": 8,
+        "minHeight": 44,
+        "paddingHorizontal": 20,
+      }
+    }
+    testID="bar"
+  >
+    <View
+      accessibilityLabel="Back"
+      accessibilityRole="button"
+      accessibilityState={
+        {
+          "busy": undefined,
+          "checked": undefined,
+          "disabled": undefined,
+          "expanded": undefined,
+          "selected": undefined,
+        }
+      }
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={true}
+      onBlur={[Function]}
+      onClick={[Function]}
+      onFocus={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        [
+          {
+            "height": 44,
+            "justifyContent": "center",
+            "width": 44,
+          },
+          false,
+        ]
+      }
+      testID="bar-back"
+    >
+      <Text
+        style={
+          {
+            "color": "#333333",
+            "fontFamily": "Helvetica Neue",
+            "fontSize": 20,
+            "fontWeight": "400",
+            "lineHeight": 26,
+          }
+        }
+      >
+        ‹
+      </Text>
+    </View>
+    <Text
+      accessibilityRole="header"
+      numberOfLines={1}
+      style={
+        {
+          "color": "#333333",
+          "flex": 1,
+          "fontFamily": "Helvetica Neue",
+          "fontSize": 16,
+          "fontWeight": "400",
+          "lineHeight": 24,
+        }
+      }
+    >
+      Today
+    </Text>
+    <Text>
+      R
+    </Text>
+  </View>
+  <View
+    accessibilityRole="tablist"
+    style={
+      [
+        {
+          "backgroundColor": "#FFFFFF",
+          "borderColor": "#DEDEDE",
+          "borderTopWidth": 1,
+          "flexDirection": "row",
+        },
+        {
+          "paddingBottom": 0,
+        },
+      ]
+    }
+  >
+    <View
+      accessibilityRole="tab"
+      accessibilityState={
+        {
+          "busy": undefined,
+          "checked": undefined,
+          "disabled": undefined,
+          "expanded": undefined,
+          "selected": true,
+        }
+      }
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={true}
+      onBlur={[Function]}
+      onClick={[Function]}
+      onFocus={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        [
+          {
+            "alignItems": "center",
+            "flex": 1,
+            "justifyContent": "center",
+            "minHeight": 44,
+            "paddingVertical": 12,
+          },
+          {
+            "borderBottomWidth": 3,
+            "borderColor": "#333333",
+          },
+          false,
+        ]
+      }
+    >
+      <Text
+        style={
+          [
+            {
+              "color": "#696969",
+              "fontFamily": "Helvetica Neue",
+              "fontSize": 16,
+              "fontWeight": "400",
+              "lineHeight": 24,
+            },
+            {
+              "color": "#333333",
+            },
+          ]
+        }
+      >
+        Today
+      </Text>
+    </View>
+    <View
+      accessibilityRole="tab"
+      accessibilityState={
+        {
+          "busy": undefined,
+          "checked": undefined,
+          "disabled": undefined,
+          "expanded": undefined,
+          "selected": false,
+        }
+      }
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={true}
+      onBlur={[Function]}
+      onClick={[Function]}
+      onFocus={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        [
+          {
+            "alignItems": "center",
+            "flex": 1,
+            "justifyContent": "center",
+            "minHeight": 44,
+            "paddingVertical": 12,
+          },
+          false,
+          false,
+        ]
+      }
+    >
+      <Text
+        style={
+          [
+            {
+              "color": "#696969",
+              "fontFamily": "Helvetica Neue",
+              "fontSize": 16,
+              "fontWeight": "400",
+              "lineHeight": 24,
+            },
+            false,
+          ]
+        }
+      >
+        Stack
+      </Text>
+    </View>
+  </View>
+</>
+`;
+
+exports[`top bar and tab bar: turn (light) 1`] = `
+<>
+  <View
+    style={
+      {
+        "alignItems": "center",
+        "borderBottomWidth": 1,
+        "borderColor": "#3A3A3A",
+        "flexDirection": "row",
+        "gap": 8,
+        "minHeight": 44,
+        "paddingHorizontal": 20,
+      }
+    }
+    testID="bar"
+  >
+    <View
+      accessibilityLabel="Back"
+      accessibilityRole="button"
+      accessibilityState={
+        {
+          "busy": undefined,
+          "checked": undefined,
+          "disabled": undefined,
+          "expanded": undefined,
+          "selected": undefined,
+        }
+      }
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={true}
+      onBlur={[Function]}
+      onClick={[Function]}
+      onFocus={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        [
+          {
+            "height": 44,
+            "justifyContent": "center",
+            "width": 44,
+          },
+          false,
+        ]
+      }
+      testID="bar-back"
+    >
+      <Text
+        style={
+          {
+            "color": "#E5E5E5",
+            "fontFamily": "Helvetica Neue",
+            "fontSize": 20,
+            "fontWeight": "400",
+            "lineHeight": 26,
+          }
+        }
+      >
+        ‹
+      </Text>
+    </View>
+    <Text
+      accessibilityRole="header"
+      numberOfLines={1}
+      style={
+        {
+          "color": "#E5E5E5",
+          "flex": 1,
+          "fontFamily": "Helvetica Neue",
+          "fontSize": 16,
+          "fontWeight": "400",
+          "lineHeight": 24,
+        }
+      }
+    >
+      Today
+    </Text>
+    <Text>
+      R
+    </Text>
+  </View>
+  <View
+    accessibilityRole="tablist"
+    style={
+      [
+        {
+          "backgroundColor": "#1A1A1A",
+          "borderColor": "#3A3A3A",
+          "borderTopWidth": 1,
+          "flexDirection": "row",
+        },
+        {
+          "paddingBottom": 0,
+        },
+      ]
+    }
+  >
+    <View
+      accessibilityRole="tab"
+      accessibilityState={
+        {
+          "busy": undefined,
+          "checked": undefined,
+          "disabled": undefined,
+          "expanded": undefined,
+          "selected": true,
+        }
+      }
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={true}
+      onBlur={[Function]}
+      onClick={[Function]}
+      onFocus={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        [
+          {
+            "alignItems": "center",
+            "flex": 1,
+            "justifyContent": "center",
+            "minHeight": 44,
+            "paddingVertical": 12,
+          },
+          {
+            "borderBottomWidth": 3,
+            "borderColor": "#E5E5E5",
+          },
+          false,
+        ]
+      }
+    >
+      <Text
+        style={
+          [
+            {
+              "color": "#B2B2B2",
+              "fontFamily": "Helvetica Neue",
+              "fontSize": 16,
+              "fontWeight": "400",
+              "lineHeight": 24,
+            },
+            {
+              "color": "#E5E5E5",
+            },
+          ]
+        }
+      >
+        Today
+      </Text>
+    </View>
+    <View
+      accessibilityRole="tab"
+      accessibilityState={
+        {
+          "busy": undefined,
+          "checked": undefined,
+          "disabled": undefined,
+          "expanded": undefined,
+          "selected": false,
+        }
+      }
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={true}
+      onBlur={[Function]}
+      onClick={[Function]}
+      onFocus={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        [
+          {
+            "alignItems": "center",
+            "flex": 1,
+            "justifyContent": "center",
+            "minHeight": 44,
+            "paddingVertical": 12,
+          },
+          false,
+          false,
+        ]
+      }
+    >
+      <Text
+        style={
+          [
+            {
+              "color": "#B2B2B2",
+              "fontFamily": "Helvetica Neue",
+              "fontSize": 16,
+              "fontWeight": "400",
+              "lineHeight": 24,
+            },
+            false,
+          ]
+        }
+      >
+        Stack
+      </Text>
+    </View>
+  </View>
+</>
+`;

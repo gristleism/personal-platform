@@ -1,0 +1,34 @@
+# @platform/ui
+
+The component library of the personal apps: the are.na design system's tokens and theme, and the
+components every app builds its screens from. Marginalia (Better Everyday) is the reference design.
+No product code. Design, naming, theming and the forms pattern: [DESIGN.md](DESIGN.md).
+
+| import | what |
+| --- | --- |
+| `@platform/ui` | everything below except icons |
+| `@platform/ui/theme` | `ThemeProvider`, `useTheme`, `useSurfaceTheme` (= `useUnitTheme`), `useStyles(makeStyles)`, `stylesFor`, `SurfaceProvider kind="paper"\|"turn"` (= `UnitSurface`), `makeTheme` |
+| `@platform/ui/theme/tokens` | the tokens: the ONLY file with visual values (palette light/dark + inverted surface, type scale, weights, spacing, gutter, radius 0, hairline, touch, opacities, icon grid) |
+| `@platform/ui/theme/preference` | light/dark/system choice (`useThemeChoice`, `getThemePreference().choose`, `THEME_CHOICES`, labels, `configureThemePreference({storageKey})`) |
+| `@platform/ui/atoms` | `Body`, `Title`, `Meta`, `Excerpt`, `Button` (plain/primary/outline/solid/link), `IconButton`, `TextAction`, `Chip`/`Chips`, `Badge`, `TextField`, `Toggle`, `Option`, `Row`, `Stack` |
+| `@platform/ui/molecules` | `SectionLabel`, `Card`, `SegmentBar`, `TileStrip` + `Tile` |
+| `@platform/ui/layout` | `TopBar`, `TextTabBar` |
+| `@platform/ui/icons` | `Icon name size? color?` (drawn SVG: play, pause, back15, forward30, close, podcast, plus, check, chevrons, spacious, dense, cards, list). Needs `react-native-svg` in the app |
+| `@platform/ui/storage` | `keyStorage(key)`: one persisted string per key (file on native, localStorage on web) |
+| `@platform/ui/web` | `webQueryParam`, `forcedScheme` (`?theme=dark\|light`) |
+| `@platform/ui/eslint` | `themeRules({files, tokenFiles})` (CommonJS): no literal colours, type values, radii, shadows or spacing numbers outside the token files |
+
+`@platform/app/theme`, `/theme/tokens`, `/theme/preference`, `/primitives`, `/storage` and `/eslint` re-export
+these with the same names, so an app can take a new platform without changing imports.
+
+## Rules for components
+
+- Every value comes from the theme: `const makeStyles = (u: SurfaceTheme) => ({...})` at module level,
+  `useStyles(makeStyles)`. Components work on both surfaces in light and dark without knowing which.
+- Words come from the app as props; the few the library owns ("Back", "On", "Off") can be overridden.
+- Composite parts get `${testID}-<part>` test ids.
+- Each component has a snapshot test in light, dark and the inverted surface
+  (`snapshotLooks(() => <X />)` from `src/testing/render.tsx`, one file per layer). A changed snapshot is a
+  visual change for every app: say so in the PR.
+
+Checks: `pnpm --filter @platform/ui typecheck`, `lint`, `test`.

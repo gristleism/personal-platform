@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen } from "@testing-library/react-native";
-import { ThemeProvider } from "@platform/app/theme";
+import { ThemeProvider } from "@platform/ui/theme";
 import { createApiClient } from "../api/client";
 import { APP_NAME } from "../appInfo";
 import { HomeScreen } from "./HomeScreen";
