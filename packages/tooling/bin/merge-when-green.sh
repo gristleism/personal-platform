@@ -63,7 +63,7 @@ rounds=0
 asked_for=""
 RUNNER="${CI_RUNNER:-$PC_CI_DEFAULT_RUNNER}"
 FALLBACK_SECONDS="${MERGE_RUNNER_FALLBACK_SECONDS:-240}"
-stalled_head=""; stalled_since=0; fell_back_for=""
+stalled_head=""; stalled_since=0; fell_back_for=""; cancelled_seen=""
 queued=0
 
 leave_queue() { [[ "$queued" == "1" ]] && api -X DELETE "repos/$REPO/issues/$PR/labels/$QUEUE_LABEL" >/dev/null 2>&1; queued=0; return 0; }
@@ -153,8 +153,22 @@ while :; do
       fi
     fi
   fi
-  failed="$(jq -r '[.[] | select(.status == "completed" and (.conclusion | IN("success","skipped","neutral") | not)) | "\(.name): \(.conclusion)"] | join("; ")' <<<"$runs")"
+  failed="$(jq -r '[.[] | select(.status == "completed" and (.conclusion | IN("success","skipped","neutral","cancelled") | not)) | "\(.name): \(.conclusion)"] | join("; ")' <<<"$runs")"
   if [[ -n "$failed" ]]; then say "checks failed on $(cut -c1-7 <<<"$head_sha"): $failed"; leave_queue; exit 1; fi
+  # A check whose only run was cancelled (e.g. a job of the stalled self-hosted run
+  # after the fallback) may still get a live run: the new run creates a dependent
+  # job only once its needs finish. So it fails only when nothing else is pending
+  # and it is still cancelled-only one poll later.
+  cancelled="$(jq -r '[.[] | select(.status == "completed" and .conclusion == "cancelled") | "\(.name): cancelled"] | join("; ")' <<<"$runs")"
+  if [[ -n "$cancelled" ]]; then
+    if [[ "$pending" == "0" && "$cancelled_seen" == "$head_sha:$cancelled" ]]; then
+      say "checks failed on $(cut -c1-7 <<<"$head_sha"): $cancelled"; leave_queue; exit 1
+    fi
+    [[ "$pending" == "0" ]] && cancelled_seen="$head_sha:$cancelled"
+    if [[ "$WAIT" == "1" && $(date +%s) -lt $DEADLINE ]]; then sleep "$POLL"; continue; fi
+    say "checks on $(cut -c1-7 <<<"$head_sha") include a cancelled run ($cancelled). Run again when CI reports."
+    exit 4
+  fi
   if [[ "$total" == "0" || "$pending" != "0" ]]; then
     if [[ "$WAIT" == "1" && $(date +%s) -lt $DEADLINE ]]; then sleep "$POLL"; continue; fi
     say "checks still running on $(cut -c1-7 <<<"$head_sha") ($pending of $total pending). Run again when CI reports."

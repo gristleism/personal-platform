@@ -44,7 +44,7 @@ Merging to `main` runs CI, then deploys the API to staging (D1 migrations, then 
 
 First deploy: `CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=... scripts/bootstrap-cloudflare.sh staging` (and `prod`) creates the D1 databases and prints the ids to paste over `REPLACE_WITH_D1_ID` in `apps/api/wrangler.jsonc`; then `wrangler secret put OWNER_SETUP_TOKEN [--env staging]`. Never commit secrets; local ones go in `apps/api/.dev.vars` (gitignored, see `.dev.vars.example`).
 
-iOS: TestFlight builds run from the Expo connector (`build_run`, profile `testflight` = the staging API url, auto-submit). When signing changes the build runs on the Mac mini: `scripts/build-ios-asc.sh` (App Store Connect key from 1Password, `ios` in `platform.config.json`); `--check` only validates.
+iOS: TestFlight builds run from the Expo connector (`build_run`, profile `testflight` = the staging API url, auto-submit). When signing changes the build runs on the Mac mini: `scripts/build-ios-asc.sh` (App Store Connect key from 1Password, `ios` in `platform.config.json`); `--check` only validates. The first build of a new app sets up its certificate and profile interactively: Ian enables Sign in with Apple on the bundle id in the Apple developer console (EAS's capability sync fails on Apple's API, so the script sets `EXPO_NO_CAPABILITY_SYNC=1`), then runs `eas build -p ios --profile testflight --auto-submit` without `--non-interactive` once, with the `EXPO_ASC_*` values exported, reusing the team's distribution certificate. The App Store Connect app record must exist first for the auto-submit.
 
 ## Introspection
 

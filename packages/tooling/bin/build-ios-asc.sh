@@ -57,4 +57,8 @@ echo "build-ios-asc: key file readable, key id and issuer id found, team $EXPO_A
 if [ "$CHECK" = 1 ]; then exit 0; fi
 
 cd "$PC_ROOT/$PC_IOS_MOBILE_DIR"
+# EAS's capability sync sends Sign in with Apple settings Apple's API now rejects
+# ("TIBURON_APP_CONSENT is not a valid value"); enable capabilities on the identifier
+# in the Apple developer console instead. Set EXPO_NO_CAPABILITY_SYNC=0 to sync anyway.
+export EXPO_NO_CAPABILITY_SYNC="${EXPO_NO_CAPABILITY_SYNC:-1}"
 exec npx eas-cli@latest build -p ios --profile "$PC_IOS_EAS_PROFILE" --auto-submit --non-interactive "$@"
