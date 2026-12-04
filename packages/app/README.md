@@ -9,7 +9,7 @@ peer dependencies). No product code. Subpath exports:
 | `@platform/app/theme` | `ThemeProvider`, `useTheme`, `useUnitTheme`, `useStyles(makeStyles)`, `stylesFor`, `UnitSurface kind="paper"\|"turn"`, `makeTheme` |
 | `@platform/app/theme/tokens` | the tokens: the ONLY file with visual values (are.na-matched palette light/dark + inverted surface, type scale, weights, spacing, gutter, radius 0, hairline, ...) |
 | `@platform/app/theme/preference` | light/dark/system choice (`useThemeChoice`, `getThemePreference().choose`, `THEME_CHOICES`, labels) |
-| `@platform/app/primitives` | `Body`, `Title`, `Meta`, `Excerpt`, `Button` (plain/primary/outline/solid/link), `IconButton`, `Row`, `Stack`, `TextField` |
+| `@platform/app/primitives` | `Body`, `Title`, `Meta`, `Excerpt`, `Button` (plain/primary/outline/solid/link), `IconButton`, `Row`, `Stack`, `TextField`; blocks (are.na layout): `TopBar`, `SectionLabel`, `Card` (+ `TextAction`), `SegmentBar`, `TileStrip` + `Tile`, `Chip`/`Chips`, `TextTabBar` |
 | `@platform/app/storage` | `keyStorage(key)`: one persisted string per key (a file in the document directory on native, localStorage on web; the token itself is in SecureStore) |
 | `@platform/app/auth` | token store, session (`useSession`, `initSession`, `signIn`, `signOut`, `onSignedIn`, `onTokenChange`), Sign in with Apple, device pairing controller |
 | `@platform/app/auth/SignInScreen` | the sign-in screen (Apple first on iOS, pairing code, pasted token); the app passes its words and a token-check path |
