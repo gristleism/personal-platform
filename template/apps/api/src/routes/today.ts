@@ -1,5 +1,4 @@
 import { createTodayRoute } from "@platform/api";
-import type { TodaySummary } from "@app/shared";
 import { APP_NAME, APP_SLUG } from "../appInfo";
 import type { AppEnv } from "../env";
 
