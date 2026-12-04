@@ -179,3 +179,6 @@ export const gaugeHeight = 3;
 export const lineIndicator = 2;
 /** Drawn size of the display switch's icon. */
 export const displayIcon = 20;
+/** The app's bottom tab bar (TabBar): its height and the thick bar along the foot of the current tab. */
+export const tabBarHeight = 52;
+export const tabMark = 4;

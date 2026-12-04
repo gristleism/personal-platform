@@ -17,7 +17,8 @@
     "./web": "./src/web.ts",
     "./eslint": "./eslint/theme.js",
     "./package.json": "./package.json",
-    "./display": "./src/display/index.tsx"
+    "./display": "./src/display/index.tsx",
+    "./keyboard": "./src/keyboard/index.ts"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",

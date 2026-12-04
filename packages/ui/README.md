@@ -13,7 +13,8 @@ No product code. Design, naming, theming and the forms pattern: [DESIGN.md](DESI
 | `@platform/ui/atoms` | `Body`, `Title`, `Meta`, `Excerpt`, `Button` (plain/primary/outline/solid/link), `IconButton`, `TextAction`, `TextLink`, `Chip`/`Chips`, `Badge`, `TextField`, `Toggle`, `Option`, `Row`, `Stack` |
 | `@platform/ui/molecules` | `SectionLabel`, `Card`, `SegmentBar`, `TileStrip` + `Tile`; are.na blocks: `Block` (picture or `TextTile`), `PictureBlock`, `BlockGauge`, `BlockCaption`, `BlockGrid` (`density` spacious/dense), `BlockStrip`; lists and tables: `Rows` + `ListRow`, `KeyValues`, `Stacked`, `Note`; `TextTabs` (with counts) |
 | `@platform/ui/display` | the List / Spacious / Dense (/ Cards) switch: `DisplaySwitch value modes onChange`, `nextDisplay`, `DISPLAY_LABEL`. Needs `react-native-svg` |
-| `@platform/ui/layout` | `TopBar`, `TextTabBar` |
+| `@platform/ui/layout` | `Page`, `Section`, `Headline`; the header: `Header`, `Breadcrumb`, `HeaderTitle`, `BackLink`, `HeaderAction`, `Brand`; `TabBar` (the app's bottom bar, Marginalia's look, counts), `TextTabBar` (lighter, underline), `TopBar`; `Collapsible`, `KeepMounted`; `Sheet`, `ModalScreen`; `Toast` + `useToast`; `EmptyState`, `Loading`; `useReduceMotion` |
+| `@platform/ui/keyboard` | the iOS keyboard follower: `useKeyboardFollow({view, scrollTo, layer})`, `followFocused()`, pure `keyboardScroll` (Sheet uses it; forms build on it) |
 | `@platform/ui/icons` | `Icon name size? color?` (drawn SVG: play, pause, back15, forward30, close, podcast, plus, check, chevrons, spacious, dense, cards, list). Needs `react-native-svg` in the app |
 | `@platform/ui/storage` | `keyStorage(key)`: one persisted string per key (file on native, localStorage on web); `createPersistedStore({key, initial, parse})` + `usePersisted(store)` for a UI preference kept as JSON |
 | `@platform/ui/web` | `webQueryParam`, `forcedScheme` (`?theme=dark\|light`) |
