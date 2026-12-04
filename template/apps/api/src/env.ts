@@ -9,9 +9,10 @@ export type Bindings = Env & {
 /**
  * device: the app (Sign in with Apple, pairing, or a token minted with the setup token).
  * service: automation (agents, scripts, Claude in project threads).
+ * widget: the home-screen widget (GET /v1/today only), minted by the signed-in app.
  * Add a kind here, in `TOKEN_KINDS` (src/auth.ts) and in the `api_tokens` CHECK (a new migration that rebuilds the table).
  */
-export type TokenKind = "device" | "service";
+export type TokenKind = "device" | "service" | "widget";
 
 export type AuthContext = PlatformAuthContext<TokenKind>;
 

@@ -11,11 +11,12 @@ import {
   runRecordedCron,
   telemetryRoutes,
 } from "@platform/api";
-import { authRoutes, requireAuth, tokenAuth } from "./auth";
+import { authRoutes, requireAuth, restrictWidgetTokens, tokenAuth } from "./auth";
 import { limitBodies } from "./bodyLimits";
 import { handleScheduled } from "./cron";
 import type { AppEnv, Bindings } from "./env";
 import { meRoutes } from "./routes/me";
+import { todayRoutes } from "./routes/today";
 
 const pairing = createPairingRoutes(tokenAuth);
 
@@ -35,11 +36,14 @@ app.route("/v1/auth/pair", pairing.publicRoutes);
 app.route("/v1/auth/apple", createAppleAuthRoutes(tokenAuth));
 
 app.use("/v1/*", requireAuth);
+// Widget tokens may only GET /v1/today; before every other route so none is reachable with one.
+app.use("/v1/*", restrictWidgetTokens);
 app.route("/v1/auth/pair", pairing.approveRoutes);
 app.route("/v1/auth", authRoutes);
 app.route("/v1/telemetry", telemetryRoutes);
 app.route("/v1/errors", errorRoutes);
 app.route("/v1/me", meRoutes);
+app.route("/v1/today", todayRoutes);
 // The app's own routes go here (contracts in packages/shared).
 
 app.notFound(notFoundHandler);

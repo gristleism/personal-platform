@@ -8,6 +8,7 @@ import { z } from "zod";
 export * from "./errors";
 export * from "./pairing";
 export * from "./appleAuth";
+export * from "./today";
 
 /** Client/server performance and behaviour events, used for introspection. */
 export const TelemetryEvent = z.object({

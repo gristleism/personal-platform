@@ -11,6 +11,8 @@
  *   errors       reportError, installGlobalErrorHandlers (POST /v1/errors)
  *   telemetry    mark, flush (POST /v1/telemetry)
  *   lifecycle    onForeground
+ *   widget       registerWidgetSource / clearWidgetSource (iOS keychain item for the home-screen widget),
+ *                setWidgetReloader / reloadWidgets
  *   testHooks    webQueryParam and the web hooks the platform reads (?theme, ?signin, ?apple)
  *   eslint       themeRules / themeRestrictions (subpath "@platform/app/eslint", CommonJS)
  *
@@ -27,4 +29,5 @@ export * from "./errors";
 export * from "./telemetry";
 export * from "./lifecycle";
 export * from "./testHooks";
+export * from "./widget";
 export { configurePlatformApp, type PlatformAppConfig } from "./configure";
