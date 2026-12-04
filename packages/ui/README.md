@@ -10,11 +10,12 @@ No product code. Design, naming, theming and the forms pattern: [DESIGN.md](DESI
 | `@platform/ui/theme` | `ThemeProvider`, `useTheme`, `useSurfaceTheme` (= `useUnitTheme`), `useStyles(makeStyles)`, `stylesFor`, `SurfaceProvider kind="paper"\|"turn"` (= `UnitSurface`), `makeTheme` |
 | `@platform/ui/theme/tokens` | the tokens: the ONLY file with visual values (palette light/dark + inverted surface, type scale, weights, spacing, gutter, radius 0, hairline, touch, opacities, icon grid) |
 | `@platform/ui/theme/preference` | light/dark/system choice (`useThemeChoice`, `getThemePreference().choose`, `THEME_CHOICES`, labels, `configureThemePreference({storageKey})`) |
-| `@platform/ui/atoms` | `Body`, `Title`, `Meta`, `Excerpt`, `Button` (plain/primary/outline/solid/link), `IconButton`, `TextAction`, `Chip`/`Chips`, `Badge`, `TextField`, `Toggle`, `Option`, `Row`, `Stack` |
-| `@platform/ui/molecules` | `SectionLabel`, `Card`, `SegmentBar`, `TileStrip` + `Tile` |
+| `@platform/ui/atoms` | `Body`, `Title`, `Meta`, `Excerpt`, `Button` (plain/primary/outline/solid/link), `IconButton`, `TextAction`, `TextLink`, `Chip`/`Chips`, `Badge`, `TextField`, `Toggle`, `Option`, `Row`, `Stack` |
+| `@platform/ui/molecules` | `SectionLabel`, `Card`, `SegmentBar`, `TileStrip` + `Tile`; are.na blocks: `Block` (picture or `TextTile`), `PictureBlock`, `BlockGauge`, `BlockCaption`, `BlockGrid` (`density` spacious/dense), `BlockStrip`; lists and tables: `Rows` + `ListRow`, `KeyValues`, `Stacked`, `Note`; `TextTabs` (with counts) |
+| `@platform/ui/display` | the List / Spacious / Dense (/ Cards) switch: `DisplaySwitch value modes onChange`, `nextDisplay`, `DISPLAY_LABEL`. Needs `react-native-svg` |
 | `@platform/ui/layout` | `TopBar`, `TextTabBar` |
 | `@platform/ui/icons` | `Icon name size? color?` (drawn SVG: play, pause, back15, forward30, close, podcast, plus, check, chevrons, spacious, dense, cards, list). Needs `react-native-svg` in the app |
-| `@platform/ui/storage` | `keyStorage(key)`: one persisted string per key (file on native, localStorage on web) |
+| `@platform/ui/storage` | `keyStorage(key)`: one persisted string per key (file on native, localStorage on web); `createPersistedStore({key, initial, parse})` + `usePersisted(store)` for a UI preference kept as JSON |
 | `@platform/ui/web` | `webQueryParam`, `forcedScheme` (`?theme=dark\|light`) |
 | `@platform/ui/eslint` | `themeRules({files, tokenFiles})` (CommonJS): no literal colours, type values, radii, shadows or spacing numbers outside the token files |
 

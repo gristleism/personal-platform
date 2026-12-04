@@ -11,6 +11,7 @@ const makeStyles = (u: UnitTheme) => ({
     textDecorationColor: u.fg,
     ...(Platform.OS === "web" ? ({ textUnderlineOffset: u.underlineOffset } as object) : {}),
   },
+  link: { minHeight: u.touch, justifyContent: "center" as const, alignSelf: "flex-start" as const },
   pressed: { opacity: u.pressedOpacity },
 });
 
@@ -23,6 +24,16 @@ export function TextAction({ label, onPress, testID }: TextActionProps) {
   const s = useStyles(makeStyles);
   return (
     <Pressable onPress={onPress} accessibilityRole="button" style={({ pressed }) => [s.action, pressed && s.pressed]} testID={testID}>
+      <Text style={s.actionText}>{label}</Text>
+    </Pressable>
+  );
+}
+
+/** Tap style 3: underlined text that goes to another place (read as a link), on its own line. */
+export function TextLink({ label, onPress, testID, disabled }: { label: string; onPress: () => void; testID?: string; disabled?: boolean }) {
+  const s = useStyles(makeStyles);
+  return (
+    <Pressable testID={testID} onPress={onPress} disabled={disabled} accessibilityRole="link" style={({ pressed }) => [s.link, pressed && s.pressed]}>
       <Text style={s.actionText}>{label}</Text>
     </Pressable>
   );

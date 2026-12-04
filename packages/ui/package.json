@@ -13,10 +13,11 @@
     "./molecules": "./src/molecules/index.ts",
     "./layout": "./src/layout/index.ts",
     "./icons": "./src/icons/index.tsx",
-    "./storage": "./src/storage/kv.ts",
+    "./storage": "./src/storage/index.ts",
     "./web": "./src/web.ts",
     "./eslint": "./eslint/theme.js",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./display": "./src/display/index.tsx"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",
@@ -32,7 +33,9 @@
     "react-native-svg": "15.16.0"
   },
   "peerDependenciesMeta": {
-    "react-native-svg": { "optional": true }
+    "react-native-svg": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@types/jest": "^29.5.14",

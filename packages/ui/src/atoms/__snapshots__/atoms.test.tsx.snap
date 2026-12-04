@@ -4386,6 +4386,195 @@ exports[`snapshots in light, dark and the inverted surface text field: turn (lig
 </>
 `;
 
+exports[`snapshots in light, dark and the inverted surface text link: dark 1`] = `
+<>
+  <View
+    accessibilityRole="link"
+    accessibilityState={
+      {
+        "busy": undefined,
+        "checked": undefined,
+        "disabled": undefined,
+        "expanded": undefined,
+        "selected": undefined,
+      }
+    }
+    accessibilityValue={
+      {
+        "max": undefined,
+        "min": undefined,
+        "now": undefined,
+        "text": undefined,
+      }
+    }
+    accessible={true}
+    collapsable={false}
+    focusable={true}
+    onBlur={[Function]}
+    onClick={[Function]}
+    onFocus={[Function]}
+    onResponderGrant={[Function]}
+    onResponderMove={[Function]}
+    onResponderRelease={[Function]}
+    onResponderTerminate={[Function]}
+    onResponderTerminationRequest={[Function]}
+    onStartShouldSetResponder={[Function]}
+    style={
+      [
+        {
+          "alignSelf": "flex-start",
+          "justifyContent": "center",
+          "minHeight": 44,
+        },
+        false,
+      ]
+    }
+  >
+    <Text
+      style={
+        {
+          "color": "#E5E5E5",
+          "fontFamily": "Helvetica Neue",
+          "fontSize": 13,
+          "fontWeight": "400",
+          "lineHeight": 17.55,
+          "textDecorationColor": "#E5E5E5",
+          "textDecorationLine": "underline",
+        }
+      }
+    >
+      Open the path
+    </Text>
+  </View>
+</>
+`;
+
+exports[`snapshots in light, dark and the inverted surface text link: light 1`] = `
+<>
+  <View
+    accessibilityRole="link"
+    accessibilityState={
+      {
+        "busy": undefined,
+        "checked": undefined,
+        "disabled": undefined,
+        "expanded": undefined,
+        "selected": undefined,
+      }
+    }
+    accessibilityValue={
+      {
+        "max": undefined,
+        "min": undefined,
+        "now": undefined,
+        "text": undefined,
+      }
+    }
+    accessible={true}
+    collapsable={false}
+    focusable={true}
+    onBlur={[Function]}
+    onClick={[Function]}
+    onFocus={[Function]}
+    onResponderGrant={[Function]}
+    onResponderMove={[Function]}
+    onResponderRelease={[Function]}
+    onResponderTerminate={[Function]}
+    onResponderTerminationRequest={[Function]}
+    onStartShouldSetResponder={[Function]}
+    style={
+      [
+        {
+          "alignSelf": "flex-start",
+          "justifyContent": "center",
+          "minHeight": 44,
+        },
+        false,
+      ]
+    }
+  >
+    <Text
+      style={
+        {
+          "color": "#333333",
+          "fontFamily": "Helvetica Neue",
+          "fontSize": 13,
+          "fontWeight": "400",
+          "lineHeight": 17.55,
+          "textDecorationColor": "#333333",
+          "textDecorationLine": "underline",
+        }
+      }
+    >
+      Open the path
+    </Text>
+  </View>
+</>
+`;
+
+exports[`snapshots in light, dark and the inverted surface text link: turn (light) 1`] = `
+<>
+  <View
+    accessibilityRole="link"
+    accessibilityState={
+      {
+        "busy": undefined,
+        "checked": undefined,
+        "disabled": undefined,
+        "expanded": undefined,
+        "selected": undefined,
+      }
+    }
+    accessibilityValue={
+      {
+        "max": undefined,
+        "min": undefined,
+        "now": undefined,
+        "text": undefined,
+      }
+    }
+    accessible={true}
+    collapsable={false}
+    focusable={true}
+    onBlur={[Function]}
+    onClick={[Function]}
+    onFocus={[Function]}
+    onResponderGrant={[Function]}
+    onResponderMove={[Function]}
+    onResponderRelease={[Function]}
+    onResponderTerminate={[Function]}
+    onResponderTerminationRequest={[Function]}
+    onStartShouldSetResponder={[Function]}
+    style={
+      [
+        {
+          "alignSelf": "flex-start",
+          "justifyContent": "center",
+          "minHeight": 44,
+        },
+        false,
+      ]
+    }
+  >
+    <Text
+      style={
+        {
+          "color": "#E5E5E5",
+          "fontFamily": "Helvetica Neue",
+          "fontSize": 13,
+          "fontWeight": "400",
+          "lineHeight": 17.55,
+          "textDecorationColor": "#E5E5E5",
+          "textDecorationLine": "underline",
+        }
+      }
+    >
+      Open the path
+    </Text>
+  </View>
+</>
+`;
+
 exports[`snapshots in light, dark and the inverted surface text: dark 1`] = `
 <>
   <View

@@ -167,3 +167,15 @@ export const tabIndicator = 3;
 export const iconStroke = 2;
 export const iconNumber = 7.5;
 export const iconSize = 24;
+/**
+ * Blocks (after are.na): the border of a text tile (a block with no picture, its words centred in a
+ * square; 1px hairline in a small strip), the gap of the dense edge-to-edge grid, and the track under a
+ * block that shows progress.
+ */
+export const tileBorder = 2;
+export const denseGap = 2;
+export const gaugeHeight = 3;
+/** The line under the current tab of a row of text tabs (TextTabs), and a thin progress track. */
+export const lineIndicator = 2;
+/** Drawn size of the display switch's icon. */
+export const displayIcon = 20;

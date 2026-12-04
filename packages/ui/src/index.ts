@@ -14,4 +14,4 @@ export * from "./theme/preference";
 export * from "./atoms";
 export * from "./molecules";
 export * from "./layout";
-export * from "./storage/kv";
+export * from "./storage";

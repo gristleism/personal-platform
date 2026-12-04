@@ -1,6 +1,6 @@
 import { Text } from "react-native";
 import { LOOKS, press, render, snapshotLooks } from "../testing/render";
-import { Badge, Body, Button, Chip, Chips, Excerpt, IconButton, Meta, Option, Row, Stack, TextAction, TextField, Title, Toggle } from "./index";
+import { Badge, Body, Button, Chip, Chips, Excerpt, IconButton, Meta, Option, Row, Stack, TextAction, TextField, TextLink, Title, Toggle } from "./index";
 
 const noop = () => {};
 
@@ -35,6 +35,8 @@ describe("snapshots in light, dark and the inverted surface", () => {
         <TextAction label="Open" onPress={noop} />
       </Row>
     )));
+
+  test("text link", () => snapshotLooks(() => <TextLink label="Open the path" onPress={noop} />));
 
   test("chips and badges", () =>
     snapshotLooks(() => (
