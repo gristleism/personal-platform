@@ -1,0 +1,3709 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`every icon: dark 1`] = `
+<>
+  <RNSVGSvgView
+    accessible={false}
+    align="xMidYMid"
+    aria-hidden={true}
+    bbHeight={24}
+    bbWidth={24}
+    focusable={false}
+    height={24}
+    meetOrSlice={0}
+    minX={0}
+    minY={0}
+    pointerEvents="none"
+    style={
+      [
+        {
+          "backgroundColor": "transparent",
+          "borderWidth": 0,
+        },
+        {
+          "flex": 0,
+          "height": 24,
+          "width": 24,
+        },
+      ]
+    }
+    vbHeight={24}
+    vbWidth={24}
+    width={24}
+  >
+    <RNSVGGroup
+      fill={
+        {
+          "payload": 4278190080,
+          "type": 0,
+        }
+      }
+    >
+      <RNSVGPath
+        d="M7 4.5v15L19.5 12z"
+        fill={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        propList={
+          [
+            "fill",
+          ]
+        }
+      />
+    </RNSVGGroup>
+  </RNSVGSvgView>
+  <RNSVGSvgView
+    accessible={false}
+    align="xMidYMid"
+    aria-hidden={true}
+    bbHeight={24}
+    bbWidth={24}
+    focusable={false}
+    height={24}
+    meetOrSlice={0}
+    minX={0}
+    minY={0}
+    pointerEvents="none"
+    style={
+      [
+        {
+          "backgroundColor": "transparent",
+          "borderWidth": 0,
+        },
+        {
+          "flex": 0,
+          "height": 24,
+          "width": 24,
+        },
+      ]
+    }
+    vbHeight={24}
+    vbWidth={24}
+    width={24}
+  >
+    <RNSVGGroup
+      fill={
+        {
+          "payload": 4278190080,
+          "type": 0,
+        }
+      }
+    >
+      <RNSVGRect
+        fill={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        height={15}
+        propList={
+          [
+            "fill",
+          ]
+        }
+        width={4}
+        x={6}
+        y={4.5}
+      />
+      <RNSVGRect
+        fill={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        height={15}
+        propList={
+          [
+            "fill",
+          ]
+        }
+        width={4}
+        x={14}
+        y={4.5}
+      />
+    </RNSVGGroup>
+  </RNSVGSvgView>
+  <RNSVGSvgView
+    accessible={false}
+    align="xMidYMid"
+    aria-hidden={true}
+    bbHeight={24}
+    bbWidth={24}
+    focusable={false}
+    height={24}
+    meetOrSlice={0}
+    minX={0}
+    minY={0}
+    pointerEvents="none"
+    style={
+      [
+        {
+          "backgroundColor": "transparent",
+          "borderWidth": 0,
+        },
+        {
+          "flex": 0,
+          "height": 24,
+          "width": 24,
+        },
+      ]
+    }
+    vbHeight={24}
+    vbWidth={24}
+    width={24}
+  >
+    <RNSVGGroup
+      fill={
+        {
+          "payload": 4278190080,
+          "type": 0,
+        }
+      }
+    >
+      <RNSVGPath
+        d="M12 4 A8.5 8.5 0 1 1 4.6 8.3"
+        fill={null}
+        propList={
+          [
+            "fill",
+            "stroke",
+            "strokeWidth",
+            "strokeLinecap",
+          ]
+        }
+        stroke={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        strokeLinecap={2}
+        strokeWidth={2}
+      />
+      <RNSVGPath
+        d="M14.5 1.5 L12 4 L14.5 6.5"
+        fill={null}
+        propList={
+          [
+            "fill",
+            "stroke",
+            "strokeWidth",
+            "strokeLinecap",
+          ]
+        }
+        stroke={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        strokeLinecap={2}
+        strokeWidth={2}
+      />
+      <RNSVGText
+        content={null}
+        dx={[]}
+        dy={[]}
+        fill={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        font={
+          {
+            "fontFamily": "Helvetica Neue",
+            "fontSize": 7.5,
+            "textAnchor": "middle",
+          }
+        }
+        propList={
+          [
+            "fill",
+          ]
+        }
+        rotate={[]}
+        x={
+          [
+            12,
+          ]
+        }
+        y={
+          [
+            15.6,
+          ]
+        }
+      >
+        <RNSVGTSpan
+          content="15"
+          dx={[]}
+          dy={[]}
+          fill={
+            {
+              "payload": 4278190080,
+              "type": 0,
+            }
+          }
+          font={{}}
+          rotate={[]}
+          x={[]}
+          y={[]}
+        />
+      </RNSVGText>
+    </RNSVGGroup>
+  </RNSVGSvgView>
+  <RNSVGSvgView
+    accessible={false}
+    align="xMidYMid"
+    aria-hidden={true}
+    bbHeight={24}
+    bbWidth={24}
+    focusable={false}
+    height={24}
+    meetOrSlice={0}
+    minX={0}
+    minY={0}
+    pointerEvents="none"
+    style={
+      [
+        {
+          "backgroundColor": "transparent",
+          "borderWidth": 0,
+        },
+        {
+          "flex": 0,
+          "height": 24,
+          "width": 24,
+        },
+      ]
+    }
+    vbHeight={24}
+    vbWidth={24}
+    width={24}
+  >
+    <RNSVGGroup
+      fill={
+        {
+          "payload": 4278190080,
+          "type": 0,
+        }
+      }
+    >
+      <RNSVGPath
+        d="M12 4 A8.5 8.5 0 1 0 19.4 8.3"
+        fill={null}
+        propList={
+          [
+            "fill",
+            "stroke",
+            "strokeWidth",
+            "strokeLinecap",
+          ]
+        }
+        stroke={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        strokeLinecap={2}
+        strokeWidth={2}
+      />
+      <RNSVGPath
+        d="M9.5 1.5 L12 4 L9.5 6.5"
+        fill={null}
+        propList={
+          [
+            "fill",
+            "stroke",
+            "strokeWidth",
+            "strokeLinecap",
+          ]
+        }
+        stroke={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        strokeLinecap={2}
+        strokeWidth={2}
+      />
+      <RNSVGText
+        content={null}
+        dx={[]}
+        dy={[]}
+        fill={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        font={
+          {
+            "fontFamily": "Helvetica Neue",
+            "fontSize": 7.5,
+            "textAnchor": "middle",
+          }
+        }
+        propList={
+          [
+            "fill",
+          ]
+        }
+        rotate={[]}
+        x={
+          [
+            12,
+          ]
+        }
+        y={
+          [
+            15.6,
+          ]
+        }
+      >
+        <RNSVGTSpan
+          content="30"
+          dx={[]}
+          dy={[]}
+          fill={
+            {
+              "payload": 4278190080,
+              "type": 0,
+            }
+          }
+          font={{}}
+          rotate={[]}
+          x={[]}
+          y={[]}
+        />
+      </RNSVGText>
+    </RNSVGGroup>
+  </RNSVGSvgView>
+  <RNSVGSvgView
+    accessible={false}
+    align="xMidYMid"
+    aria-hidden={true}
+    bbHeight={24}
+    bbWidth={24}
+    focusable={false}
+    height={24}
+    meetOrSlice={0}
+    minX={0}
+    minY={0}
+    pointerEvents="none"
+    style={
+      [
+        {
+          "backgroundColor": "transparent",
+          "borderWidth": 0,
+        },
+        {
+          "flex": 0,
+          "height": 24,
+          "width": 24,
+        },
+      ]
+    }
+    vbHeight={24}
+    vbWidth={24}
+    width={24}
+  >
+    <RNSVGGroup
+      fill={
+        {
+          "payload": 4278190080,
+          "type": 0,
+        }
+      }
+    >
+      <RNSVGPath
+        d="M6 6 L18 18 M18 6 L6 18"
+        fill={
+          {
+            "payload": 4278190080,
+            "type": 0,
+          }
+        }
+        propList={
+          [
+            "stroke",
+            "strokeWidth",
+            "strokeLinecap",
+          ]
+        }
+        stroke={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        strokeLinecap={2}
+        strokeWidth={2}
+      />
+    </RNSVGGroup>
+  </RNSVGSvgView>
+  <RNSVGSvgView
+    accessible={false}
+    align="xMidYMid"
+    aria-hidden={true}
+    bbHeight={24}
+    bbWidth={24}
+    focusable={false}
+    height={24}
+    meetOrSlice={0}
+    minX={0}
+    minY={0}
+    pointerEvents="none"
+    style={
+      [
+        {
+          "backgroundColor": "transparent",
+          "borderWidth": 0,
+        },
+        {
+          "flex": 0,
+          "height": 24,
+          "width": 24,
+        },
+      ]
+    }
+    vbHeight={24}
+    vbWidth={24}
+    width={24}
+  >
+    <RNSVGGroup
+      fill={
+        {
+          "payload": 4278190080,
+          "type": 0,
+        }
+      }
+    >
+      <RNSVGCircle
+        cx={12}
+        cy={11}
+        fill={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        propList={
+          [
+            "fill",
+          ]
+        }
+        r={2}
+      />
+      <RNSVGPath
+        d="M12 13 V21"
+        fill={
+          {
+            "payload": 4278190080,
+            "type": 0,
+          }
+        }
+        propList={
+          [
+            "stroke",
+            "strokeWidth",
+          ]
+        }
+        stroke={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        strokeWidth={2}
+      />
+      <RNSVGPath
+        d="M8.5 14.5 A5 5 0 1 1 15.5 14.5"
+        fill={null}
+        propList={
+          [
+            "fill",
+            "stroke",
+            "strokeWidth",
+          ]
+        }
+        stroke={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        strokeWidth={2}
+      />
+      <RNSVGPath
+        d="M5.6 17.4 A9 9 0 1 1 18.4 17.4"
+        fill={null}
+        propList={
+          [
+            "fill",
+            "stroke",
+            "strokeWidth",
+          ]
+        }
+        stroke={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        strokeWidth={2}
+      />
+    </RNSVGGroup>
+  </RNSVGSvgView>
+  <RNSVGSvgView
+    accessible={false}
+    align="xMidYMid"
+    aria-hidden={true}
+    bbHeight={24}
+    bbWidth={24}
+    focusable={false}
+    height={24}
+    meetOrSlice={0}
+    minX={0}
+    minY={0}
+    pointerEvents="none"
+    style={
+      [
+        {
+          "backgroundColor": "transparent",
+          "borderWidth": 0,
+        },
+        {
+          "flex": 0,
+          "height": 24,
+          "width": 24,
+        },
+      ]
+    }
+    vbHeight={24}
+    vbWidth={24}
+    width={24}
+  >
+    <RNSVGGroup
+      fill={
+        {
+          "payload": 4278190080,
+          "type": 0,
+        }
+      }
+    >
+      <RNSVGPath
+        d="M12 5 V19 M5 12 H19"
+        fill={null}
+        propList={
+          [
+            "fill",
+            "stroke",
+            "strokeWidth",
+            "strokeLinecap",
+          ]
+        }
+        stroke={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        strokeLinecap={2}
+        strokeWidth={2}
+      />
+    </RNSVGGroup>
+  </RNSVGSvgView>
+  <RNSVGSvgView
+    accessible={false}
+    align="xMidYMid"
+    aria-hidden={true}
+    bbHeight={24}
+    bbWidth={24}
+    focusable={false}
+    height={24}
+    meetOrSlice={0}
+    minX={0}
+    minY={0}
+    pointerEvents="none"
+    style={
+      [
+        {
+          "backgroundColor": "transparent",
+          "borderWidth": 0,
+        },
+        {
+          "flex": 0,
+          "height": 24,
+          "width": 24,
+        },
+      ]
+    }
+    vbHeight={24}
+    vbWidth={24}
+    width={24}
+  >
+    <RNSVGGroup
+      fill={
+        {
+          "payload": 4278190080,
+          "type": 0,
+        }
+      }
+    >
+      <RNSVGPath
+        d="M5 12.5 L10 17.5 L19 6.5"
+        fill={null}
+        propList={
+          [
+            "fill",
+            "stroke",
+            "strokeWidth",
+            "strokeLinecap",
+          ]
+        }
+        stroke={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        strokeLinecap={2}
+        strokeWidth={2}
+      />
+    </RNSVGGroup>
+  </RNSVGSvgView>
+  <RNSVGSvgView
+    accessible={false}
+    align="xMidYMid"
+    aria-hidden={true}
+    bbHeight={24}
+    bbWidth={24}
+    focusable={false}
+    height={24}
+    meetOrSlice={0}
+    minX={0}
+    minY={0}
+    pointerEvents="none"
+    style={
+      [
+        {
+          "backgroundColor": "transparent",
+          "borderWidth": 0,
+        },
+        {
+          "flex": 0,
+          "height": 24,
+          "width": 24,
+        },
+      ]
+    }
+    vbHeight={24}
+    vbWidth={24}
+    width={24}
+  >
+    <RNSVGGroup
+      fill={
+        {
+          "payload": 4278190080,
+          "type": 0,
+        }
+      }
+    >
+      <RNSVGPath
+        d="M15 5 L8 12 L15 19"
+        fill={null}
+        propList={
+          [
+            "fill",
+            "stroke",
+            "strokeWidth",
+            "strokeLinecap",
+          ]
+        }
+        stroke={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        strokeLinecap={2}
+        strokeWidth={2}
+      />
+    </RNSVGGroup>
+  </RNSVGSvgView>
+  <RNSVGSvgView
+    accessible={false}
+    align="xMidYMid"
+    aria-hidden={true}
+    bbHeight={24}
+    bbWidth={24}
+    focusable={false}
+    height={24}
+    meetOrSlice={0}
+    minX={0}
+    minY={0}
+    pointerEvents="none"
+    style={
+      [
+        {
+          "backgroundColor": "transparent",
+          "borderWidth": 0,
+        },
+        {
+          "flex": 0,
+          "height": 24,
+          "width": 24,
+        },
+      ]
+    }
+    vbHeight={24}
+    vbWidth={24}
+    width={24}
+  >
+    <RNSVGGroup
+      fill={
+        {
+          "payload": 4278190080,
+          "type": 0,
+        }
+      }
+    >
+      <RNSVGPath
+        d="M9 5 L16 12 L9 19"
+        fill={null}
+        propList={
+          [
+            "fill",
+            "stroke",
+            "strokeWidth",
+            "strokeLinecap",
+          ]
+        }
+        stroke={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        strokeLinecap={2}
+        strokeWidth={2}
+      />
+    </RNSVGGroup>
+  </RNSVGSvgView>
+  <RNSVGSvgView
+    accessible={false}
+    align="xMidYMid"
+    aria-hidden={true}
+    bbHeight={24}
+    bbWidth={24}
+    focusable={false}
+    height={24}
+    meetOrSlice={0}
+    minX={0}
+    minY={0}
+    pointerEvents="none"
+    style={
+      [
+        {
+          "backgroundColor": "transparent",
+          "borderWidth": 0,
+        },
+        {
+          "flex": 0,
+          "height": 24,
+          "width": 24,
+        },
+      ]
+    }
+    vbHeight={24}
+    vbWidth={24}
+    width={24}
+  >
+    <RNSVGGroup
+      fill={
+        {
+          "payload": 4278190080,
+          "type": 0,
+        }
+      }
+    >
+      <RNSVGRect
+        fill={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        height={8}
+        propList={
+          [
+            "fill",
+          ]
+        }
+        width={8}
+        x={3}
+        y={3}
+      />
+      <RNSVGRect
+        fill={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        height={8}
+        propList={
+          [
+            "fill",
+          ]
+        }
+        width={8}
+        x={13}
+        y={3}
+      />
+      <RNSVGRect
+        fill={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        height={8}
+        propList={
+          [
+            "fill",
+          ]
+        }
+        width={8}
+        x={3}
+        y={13}
+      />
+      <RNSVGRect
+        fill={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        height={8}
+        propList={
+          [
+            "fill",
+          ]
+        }
+        width={8}
+        x={13}
+        y={13}
+      />
+    </RNSVGGroup>
+  </RNSVGSvgView>
+  <RNSVGSvgView
+    accessible={false}
+    align="xMidYMid"
+    aria-hidden={true}
+    bbHeight={24}
+    bbWidth={24}
+    focusable={false}
+    height={24}
+    meetOrSlice={0}
+    minX={0}
+    minY={0}
+    pointerEvents="none"
+    style={
+      [
+        {
+          "backgroundColor": "transparent",
+          "borderWidth": 0,
+        },
+        {
+          "flex": 0,
+          "height": 24,
+          "width": 24,
+        },
+      ]
+    }
+    vbHeight={24}
+    vbWidth={24}
+    width={24}
+  >
+    <RNSVGGroup
+      fill={
+        {
+          "payload": 4278190080,
+          "type": 0,
+        }
+      }
+    >
+      <RNSVGRect
+        fill={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        height={5}
+        propList={
+          [
+            "fill",
+          ]
+        }
+        width={5}
+        x={3}
+        y={3}
+      />
+      <RNSVGRect
+        fill={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        height={5}
+        propList={
+          [
+            "fill",
+          ]
+        }
+        width={5}
+        x={10}
+        y={3}
+      />
+      <RNSVGRect
+        fill={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        height={5}
+        propList={
+          [
+            "fill",
+          ]
+        }
+        width={5}
+        x={17}
+        y={3}
+      />
+      <RNSVGRect
+        fill={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        height={5}
+        propList={
+          [
+            "fill",
+          ]
+        }
+        width={5}
+        x={3}
+        y={10}
+      />
+      <RNSVGRect
+        fill={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        height={5}
+        propList={
+          [
+            "fill",
+          ]
+        }
+        width={5}
+        x={10}
+        y={10}
+      />
+      <RNSVGRect
+        fill={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        height={5}
+        propList={
+          [
+            "fill",
+          ]
+        }
+        width={5}
+        x={17}
+        y={10}
+      />
+      <RNSVGRect
+        fill={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        height={5}
+        propList={
+          [
+            "fill",
+          ]
+        }
+        width={5}
+        x={3}
+        y={17}
+      />
+      <RNSVGRect
+        fill={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        height={5}
+        propList={
+          [
+            "fill",
+          ]
+        }
+        width={5}
+        x={10}
+        y={17}
+      />
+      <RNSVGRect
+        fill={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        height={5}
+        propList={
+          [
+            "fill",
+          ]
+        }
+        width={5}
+        x={17}
+        y={17}
+      />
+    </RNSVGGroup>
+  </RNSVGSvgView>
+  <RNSVGSvgView
+    accessible={false}
+    align="xMidYMid"
+    aria-hidden={true}
+    bbHeight={24}
+    bbWidth={24}
+    focusable={false}
+    height={24}
+    meetOrSlice={0}
+    minX={0}
+    minY={0}
+    pointerEvents="none"
+    style={
+      [
+        {
+          "backgroundColor": "transparent",
+          "borderWidth": 0,
+        },
+        {
+          "flex": 0,
+          "height": 24,
+          "width": 24,
+        },
+      ]
+    }
+    vbHeight={24}
+    vbWidth={24}
+    width={24}
+  >
+    <RNSVGGroup
+      fill={
+        {
+          "payload": 4278190080,
+          "type": 0,
+        }
+      }
+    >
+      <RNSVGRect
+        fill={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        height={8}
+        propList={
+          [
+            "fill",
+          ]
+        }
+        width={18}
+        x={3}
+        y={3}
+      />
+      <RNSVGRect
+        fill={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        height={8}
+        propList={
+          [
+            "fill",
+          ]
+        }
+        width={18}
+        x={3}
+        y={13}
+      />
+    </RNSVGGroup>
+  </RNSVGSvgView>
+  <RNSVGSvgView
+    accessible={false}
+    align="xMidYMid"
+    aria-hidden={true}
+    bbHeight={24}
+    bbWidth={24}
+    focusable={false}
+    height={24}
+    meetOrSlice={0}
+    minX={0}
+    minY={0}
+    pointerEvents="none"
+    style={
+      [
+        {
+          "backgroundColor": "transparent",
+          "borderWidth": 0,
+        },
+        {
+          "flex": 0,
+          "height": 24,
+          "width": 24,
+        },
+      ]
+    }
+    vbHeight={24}
+    vbWidth={24}
+    width={24}
+  >
+    <RNSVGGroup
+      fill={
+        {
+          "payload": 4278190080,
+          "type": 0,
+        }
+      }
+    >
+      <RNSVGPath
+        d="M3 5 H21 M3 12 H21 M3 19 H21"
+        fill={
+          {
+            "payload": 4278190080,
+            "type": 0,
+          }
+        }
+        propList={
+          [
+            "stroke",
+            "strokeWidth",
+            "strokeLinecap",
+          ]
+        }
+        stroke={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        strokeLinecap={2}
+        strokeWidth={2}
+      />
+    </RNSVGGroup>
+  </RNSVGSvgView>
+</>
+`;
+
+exports[`every icon: light 1`] = `
+<>
+  <RNSVGSvgView
+    accessible={false}
+    align="xMidYMid"
+    aria-hidden={true}
+    bbHeight={24}
+    bbWidth={24}
+    focusable={false}
+    height={24}
+    meetOrSlice={0}
+    minX={0}
+    minY={0}
+    pointerEvents="none"
+    style={
+      [
+        {
+          "backgroundColor": "transparent",
+          "borderWidth": 0,
+        },
+        {
+          "flex": 0,
+          "height": 24,
+          "width": 24,
+        },
+      ]
+    }
+    vbHeight={24}
+    vbWidth={24}
+    width={24}
+  >
+    <RNSVGGroup
+      fill={
+        {
+          "payload": 4278190080,
+          "type": 0,
+        }
+      }
+    >
+      <RNSVGPath
+        d="M7 4.5v15L19.5 12z"
+        fill={
+          {
+            "payload": 4281545523,
+            "type": 0,
+          }
+        }
+        propList={
+          [
+            "fill",
+          ]
+        }
+      />
+    </RNSVGGroup>
+  </RNSVGSvgView>
+  <RNSVGSvgView
+    accessible={false}
+    align="xMidYMid"
+    aria-hidden={true}
+    bbHeight={24}
+    bbWidth={24}
+    focusable={false}
+    height={24}
+    meetOrSlice={0}
+    minX={0}
+    minY={0}
+    pointerEvents="none"
+    style={
+      [
+        {
+          "backgroundColor": "transparent",
+          "borderWidth": 0,
+        },
+        {
+          "flex": 0,
+          "height": 24,
+          "width": 24,
+        },
+      ]
+    }
+    vbHeight={24}
+    vbWidth={24}
+    width={24}
+  >
+    <RNSVGGroup
+      fill={
+        {
+          "payload": 4278190080,
+          "type": 0,
+        }
+      }
+    >
+      <RNSVGRect
+        fill={
+          {
+            "payload": 4281545523,
+            "type": 0,
+          }
+        }
+        height={15}
+        propList={
+          [
+            "fill",
+          ]
+        }
+        width={4}
+        x={6}
+        y={4.5}
+      />
+      <RNSVGRect
+        fill={
+          {
+            "payload": 4281545523,
+            "type": 0,
+          }
+        }
+        height={15}
+        propList={
+          [
+            "fill",
+          ]
+        }
+        width={4}
+        x={14}
+        y={4.5}
+      />
+    </RNSVGGroup>
+  </RNSVGSvgView>
+  <RNSVGSvgView
+    accessible={false}
+    align="xMidYMid"
+    aria-hidden={true}
+    bbHeight={24}
+    bbWidth={24}
+    focusable={false}
+    height={24}
+    meetOrSlice={0}
+    minX={0}
+    minY={0}
+    pointerEvents="none"
+    style={
+      [
+        {
+          "backgroundColor": "transparent",
+          "borderWidth": 0,
+        },
+        {
+          "flex": 0,
+          "height": 24,
+          "width": 24,
+        },
+      ]
+    }
+    vbHeight={24}
+    vbWidth={24}
+    width={24}
+  >
+    <RNSVGGroup
+      fill={
+        {
+          "payload": 4278190080,
+          "type": 0,
+        }
+      }
+    >
+      <RNSVGPath
+        d="M12 4 A8.5 8.5 0 1 1 4.6 8.3"
+        fill={null}
+        propList={
+          [
+            "fill",
+            "stroke",
+            "strokeWidth",
+            "strokeLinecap",
+          ]
+        }
+        stroke={
+          {
+            "payload": 4281545523,
+            "type": 0,
+          }
+        }
+        strokeLinecap={2}
+        strokeWidth={2}
+      />
+      <RNSVGPath
+        d="M14.5 1.5 L12 4 L14.5 6.5"
+        fill={null}
+        propList={
+          [
+            "fill",
+            "stroke",
+            "strokeWidth",
+            "strokeLinecap",
+          ]
+        }
+        stroke={
+          {
+            "payload": 4281545523,
+            "type": 0,
+          }
+        }
+        strokeLinecap={2}
+        strokeWidth={2}
+      />
+      <RNSVGText
+        content={null}
+        dx={[]}
+        dy={[]}
+        fill={
+          {
+            "payload": 4281545523,
+            "type": 0,
+          }
+        }
+        font={
+          {
+            "fontFamily": "Helvetica Neue",
+            "fontSize": 7.5,
+            "textAnchor": "middle",
+          }
+        }
+        propList={
+          [
+            "fill",
+          ]
+        }
+        rotate={[]}
+        x={
+          [
+            12,
+          ]
+        }
+        y={
+          [
+            15.6,
+          ]
+        }
+      >
+        <RNSVGTSpan
+          content="15"
+          dx={[]}
+          dy={[]}
+          fill={
+            {
+              "payload": 4278190080,
+              "type": 0,
+            }
+          }
+          font={{}}
+          rotate={[]}
+          x={[]}
+          y={[]}
+        />
+      </RNSVGText>
+    </RNSVGGroup>
+  </RNSVGSvgView>
+  <RNSVGSvgView
+    accessible={false}
+    align="xMidYMid"
+    aria-hidden={true}
+    bbHeight={24}
+    bbWidth={24}
+    focusable={false}
+    height={24}
+    meetOrSlice={0}
+    minX={0}
+    minY={0}
+    pointerEvents="none"
+    style={
+      [
+        {
+          "backgroundColor": "transparent",
+          "borderWidth": 0,
+        },
+        {
+          "flex": 0,
+          "height": 24,
+          "width": 24,
+        },
+      ]
+    }
+    vbHeight={24}
+    vbWidth={24}
+    width={24}
+  >
+    <RNSVGGroup
+      fill={
+        {
+          "payload": 4278190080,
+          "type": 0,
+        }
+      }
+    >
+      <RNSVGPath
+        d="M12 4 A8.5 8.5 0 1 0 19.4 8.3"
+        fill={null}
+        propList={
+          [
+            "fill",
+            "stroke",
+            "strokeWidth",
+            "strokeLinecap",
+          ]
+        }
+        stroke={
+          {
+            "payload": 4281545523,
+            "type": 0,
+          }
+        }
+        strokeLinecap={2}
+        strokeWidth={2}
+      />
+      <RNSVGPath
+        d="M9.5 1.5 L12 4 L9.5 6.5"
+        fill={null}
+        propList={
+          [
+            "fill",
+            "stroke",
+            "strokeWidth",
+            "strokeLinecap",
+          ]
+        }
+        stroke={
+          {
+            "payload": 4281545523,
+            "type": 0,
+          }
+        }
+        strokeLinecap={2}
+        strokeWidth={2}
+      />
+      <RNSVGText
+        content={null}
+        dx={[]}
+        dy={[]}
+        fill={
+          {
+            "payload": 4281545523,
+            "type": 0,
+          }
+        }
+        font={
+          {
+            "fontFamily": "Helvetica Neue",
+            "fontSize": 7.5,
+            "textAnchor": "middle",
+          }
+        }
+        propList={
+          [
+            "fill",
+          ]
+        }
+        rotate={[]}
+        x={
+          [
+            12,
+          ]
+        }
+        y={
+          [
+            15.6,
+          ]
+        }
+      >
+        <RNSVGTSpan
+          content="30"
+          dx={[]}
+          dy={[]}
+          fill={
+            {
+              "payload": 4278190080,
+              "type": 0,
+            }
+          }
+          font={{}}
+          rotate={[]}
+          x={[]}
+          y={[]}
+        />
+      </RNSVGText>
+    </RNSVGGroup>
+  </RNSVGSvgView>
+  <RNSVGSvgView
+    accessible={false}
+    align="xMidYMid"
+    aria-hidden={true}
+    bbHeight={24}
+    bbWidth={24}
+    focusable={false}
+    height={24}
+    meetOrSlice={0}
+    minX={0}
+    minY={0}
+    pointerEvents="none"
+    style={
+      [
+        {
+          "backgroundColor": "transparent",
+          "borderWidth": 0,
+        },
+        {
+          "flex": 0,
+          "height": 24,
+          "width": 24,
+        },
+      ]
+    }
+    vbHeight={24}
+    vbWidth={24}
+    width={24}
+  >
+    <RNSVGGroup
+      fill={
+        {
+          "payload": 4278190080,
+          "type": 0,
+        }
+      }
+    >
+      <RNSVGPath
+        d="M6 6 L18 18 M18 6 L6 18"
+        fill={
+          {
+            "payload": 4278190080,
+            "type": 0,
+          }
+        }
+        propList={
+          [
+            "stroke",
+            "strokeWidth",
+            "strokeLinecap",
+          ]
+        }
+        stroke={
+          {
+            "payload": 4281545523,
+            "type": 0,
+          }
+        }
+        strokeLinecap={2}
+        strokeWidth={2}
+      />
+    </RNSVGGroup>
+  </RNSVGSvgView>
+  <RNSVGSvgView
+    accessible={false}
+    align="xMidYMid"
+    aria-hidden={true}
+    bbHeight={24}
+    bbWidth={24}
+    focusable={false}
+    height={24}
+    meetOrSlice={0}
+    minX={0}
+    minY={0}
+    pointerEvents="none"
+    style={
+      [
+        {
+          "backgroundColor": "transparent",
+          "borderWidth": 0,
+        },
+        {
+          "flex": 0,
+          "height": 24,
+          "width": 24,
+        },
+      ]
+    }
+    vbHeight={24}
+    vbWidth={24}
+    width={24}
+  >
+    <RNSVGGroup
+      fill={
+        {
+          "payload": 4278190080,
+          "type": 0,
+        }
+      }
+    >
+      <RNSVGCircle
+        cx={12}
+        cy={11}
+        fill={
+          {
+            "payload": 4281545523,
+            "type": 0,
+          }
+        }
+        propList={
+          [
+            "fill",
+          ]
+        }
+        r={2}
+      />
+      <RNSVGPath
+        d="M12 13 V21"
+        fill={
+          {
+            "payload": 4278190080,
+            "type": 0,
+          }
+        }
+        propList={
+          [
+            "stroke",
+            "strokeWidth",
+          ]
+        }
+        stroke={
+          {
+            "payload": 4281545523,
+            "type": 0,
+          }
+        }
+        strokeWidth={2}
+      />
+      <RNSVGPath
+        d="M8.5 14.5 A5 5 0 1 1 15.5 14.5"
+        fill={null}
+        propList={
+          [
+            "fill",
+            "stroke",
+            "strokeWidth",
+          ]
+        }
+        stroke={
+          {
+            "payload": 4281545523,
+            "type": 0,
+          }
+        }
+        strokeWidth={2}
+      />
+      <RNSVGPath
+        d="M5.6 17.4 A9 9 0 1 1 18.4 17.4"
+        fill={null}
+        propList={
+          [
+            "fill",
+            "stroke",
+            "strokeWidth",
+          ]
+        }
+        stroke={
+          {
+            "payload": 4281545523,
+            "type": 0,
+          }
+        }
+        strokeWidth={2}
+      />
+    </RNSVGGroup>
+  </RNSVGSvgView>
+  <RNSVGSvgView
+    accessible={false}
+    align="xMidYMid"
+    aria-hidden={true}
+    bbHeight={24}
+    bbWidth={24}
+    focusable={false}
+    height={24}
+    meetOrSlice={0}
+    minX={0}
+    minY={0}
+    pointerEvents="none"
+    style={
+      [
+        {
+          "backgroundColor": "transparent",
+          "borderWidth": 0,
+        },
+        {
+          "flex": 0,
+          "height": 24,
+          "width": 24,
+        },
+      ]
+    }
+    vbHeight={24}
+    vbWidth={24}
+    width={24}
+  >
+    <RNSVGGroup
+      fill={
+        {
+          "payload": 4278190080,
+          "type": 0,
+        }
+      }
+    >
+      <RNSVGPath
+        d="M12 5 V19 M5 12 H19"
+        fill={null}
+        propList={
+          [
+            "fill",
+            "stroke",
+            "strokeWidth",
+            "strokeLinecap",
+          ]
+        }
+        stroke={
+          {
+            "payload": 4281545523,
+            "type": 0,
+          }
+        }
+        strokeLinecap={2}
+        strokeWidth={2}
+      />
+    </RNSVGGroup>
+  </RNSVGSvgView>
+  <RNSVGSvgView
+    accessible={false}
+    align="xMidYMid"
+    aria-hidden={true}
+    bbHeight={24}
+    bbWidth={24}
+    focusable={false}
+    height={24}
+    meetOrSlice={0}
+    minX={0}
+    minY={0}
+    pointerEvents="none"
+    style={
+      [
+        {
+          "backgroundColor": "transparent",
+          "borderWidth": 0,
+        },
+        {
+          "flex": 0,
+          "height": 24,
+          "width": 24,
+        },
+      ]
+    }
+    vbHeight={24}
+    vbWidth={24}
+    width={24}
+  >
+    <RNSVGGroup
+      fill={
+        {
+          "payload": 4278190080,
+          "type": 0,
+        }
+      }
+    >
+      <RNSVGPath
+        d="M5 12.5 L10 17.5 L19 6.5"
+        fill={null}
+        propList={
+          [
+            "fill",
+            "stroke",
+            "strokeWidth",
+            "strokeLinecap",
+          ]
+        }
+        stroke={
+          {
+            "payload": 4281545523,
+            "type": 0,
+          }
+        }
+        strokeLinecap={2}
+        strokeWidth={2}
+      />
+    </RNSVGGroup>
+  </RNSVGSvgView>
+  <RNSVGSvgView
+    accessible={false}
+    align="xMidYMid"
+    aria-hidden={true}
+    bbHeight={24}
+    bbWidth={24}
+    focusable={false}
+    height={24}
+    meetOrSlice={0}
+    minX={0}
+    minY={0}
+    pointerEvents="none"
+    style={
+      [
+        {
+          "backgroundColor": "transparent",
+          "borderWidth": 0,
+        },
+        {
+          "flex": 0,
+          "height": 24,
+          "width": 24,
+        },
+      ]
+    }
+    vbHeight={24}
+    vbWidth={24}
+    width={24}
+  >
+    <RNSVGGroup
+      fill={
+        {
+          "payload": 4278190080,
+          "type": 0,
+        }
+      }
+    >
+      <RNSVGPath
+        d="M15 5 L8 12 L15 19"
+        fill={null}
+        propList={
+          [
+            "fill",
+            "stroke",
+            "strokeWidth",
+            "strokeLinecap",
+          ]
+        }
+        stroke={
+          {
+            "payload": 4281545523,
+            "type": 0,
+          }
+        }
+        strokeLinecap={2}
+        strokeWidth={2}
+      />
+    </RNSVGGroup>
+  </RNSVGSvgView>
+  <RNSVGSvgView
+    accessible={false}
+    align="xMidYMid"
+    aria-hidden={true}
+    bbHeight={24}
+    bbWidth={24}
+    focusable={false}
+    height={24}
+    meetOrSlice={0}
+    minX={0}
+    minY={0}
+    pointerEvents="none"
+    style={
+      [
+        {
+          "backgroundColor": "transparent",
+          "borderWidth": 0,
+        },
+        {
+          "flex": 0,
+          "height": 24,
+          "width": 24,
+        },
+      ]
+    }
+    vbHeight={24}
+    vbWidth={24}
+    width={24}
+  >
+    <RNSVGGroup
+      fill={
+        {
+          "payload": 4278190080,
+          "type": 0,
+        }
+      }
+    >
+      <RNSVGPath
+        d="M9 5 L16 12 L9 19"
+        fill={null}
+        propList={
+          [
+            "fill",
+            "stroke",
+            "strokeWidth",
+            "strokeLinecap",
+          ]
+        }
+        stroke={
+          {
+            "payload": 4281545523,
+            "type": 0,
+          }
+        }
+        strokeLinecap={2}
+        strokeWidth={2}
+      />
+    </RNSVGGroup>
+  </RNSVGSvgView>
+  <RNSVGSvgView
+    accessible={false}
+    align="xMidYMid"
+    aria-hidden={true}
+    bbHeight={24}
+    bbWidth={24}
+    focusable={false}
+    height={24}
+    meetOrSlice={0}
+    minX={0}
+    minY={0}
+    pointerEvents="none"
+    style={
+      [
+        {
+          "backgroundColor": "transparent",
+          "borderWidth": 0,
+        },
+        {
+          "flex": 0,
+          "height": 24,
+          "width": 24,
+        },
+      ]
+    }
+    vbHeight={24}
+    vbWidth={24}
+    width={24}
+  >
+    <RNSVGGroup
+      fill={
+        {
+          "payload": 4278190080,
+          "type": 0,
+        }
+      }
+    >
+      <RNSVGRect
+        fill={
+          {
+            "payload": 4281545523,
+            "type": 0,
+          }
+        }
+        height={8}
+        propList={
+          [
+            "fill",
+          ]
+        }
+        width={8}
+        x={3}
+        y={3}
+      />
+      <RNSVGRect
+        fill={
+          {
+            "payload": 4281545523,
+            "type": 0,
+          }
+        }
+        height={8}
+        propList={
+          [
+            "fill",
+          ]
+        }
+        width={8}
+        x={13}
+        y={3}
+      />
+      <RNSVGRect
+        fill={
+          {
+            "payload": 4281545523,
+            "type": 0,
+          }
+        }
+        height={8}
+        propList={
+          [
+            "fill",
+          ]
+        }
+        width={8}
+        x={3}
+        y={13}
+      />
+      <RNSVGRect
+        fill={
+          {
+            "payload": 4281545523,
+            "type": 0,
+          }
+        }
+        height={8}
+        propList={
+          [
+            "fill",
+          ]
+        }
+        width={8}
+        x={13}
+        y={13}
+      />
+    </RNSVGGroup>
+  </RNSVGSvgView>
+  <RNSVGSvgView
+    accessible={false}
+    align="xMidYMid"
+    aria-hidden={true}
+    bbHeight={24}
+    bbWidth={24}
+    focusable={false}
+    height={24}
+    meetOrSlice={0}
+    minX={0}
+    minY={0}
+    pointerEvents="none"
+    style={
+      [
+        {
+          "backgroundColor": "transparent",
+          "borderWidth": 0,
+        },
+        {
+          "flex": 0,
+          "height": 24,
+          "width": 24,
+        },
+      ]
+    }
+    vbHeight={24}
+    vbWidth={24}
+    width={24}
+  >
+    <RNSVGGroup
+      fill={
+        {
+          "payload": 4278190080,
+          "type": 0,
+        }
+      }
+    >
+      <RNSVGRect
+        fill={
+          {
+            "payload": 4281545523,
+            "type": 0,
+          }
+        }
+        height={5}
+        propList={
+          [
+            "fill",
+          ]
+        }
+        width={5}
+        x={3}
+        y={3}
+      />
+      <RNSVGRect
+        fill={
+          {
+            "payload": 4281545523,
+            "type": 0,
+          }
+        }
+        height={5}
+        propList={
+          [
+            "fill",
+          ]
+        }
+        width={5}
+        x={10}
+        y={3}
+      />
+      <RNSVGRect
+        fill={
+          {
+            "payload": 4281545523,
+            "type": 0,
+          }
+        }
+        height={5}
+        propList={
+          [
+            "fill",
+          ]
+        }
+        width={5}
+        x={17}
+        y={3}
+      />
+      <RNSVGRect
+        fill={
+          {
+            "payload": 4281545523,
+            "type": 0,
+          }
+        }
+        height={5}
+        propList={
+          [
+            "fill",
+          ]
+        }
+        width={5}
+        x={3}
+        y={10}
+      />
+      <RNSVGRect
+        fill={
+          {
+            "payload": 4281545523,
+            "type": 0,
+          }
+        }
+        height={5}
+        propList={
+          [
+            "fill",
+          ]
+        }
+        width={5}
+        x={10}
+        y={10}
+      />
+      <RNSVGRect
+        fill={
+          {
+            "payload": 4281545523,
+            "type": 0,
+          }
+        }
+        height={5}
+        propList={
+          [
+            "fill",
+          ]
+        }
+        width={5}
+        x={17}
+        y={10}
+      />
+      <RNSVGRect
+        fill={
+          {
+            "payload": 4281545523,
+            "type": 0,
+          }
+        }
+        height={5}
+        propList={
+          [
+            "fill",
+          ]
+        }
+        width={5}
+        x={3}
+        y={17}
+      />
+      <RNSVGRect
+        fill={
+          {
+            "payload": 4281545523,
+            "type": 0,
+          }
+        }
+        height={5}
+        propList={
+          [
+            "fill",
+          ]
+        }
+        width={5}
+        x={10}
+        y={17}
+      />
+      <RNSVGRect
+        fill={
+          {
+            "payload": 4281545523,
+            "type": 0,
+          }
+        }
+        height={5}
+        propList={
+          [
+            "fill",
+          ]
+        }
+        width={5}
+        x={17}
+        y={17}
+      />
+    </RNSVGGroup>
+  </RNSVGSvgView>
+  <RNSVGSvgView
+    accessible={false}
+    align="xMidYMid"
+    aria-hidden={true}
+    bbHeight={24}
+    bbWidth={24}
+    focusable={false}
+    height={24}
+    meetOrSlice={0}
+    minX={0}
+    minY={0}
+    pointerEvents="none"
+    style={
+      [
+        {
+          "backgroundColor": "transparent",
+          "borderWidth": 0,
+        },
+        {
+          "flex": 0,
+          "height": 24,
+          "width": 24,
+        },
+      ]
+    }
+    vbHeight={24}
+    vbWidth={24}
+    width={24}
+  >
+    <RNSVGGroup
+      fill={
+        {
+          "payload": 4278190080,
+          "type": 0,
+        }
+      }
+    >
+      <RNSVGRect
+        fill={
+          {
+            "payload": 4281545523,
+            "type": 0,
+          }
+        }
+        height={8}
+        propList={
+          [
+            "fill",
+          ]
+        }
+        width={18}
+        x={3}
+        y={3}
+      />
+      <RNSVGRect
+        fill={
+          {
+            "payload": 4281545523,
+            "type": 0,
+          }
+        }
+        height={8}
+        propList={
+          [
+            "fill",
+          ]
+        }
+        width={18}
+        x={3}
+        y={13}
+      />
+    </RNSVGGroup>
+  </RNSVGSvgView>
+  <RNSVGSvgView
+    accessible={false}
+    align="xMidYMid"
+    aria-hidden={true}
+    bbHeight={24}
+    bbWidth={24}
+    focusable={false}
+    height={24}
+    meetOrSlice={0}
+    minX={0}
+    minY={0}
+    pointerEvents="none"
+    style={
+      [
+        {
+          "backgroundColor": "transparent",
+          "borderWidth": 0,
+        },
+        {
+          "flex": 0,
+          "height": 24,
+          "width": 24,
+        },
+      ]
+    }
+    vbHeight={24}
+    vbWidth={24}
+    width={24}
+  >
+    <RNSVGGroup
+      fill={
+        {
+          "payload": 4278190080,
+          "type": 0,
+        }
+      }
+    >
+      <RNSVGPath
+        d="M3 5 H21 M3 12 H21 M3 19 H21"
+        fill={
+          {
+            "payload": 4278190080,
+            "type": 0,
+          }
+        }
+        propList={
+          [
+            "stroke",
+            "strokeWidth",
+            "strokeLinecap",
+          ]
+        }
+        stroke={
+          {
+            "payload": 4281545523,
+            "type": 0,
+          }
+        }
+        strokeLinecap={2}
+        strokeWidth={2}
+      />
+    </RNSVGGroup>
+  </RNSVGSvgView>
+</>
+`;
+
+exports[`every icon: turn (light) 1`] = `
+<>
+  <RNSVGSvgView
+    accessible={false}
+    align="xMidYMid"
+    aria-hidden={true}
+    bbHeight={24}
+    bbWidth={24}
+    focusable={false}
+    height={24}
+    meetOrSlice={0}
+    minX={0}
+    minY={0}
+    pointerEvents="none"
+    style={
+      [
+        {
+          "backgroundColor": "transparent",
+          "borderWidth": 0,
+        },
+        {
+          "flex": 0,
+          "height": 24,
+          "width": 24,
+        },
+      ]
+    }
+    vbHeight={24}
+    vbWidth={24}
+    width={24}
+  >
+    <RNSVGGroup
+      fill={
+        {
+          "payload": 4278190080,
+          "type": 0,
+        }
+      }
+    >
+      <RNSVGPath
+        d="M7 4.5v15L19.5 12z"
+        fill={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        propList={
+          [
+            "fill",
+          ]
+        }
+      />
+    </RNSVGGroup>
+  </RNSVGSvgView>
+  <RNSVGSvgView
+    accessible={false}
+    align="xMidYMid"
+    aria-hidden={true}
+    bbHeight={24}
+    bbWidth={24}
+    focusable={false}
+    height={24}
+    meetOrSlice={0}
+    minX={0}
+    minY={0}
+    pointerEvents="none"
+    style={
+      [
+        {
+          "backgroundColor": "transparent",
+          "borderWidth": 0,
+        },
+        {
+          "flex": 0,
+          "height": 24,
+          "width": 24,
+        },
+      ]
+    }
+    vbHeight={24}
+    vbWidth={24}
+    width={24}
+  >
+    <RNSVGGroup
+      fill={
+        {
+          "payload": 4278190080,
+          "type": 0,
+        }
+      }
+    >
+      <RNSVGRect
+        fill={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        height={15}
+        propList={
+          [
+            "fill",
+          ]
+        }
+        width={4}
+        x={6}
+        y={4.5}
+      />
+      <RNSVGRect
+        fill={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        height={15}
+        propList={
+          [
+            "fill",
+          ]
+        }
+        width={4}
+        x={14}
+        y={4.5}
+      />
+    </RNSVGGroup>
+  </RNSVGSvgView>
+  <RNSVGSvgView
+    accessible={false}
+    align="xMidYMid"
+    aria-hidden={true}
+    bbHeight={24}
+    bbWidth={24}
+    focusable={false}
+    height={24}
+    meetOrSlice={0}
+    minX={0}
+    minY={0}
+    pointerEvents="none"
+    style={
+      [
+        {
+          "backgroundColor": "transparent",
+          "borderWidth": 0,
+        },
+        {
+          "flex": 0,
+          "height": 24,
+          "width": 24,
+        },
+      ]
+    }
+    vbHeight={24}
+    vbWidth={24}
+    width={24}
+  >
+    <RNSVGGroup
+      fill={
+        {
+          "payload": 4278190080,
+          "type": 0,
+        }
+      }
+    >
+      <RNSVGPath
+        d="M12 4 A8.5 8.5 0 1 1 4.6 8.3"
+        fill={null}
+        propList={
+          [
+            "fill",
+            "stroke",
+            "strokeWidth",
+            "strokeLinecap",
+          ]
+        }
+        stroke={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        strokeLinecap={2}
+        strokeWidth={2}
+      />
+      <RNSVGPath
+        d="M14.5 1.5 L12 4 L14.5 6.5"
+        fill={null}
+        propList={
+          [
+            "fill",
+            "stroke",
+            "strokeWidth",
+            "strokeLinecap",
+          ]
+        }
+        stroke={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        strokeLinecap={2}
+        strokeWidth={2}
+      />
+      <RNSVGText
+        content={null}
+        dx={[]}
+        dy={[]}
+        fill={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        font={
+          {
+            "fontFamily": "Helvetica Neue",
+            "fontSize": 7.5,
+            "textAnchor": "middle",
+          }
+        }
+        propList={
+          [
+            "fill",
+          ]
+        }
+        rotate={[]}
+        x={
+          [
+            12,
+          ]
+        }
+        y={
+          [
+            15.6,
+          ]
+        }
+      >
+        <RNSVGTSpan
+          content="15"
+          dx={[]}
+          dy={[]}
+          fill={
+            {
+              "payload": 4278190080,
+              "type": 0,
+            }
+          }
+          font={{}}
+          rotate={[]}
+          x={[]}
+          y={[]}
+        />
+      </RNSVGText>
+    </RNSVGGroup>
+  </RNSVGSvgView>
+  <RNSVGSvgView
+    accessible={false}
+    align="xMidYMid"
+    aria-hidden={true}
+    bbHeight={24}
+    bbWidth={24}
+    focusable={false}
+    height={24}
+    meetOrSlice={0}
+    minX={0}
+    minY={0}
+    pointerEvents="none"
+    style={
+      [
+        {
+          "backgroundColor": "transparent",
+          "borderWidth": 0,
+        },
+        {
+          "flex": 0,
+          "height": 24,
+          "width": 24,
+        },
+      ]
+    }
+    vbHeight={24}
+    vbWidth={24}
+    width={24}
+  >
+    <RNSVGGroup
+      fill={
+        {
+          "payload": 4278190080,
+          "type": 0,
+        }
+      }
+    >
+      <RNSVGPath
+        d="M12 4 A8.5 8.5 0 1 0 19.4 8.3"
+        fill={null}
+        propList={
+          [
+            "fill",
+            "stroke",
+            "strokeWidth",
+            "strokeLinecap",
+          ]
+        }
+        stroke={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        strokeLinecap={2}
+        strokeWidth={2}
+      />
+      <RNSVGPath
+        d="M9.5 1.5 L12 4 L9.5 6.5"
+        fill={null}
+        propList={
+          [
+            "fill",
+            "stroke",
+            "strokeWidth",
+            "strokeLinecap",
+          ]
+        }
+        stroke={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        strokeLinecap={2}
+        strokeWidth={2}
+      />
+      <RNSVGText
+        content={null}
+        dx={[]}
+        dy={[]}
+        fill={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        font={
+          {
+            "fontFamily": "Helvetica Neue",
+            "fontSize": 7.5,
+            "textAnchor": "middle",
+          }
+        }
+        propList={
+          [
+            "fill",
+          ]
+        }
+        rotate={[]}
+        x={
+          [
+            12,
+          ]
+        }
+        y={
+          [
+            15.6,
+          ]
+        }
+      >
+        <RNSVGTSpan
+          content="30"
+          dx={[]}
+          dy={[]}
+          fill={
+            {
+              "payload": 4278190080,
+              "type": 0,
+            }
+          }
+          font={{}}
+          rotate={[]}
+          x={[]}
+          y={[]}
+        />
+      </RNSVGText>
+    </RNSVGGroup>
+  </RNSVGSvgView>
+  <RNSVGSvgView
+    accessible={false}
+    align="xMidYMid"
+    aria-hidden={true}
+    bbHeight={24}
+    bbWidth={24}
+    focusable={false}
+    height={24}
+    meetOrSlice={0}
+    minX={0}
+    minY={0}
+    pointerEvents="none"
+    style={
+      [
+        {
+          "backgroundColor": "transparent",
+          "borderWidth": 0,
+        },
+        {
+          "flex": 0,
+          "height": 24,
+          "width": 24,
+        },
+      ]
+    }
+    vbHeight={24}
+    vbWidth={24}
+    width={24}
+  >
+    <RNSVGGroup
+      fill={
+        {
+          "payload": 4278190080,
+          "type": 0,
+        }
+      }
+    >
+      <RNSVGPath
+        d="M6 6 L18 18 M18 6 L6 18"
+        fill={
+          {
+            "payload": 4278190080,
+            "type": 0,
+          }
+        }
+        propList={
+          [
+            "stroke",
+            "strokeWidth",
+            "strokeLinecap",
+          ]
+        }
+        stroke={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        strokeLinecap={2}
+        strokeWidth={2}
+      />
+    </RNSVGGroup>
+  </RNSVGSvgView>
+  <RNSVGSvgView
+    accessible={false}
+    align="xMidYMid"
+    aria-hidden={true}
+    bbHeight={24}
+    bbWidth={24}
+    focusable={false}
+    height={24}
+    meetOrSlice={0}
+    minX={0}
+    minY={0}
+    pointerEvents="none"
+    style={
+      [
+        {
+          "backgroundColor": "transparent",
+          "borderWidth": 0,
+        },
+        {
+          "flex": 0,
+          "height": 24,
+          "width": 24,
+        },
+      ]
+    }
+    vbHeight={24}
+    vbWidth={24}
+    width={24}
+  >
+    <RNSVGGroup
+      fill={
+        {
+          "payload": 4278190080,
+          "type": 0,
+        }
+      }
+    >
+      <RNSVGCircle
+        cx={12}
+        cy={11}
+        fill={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        propList={
+          [
+            "fill",
+          ]
+        }
+        r={2}
+      />
+      <RNSVGPath
+        d="M12 13 V21"
+        fill={
+          {
+            "payload": 4278190080,
+            "type": 0,
+          }
+        }
+        propList={
+          [
+            "stroke",
+            "strokeWidth",
+          ]
+        }
+        stroke={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        strokeWidth={2}
+      />
+      <RNSVGPath
+        d="M8.5 14.5 A5 5 0 1 1 15.5 14.5"
+        fill={null}
+        propList={
+          [
+            "fill",
+            "stroke",
+            "strokeWidth",
+          ]
+        }
+        stroke={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        strokeWidth={2}
+      />
+      <RNSVGPath
+        d="M5.6 17.4 A9 9 0 1 1 18.4 17.4"
+        fill={null}
+        propList={
+          [
+            "fill",
+            "stroke",
+            "strokeWidth",
+          ]
+        }
+        stroke={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        strokeWidth={2}
+      />
+    </RNSVGGroup>
+  </RNSVGSvgView>
+  <RNSVGSvgView
+    accessible={false}
+    align="xMidYMid"
+    aria-hidden={true}
+    bbHeight={24}
+    bbWidth={24}
+    focusable={false}
+    height={24}
+    meetOrSlice={0}
+    minX={0}
+    minY={0}
+    pointerEvents="none"
+    style={
+      [
+        {
+          "backgroundColor": "transparent",
+          "borderWidth": 0,
+        },
+        {
+          "flex": 0,
+          "height": 24,
+          "width": 24,
+        },
+      ]
+    }
+    vbHeight={24}
+    vbWidth={24}
+    width={24}
+  >
+    <RNSVGGroup
+      fill={
+        {
+          "payload": 4278190080,
+          "type": 0,
+        }
+      }
+    >
+      <RNSVGPath
+        d="M12 5 V19 M5 12 H19"
+        fill={null}
+        propList={
+          [
+            "fill",
+            "stroke",
+            "strokeWidth",
+            "strokeLinecap",
+          ]
+        }
+        stroke={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        strokeLinecap={2}
+        strokeWidth={2}
+      />
+    </RNSVGGroup>
+  </RNSVGSvgView>
+  <RNSVGSvgView
+    accessible={false}
+    align="xMidYMid"
+    aria-hidden={true}
+    bbHeight={24}
+    bbWidth={24}
+    focusable={false}
+    height={24}
+    meetOrSlice={0}
+    minX={0}
+    minY={0}
+    pointerEvents="none"
+    style={
+      [
+        {
+          "backgroundColor": "transparent",
+          "borderWidth": 0,
+        },
+        {
+          "flex": 0,
+          "height": 24,
+          "width": 24,
+        },
+      ]
+    }
+    vbHeight={24}
+    vbWidth={24}
+    width={24}
+  >
+    <RNSVGGroup
+      fill={
+        {
+          "payload": 4278190080,
+          "type": 0,
+        }
+      }
+    >
+      <RNSVGPath
+        d="M5 12.5 L10 17.5 L19 6.5"
+        fill={null}
+        propList={
+          [
+            "fill",
+            "stroke",
+            "strokeWidth",
+            "strokeLinecap",
+          ]
+        }
+        stroke={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        strokeLinecap={2}
+        strokeWidth={2}
+      />
+    </RNSVGGroup>
+  </RNSVGSvgView>
+  <RNSVGSvgView
+    accessible={false}
+    align="xMidYMid"
+    aria-hidden={true}
+    bbHeight={24}
+    bbWidth={24}
+    focusable={false}
+    height={24}
+    meetOrSlice={0}
+    minX={0}
+    minY={0}
+    pointerEvents="none"
+    style={
+      [
+        {
+          "backgroundColor": "transparent",
+          "borderWidth": 0,
+        },
+        {
+          "flex": 0,
+          "height": 24,
+          "width": 24,
+        },
+      ]
+    }
+    vbHeight={24}
+    vbWidth={24}
+    width={24}
+  >
+    <RNSVGGroup
+      fill={
+        {
+          "payload": 4278190080,
+          "type": 0,
+        }
+      }
+    >
+      <RNSVGPath
+        d="M15 5 L8 12 L15 19"
+        fill={null}
+        propList={
+          [
+            "fill",
+            "stroke",
+            "strokeWidth",
+            "strokeLinecap",
+          ]
+        }
+        stroke={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        strokeLinecap={2}
+        strokeWidth={2}
+      />
+    </RNSVGGroup>
+  </RNSVGSvgView>
+  <RNSVGSvgView
+    accessible={false}
+    align="xMidYMid"
+    aria-hidden={true}
+    bbHeight={24}
+    bbWidth={24}
+    focusable={false}
+    height={24}
+    meetOrSlice={0}
+    minX={0}
+    minY={0}
+    pointerEvents="none"
+    style={
+      [
+        {
+          "backgroundColor": "transparent",
+          "borderWidth": 0,
+        },
+        {
+          "flex": 0,
+          "height": 24,
+          "width": 24,
+        },
+      ]
+    }
+    vbHeight={24}
+    vbWidth={24}
+    width={24}
+  >
+    <RNSVGGroup
+      fill={
+        {
+          "payload": 4278190080,
+          "type": 0,
+        }
+      }
+    >
+      <RNSVGPath
+        d="M9 5 L16 12 L9 19"
+        fill={null}
+        propList={
+          [
+            "fill",
+            "stroke",
+            "strokeWidth",
+            "strokeLinecap",
+          ]
+        }
+        stroke={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        strokeLinecap={2}
+        strokeWidth={2}
+      />
+    </RNSVGGroup>
+  </RNSVGSvgView>
+  <RNSVGSvgView
+    accessible={false}
+    align="xMidYMid"
+    aria-hidden={true}
+    bbHeight={24}
+    bbWidth={24}
+    focusable={false}
+    height={24}
+    meetOrSlice={0}
+    minX={0}
+    minY={0}
+    pointerEvents="none"
+    style={
+      [
+        {
+          "backgroundColor": "transparent",
+          "borderWidth": 0,
+        },
+        {
+          "flex": 0,
+          "height": 24,
+          "width": 24,
+        },
+      ]
+    }
+    vbHeight={24}
+    vbWidth={24}
+    width={24}
+  >
+    <RNSVGGroup
+      fill={
+        {
+          "payload": 4278190080,
+          "type": 0,
+        }
+      }
+    >
+      <RNSVGRect
+        fill={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        height={8}
+        propList={
+          [
+            "fill",
+          ]
+        }
+        width={8}
+        x={3}
+        y={3}
+      />
+      <RNSVGRect
+        fill={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        height={8}
+        propList={
+          [
+            "fill",
+          ]
+        }
+        width={8}
+        x={13}
+        y={3}
+      />
+      <RNSVGRect
+        fill={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        height={8}
+        propList={
+          [
+            "fill",
+          ]
+        }
+        width={8}
+        x={3}
+        y={13}
+      />
+      <RNSVGRect
+        fill={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        height={8}
+        propList={
+          [
+            "fill",
+          ]
+        }
+        width={8}
+        x={13}
+        y={13}
+      />
+    </RNSVGGroup>
+  </RNSVGSvgView>
+  <RNSVGSvgView
+    accessible={false}
+    align="xMidYMid"
+    aria-hidden={true}
+    bbHeight={24}
+    bbWidth={24}
+    focusable={false}
+    height={24}
+    meetOrSlice={0}
+    minX={0}
+    minY={0}
+    pointerEvents="none"
+    style={
+      [
+        {
+          "backgroundColor": "transparent",
+          "borderWidth": 0,
+        },
+        {
+          "flex": 0,
+          "height": 24,
+          "width": 24,
+        },
+      ]
+    }
+    vbHeight={24}
+    vbWidth={24}
+    width={24}
+  >
+    <RNSVGGroup
+      fill={
+        {
+          "payload": 4278190080,
+          "type": 0,
+        }
+      }
+    >
+      <RNSVGRect
+        fill={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        height={5}
+        propList={
+          [
+            "fill",
+          ]
+        }
+        width={5}
+        x={3}
+        y={3}
+      />
+      <RNSVGRect
+        fill={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        height={5}
+        propList={
+          [
+            "fill",
+          ]
+        }
+        width={5}
+        x={10}
+        y={3}
+      />
+      <RNSVGRect
+        fill={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        height={5}
+        propList={
+          [
+            "fill",
+          ]
+        }
+        width={5}
+        x={17}
+        y={3}
+      />
+      <RNSVGRect
+        fill={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        height={5}
+        propList={
+          [
+            "fill",
+          ]
+        }
+        width={5}
+        x={3}
+        y={10}
+      />
+      <RNSVGRect
+        fill={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        height={5}
+        propList={
+          [
+            "fill",
+          ]
+        }
+        width={5}
+        x={10}
+        y={10}
+      />
+      <RNSVGRect
+        fill={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        height={5}
+        propList={
+          [
+            "fill",
+          ]
+        }
+        width={5}
+        x={17}
+        y={10}
+      />
+      <RNSVGRect
+        fill={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        height={5}
+        propList={
+          [
+            "fill",
+          ]
+        }
+        width={5}
+        x={3}
+        y={17}
+      />
+      <RNSVGRect
+        fill={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        height={5}
+        propList={
+          [
+            "fill",
+          ]
+        }
+        width={5}
+        x={10}
+        y={17}
+      />
+      <RNSVGRect
+        fill={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        height={5}
+        propList={
+          [
+            "fill",
+          ]
+        }
+        width={5}
+        x={17}
+        y={17}
+      />
+    </RNSVGGroup>
+  </RNSVGSvgView>
+  <RNSVGSvgView
+    accessible={false}
+    align="xMidYMid"
+    aria-hidden={true}
+    bbHeight={24}
+    bbWidth={24}
+    focusable={false}
+    height={24}
+    meetOrSlice={0}
+    minX={0}
+    minY={0}
+    pointerEvents="none"
+    style={
+      [
+        {
+          "backgroundColor": "transparent",
+          "borderWidth": 0,
+        },
+        {
+          "flex": 0,
+          "height": 24,
+          "width": 24,
+        },
+      ]
+    }
+    vbHeight={24}
+    vbWidth={24}
+    width={24}
+  >
+    <RNSVGGroup
+      fill={
+        {
+          "payload": 4278190080,
+          "type": 0,
+        }
+      }
+    >
+      <RNSVGRect
+        fill={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        height={8}
+        propList={
+          [
+            "fill",
+          ]
+        }
+        width={18}
+        x={3}
+        y={3}
+      />
+      <RNSVGRect
+        fill={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        height={8}
+        propList={
+          [
+            "fill",
+          ]
+        }
+        width={18}
+        x={3}
+        y={13}
+      />
+    </RNSVGGroup>
+  </RNSVGSvgView>
+  <RNSVGSvgView
+    accessible={false}
+    align="xMidYMid"
+    aria-hidden={true}
+    bbHeight={24}
+    bbWidth={24}
+    focusable={false}
+    height={24}
+    meetOrSlice={0}
+    minX={0}
+    minY={0}
+    pointerEvents="none"
+    style={
+      [
+        {
+          "backgroundColor": "transparent",
+          "borderWidth": 0,
+        },
+        {
+          "flex": 0,
+          "height": 24,
+          "width": 24,
+        },
+      ]
+    }
+    vbHeight={24}
+    vbWidth={24}
+    width={24}
+  >
+    <RNSVGGroup
+      fill={
+        {
+          "payload": 4278190080,
+          "type": 0,
+        }
+      }
+    >
+      <RNSVGPath
+        d="M3 5 H21 M3 12 H21 M3 19 H21"
+        fill={
+          {
+            "payload": 4278190080,
+            "type": 0,
+          }
+        }
+        propList={
+          [
+            "stroke",
+            "strokeWidth",
+            "strokeLinecap",
+          ]
+        }
+        stroke={
+          {
+            "payload": 4293256677,
+            "type": 0,
+          }
+        }
+        strokeLinecap={2}
+        strokeWidth={2}
+      />
+    </RNSVGGroup>
+  </RNSVGSvgView>
+</>
+`;

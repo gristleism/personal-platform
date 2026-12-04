@@ -6,7 +6,7 @@ const cwd = path.resolve(__dirname, "../..");
 // Pass the config object directly: ESLint cannot dynamic-import the config file inside jest.
 // eslint-disable-next-line @typescript-eslint/no-require-imports -- the config is CommonJS
 const eslint = new ESLint({ cwd, overrideConfigFile: true, overrideConfig: require("../../eslint.config.js") });
-const feedFile = path.join(cwd, "src/primitives/Probe.tsx");
+const feedFile = path.join(cwd, "src/atoms/Probe.tsx");
 const tokensFile = path.join(cwd, "src/theme/tokens.ts");
 
 async function messages(code: string, filePath: string) {

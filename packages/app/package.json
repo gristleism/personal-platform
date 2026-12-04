@@ -28,7 +28,8 @@
     "test": "jest"
   },
   "dependencies": {
-    "@platform/contracts": "workspace:*"
+    "@platform/contracts": "workspace:*",
+    "@platform/ui": "workspace:*"
   },
   "peerDependencies": {
     "expo": "~58.1.0",

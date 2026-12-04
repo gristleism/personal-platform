@@ -10,7 +10,8 @@ each app; the platform holds only what every app needs.
 ```
 packages/contracts   @platform/contracts  zod schemas of the platform endpoints        (README)
 packages/api         @platform/api        Hono-on-Workers kit + migrations/            (README)
-packages/app         @platform/app        Expo / React Native kit, theme, primitives   (README)
+packages/ui          @platform/ui         theme + component library (atoms, molecules, layout, forms) (README, DESIGN)
+packages/app         @platform/app        Expo / React Native kit: auth, http, errors, telemetry, widget (README)
 packages/tooling     @platform/tooling    scripts as bins, platform.config.json, vendoring (README)
 packages/worker      @platform/worker     an app's job worker: claim loop, runClaude, LaunchAgent (README)
 tsconfig.base.json, eslint.config.base.mjs  shared configs the packages (and apps) extend
@@ -20,6 +21,7 @@ scripts/new-app.sh                          make a new app (copier copy + vendor
 
 - [packages/contracts/README.md](packages/contracts/README.md)
 - [packages/api/README.md](packages/api/README.md)
+- [packages/ui/README.md](packages/ui/README.md) and [DESIGN.md](packages/ui/DESIGN.md)
 - [packages/app/README.md](packages/app/README.md)
 - [packages/tooling/README.md](packages/tooling/README.md)
 - [packages/worker/README.md](packages/worker/README.md)
@@ -64,7 +66,7 @@ secrets `CLOUDFLARE_API_TOKEN`/`CLOUDFLARE_ACCOUNT_ID`, `OWNER_SETUP_TOKEN`) and
 
 ## Checks
 
-`pnpm install && pnpm typecheck && pnpm lint && pnpm test` (all five packages). CI
+`pnpm install && pnpm typecheck && pnpm lint && pnpm test` (all six packages). CI
 (`.github/workflows/ci.yml`, GitHub-hosted) runs those, then generates an app with
 `scripts/new-app.sh` and runs its typecheck, lint, API and mobile unit tests and web e2e smoke.
 

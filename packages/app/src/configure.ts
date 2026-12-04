@@ -1,7 +1,7 @@
 import { configureTokenStore } from "./auth/tokenStore";
 import { exposeErrorsAs } from "./errors";
 import { exposeTelemetryAs } from "./telemetry";
-import { configureThemePreference } from "./theme/preference";
+import { configureThemePreference } from "@platform/ui/theme/preference";
 
 export type PlatformAppConfig = {
   /** Storage keys; keep an existing app's keys so installs keep their sign-in and settings. */

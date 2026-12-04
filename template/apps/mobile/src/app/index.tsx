@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { View } from "react-native";
 import { initSession, useSession } from "@platform/app/auth";
 import { signInForced } from "@platform/app/testHooks";
-import { useStyles, type UnitTheme } from "@platform/app/theme";
+import { useStyles, type UnitTheme } from "@platform/ui/theme";
 import { SignInScreen } from "../auth/SignInScreen";
 import { HomeScreen } from "../home/HomeScreen";
 
