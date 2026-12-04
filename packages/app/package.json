@@ -18,6 +18,7 @@
     "./telemetry": "./src/telemetry/index.ts",
     "./lifecycle": "./src/lifecycle.ts",
     "./testHooks": "./src/testHooks.ts",
+    "./widget": "./src/widget/index.ts",
     "./eslint": "./eslint/theme.js",
     "./package.json": "./package.json"
   },
