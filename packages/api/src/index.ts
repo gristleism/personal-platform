@@ -2,6 +2,7 @@
  * @platform/api: the Hono-on-Workers kit every personal app shares (request
  * log, CORS, body limits, /health, bearer tokens, Sign in with Apple, device
  * pairing, error log + cron/queue recording, telemetry, the widget's /v1/today,
+ * background jobs,
  * helpers). See README.md.
  */
 export * from "./env";
@@ -16,4 +17,5 @@ export * from "./errors";
 export * from "./errorRoutes";
 export * from "./telemetryRoutes";
 export * from "./today";
+export * from "./jobs";
 export * from "./schemas";

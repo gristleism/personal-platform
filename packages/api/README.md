@@ -2,7 +2,8 @@
 
 The Hono-on-Cloudflare-Workers kit every personal app shares: request log and
 request id, CORS, body limits, `/health`, bearer tokens, Sign in with Apple,
-device pairing, error log with cron/queue recording, telemetry, and helpers.
+device pairing, error log with cron/queue recording, telemetry, background
+jobs, and helpers.
 Contracts (zod) are in `@platform/contracts`. No product code lives here.
 
 ## Exports
@@ -46,6 +47,37 @@ Contracts (zod) are in `@platform/contracts`. No product code lives here.
   `'widget'` to its `api_tokens` CHECK; the signed-in app mints the token with
   `POST /v1/auth/tokens {name: "Home widget", kind: "widget"}` and hands it to
   `registerWidgetSource` (`@platform/app/widget`).
+- Background jobs: `createJobRoutes<K>({jobTypes?, leaseSeconds = 120,
+  workerKinds = ["worker", "service"], validateInput?, validateOutput?,
+  pollIntervalMs = 1000})` returns `{jobRoutes, workerRoutes}`.
+  `jobRoutes` (mount at `/v1/jobs`, after `requireAuth`): `POST /` enqueue
+  (`EnqueueJobRequest`; 201, or 200 with the queued/running job that already
+  has the `dedupeKey`), `GET /` (`?status=&type=&limit=`, newest first,
+  `{jobs}`), `GET /:id`, `POST /:id/cancel` (queued or running; 409
+  `job_finished` otherwise; a running job's worker learns it on its next
+  heartbeat). `workerRoutes` (mount at `/v1/worker/jobs`; only `workerKinds`,
+  403 otherwise): `POST /claim` (`ClaimRequest`: the highest priority, oldest
+  queued job of `types`, or a running one whose lease passed; sets `running`,
+  `workerId`, the lease, `attempts + 1`, `startedAt`; long-polls every second
+  up to `waitSeconds` <= 25; `{job: Job | null}`), `POST /:id/heartbeat`
+  (extends the lease, stores `progress`), `POST /:id/complete` (`{output}`;
+  422 `invalid_output` when `validateOutput` says no, the job stays running),
+  `POST /:id/fail` (`{error, retry?}`: back to `queued` while
+  `attempts < maxAttempts` and `retry`, else `failed`). The three take an
+  optional `workerId`; 404 `not_found`, 409 `job_not_running` (with `status`)
+  or `lease_lost` (another worker has it, or a heartbeat after the lease
+  passed). A running job whose lease passed with no attempts left is failed
+  (`lease expired after N attempts`) by the next claim. Validation hooks take
+  `(type, value)` and return zod's `safeParse` shape (pass
+  `(t, v) => schemas[t].safeParse(v)`); a returned `data` is what is stored.
+  `enqueueJob(db, req)` (app code: crons, other routes; `{job, created}`),
+  `claimJob(db, {types, workerId, leaseSeconds?})`, `jobFromRow`.
+  `workerTokenRestriction({basePath?})` limits `worker` tokens to
+  `/v1/worker/jobs/*` and `GET /v1/me`; mount it right after `requireAuth`
+  like `widgetTokenRestriction()`. The app adds `worker: "wkr"` to its
+  `createTokenAuth` kinds (`WORKER_TOKEN_KIND` / `WORKER_TOKEN_CODE`) and mints
+  the worker's token with `POST /v1/auth/tokens {name, kind: "worker"}`. The
+  worker itself is `@platform/worker`.
 - Telemetry: `telemetryRoutes` (`/v1/telemetry`), `TelemetryBatch`,
   `TelemetrySummaryQuery`, `TelemetrySummary`.
 - Helpers: `parse` (zod -> 400 `invalid_request`), `readJson` (400
@@ -57,11 +89,25 @@ Contracts (zod) are in `@platform/contracts`. No product code lives here.
 
 `migrations/` creates the platform tables for a new app: `api_tokens`,
 `telemetry_events`, `device_pairings`, `error_log` + `cron_runs`,
-`owner_identities`. The `api_tokens` CHECK allows `device`, `service` and
-`widget`; an app made before `widget` was added owns its copy and adds the kind
-with its own migration (rebuild the table) when it serves `/v1/today`. Copy them into the app's own `migrations/` as its first
-files (the app's own tables follow). Better Everyday keeps its original
-migrations, which end in the same shape (plus its `worker` token kind).
+`owner_identities`, and `0006_jobs.sql`: `jobs` (claim index on `(status,
+priority DESC, created_at)`, a unique index on `dedupe_key` while queued or
+running) plus a rebuild of `api_tokens` whose CHECK adds `worker` to `device`,
+`service` and `widget`. `scripts/new-app.sh` copies them all into the app's
+`apps/api/migrations` as its first files (the app's own tables follow); the app
+owns its copies from then on.
+
+An existing app adopts a new platform migration by copying the file into its
+own `migrations/` under its next free number, never renumbering its own:
+Health (which has `0006_stack_training.sql`) copies `0006_jobs.sql` as
+`0007_jobs.sql`. `check-migrations` only asks for `NNNN_lower_snake.sql`
+names without duplicates or gaps, so the name after the number is free. If
+the app's `api_tokens` CHECK has other kinds than the platform's, add them to
+the rebuilt table's CHECK in its copy first. An app made before `widget` was
+added adds that kind the same way. Better Everyday keeps its original
+migrations, which end in the same shape (plus its own `worker` kind).
+
+The package's tests apply these migrations to Node's built-in SQLite
+(`test/sqliteD1.ts`, Node 22.13+) to test the job routes' SQL.
 
 ## A minimal app
 
@@ -73,11 +119,13 @@ import {
   runRecordedCron, telemetryRoutes, widgetTokenRestriction, type PlatformEnv,
 } from "@platform/api";
 
-type TokenKind = "device" | "service" | "widget";
+type TokenKind = "device" | "service" | "widget" | "worker";
 type AppEnv = PlatformEnv<TokenKind, Env>; // Env from `wrangler types`
 
-const tokens = createTokenAuth<TokenKind>({ prefix: "hx", kinds: { device: "dev", service: "svc", widget: "wdg" } });
+const tokens = createTokenAuth<TokenKind>({ prefix: "hx", kinds: { device: "dev", service: "svc", widget: "wdg", worker: "wkr" } });
 const pairing = createPairingRoutes(tokens);
+// Job types and their output schemas are the app's (in its packages/shared).
+const jobs = createJobRoutes({ jobTypes: ["summarise"], validateOutput: (t, v) => outputSchemas[t].safeParse(v) });
 
 const app = new Hono<AppEnv>();
 app.use("*", requestLog);
@@ -88,10 +136,13 @@ app.route("/v1/auth/pair", pairing.publicRoutes);
 app.route("/v1/auth/apple", createAppleAuthRoutes(tokens));
 app.use("/v1/*", tokens.requireAuth);
 app.use("/v1/*", widgetTokenRestriction()); // right after requireAuth, before every other route
+app.use("/v1/*", workerTokenRestriction());
 app.route("/v1/auth/pair", pairing.approveRoutes);
 app.route("/v1/auth", tokens.routes);
 app.route("/v1/telemetry", telemetryRoutes);
 app.route("/v1/errors", errorRoutes);
+app.route("/v1/jobs", jobs.jobRoutes);
+app.route("/v1/worker/jobs", jobs.workerRoutes);
 app.route("/v1/today", createTodayRoute(async (c) => ({ /* the app's TodaySummary */ })));
 // ... the app's own routes ...
 app.notFound(notFoundHandler);
@@ -113,6 +164,6 @@ is the full example (it adds `hono/timing`, a `worker` token kind limited by
 ## Checks
 
 `pnpm --filter @platform/api typecheck`, `lint`, `test` (unit tests without
-bindings). Typechecking uses `@cloudflare/workers-types`; an app compiles
+bindings; the job routes run against the migrations on Node's SQLite). Typechecking uses `@cloudflare/workers-types`; an app compiles
 these sources against its own generated `worker-configuration.d.ts`. The
 routes against D1 are tested by the app that mounts them.
