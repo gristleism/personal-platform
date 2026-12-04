@@ -4,7 +4,8 @@
  *   theme      tokens, ThemeProvider, useTheme / useSurfaceTheme / useStyles, SurfaceProvider, preference
  *   atoms      text, buttons, chips, badge, text field, toggle, option, Row / Stack
  *   molecules  cards and blocks, section label, segment bar, tiles
- *   layout     top bar, tab bar
+ *   layout     page, header, tab bars, sheet, modal screen, toast, empty and loading states
+ *   forms      useForm, Field, FormScroll, FormError, SubmitButton, SubmitError (DESIGN.md §5)
  *   storage    keyStorage (one persisted string per key; UI preferences use it)
  *
  * Icons are a separate entry, `@platform/ui/icons` (needs react-native-svg).
@@ -14,4 +15,5 @@ export * from "./theme/preference";
 export * from "./atoms";
 export * from "./molecules";
 export * from "./layout";
+export * from "./forms";
 export * from "./storage";

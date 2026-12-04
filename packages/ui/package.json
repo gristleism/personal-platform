@@ -12,6 +12,7 @@
     "./atoms": "./src/atoms/index.ts",
     "./molecules": "./src/molecules/index.ts",
     "./layout": "./src/layout/index.ts",
+    "./forms": "./src/forms/index.tsx",
     "./icons": "./src/icons/index.tsx",
     "./storage": "./src/storage/index.ts",
     "./web": "./src/web.ts",
