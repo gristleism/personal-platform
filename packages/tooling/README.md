@@ -29,6 +29,8 @@ purpose: `ci-plan`, `heartbeat` and `deploy-status` run before (or without)
 | `platform-bootstrap-cloudflare prod\|staging` | creates the D1 database, R2 bucket and queue named in `cloudflare` |
 | `platform-build-ios-asc [--check]` | EAS iOS build with the App Store Connect key from 1Password |
 | `platform-config env\|get\|check` | the config itself |
+| `platform-vendor update [--ref R] [--from SRC]` | replaces the app's `platform/` with the platform repo at a ref (see below) |
+| `platform-vendor check\|status` | fails when `platform/` differs from `MANIFEST.sha256` / prints the vendored version |
 
 ## Staging check hook
 
@@ -81,3 +83,25 @@ Other env vars the scripts read: `GITHUB_REPOSITORY`, `STAGING_URL`, `API_URL`
 
 Workflows cannot read the config. They keep the runner labels, workflow file names and
 default staging URL as literals; when you change one of those here, change the YAML too.
+
+## Vendoring (`platform-vendor`)
+
+Each app keeps a read-only copy of the platform at `platform/`: exactly the platform
+repo's `packages/`, `tsconfig.base.json` and `eslint.config.base.mjs` at one ref, plus
+`PLATFORM_VERSION` (`ref=`, `commit=`, `source=` lines) and `MANIFEST.sha256`
+(`sha256sum` format, sorted paths, every vendored file including `PLATFORM_VERSION`;
+`node_modules` is never part of it). Node and git only, no dependencies.
+
+- `platform-vendor update [--ref <tag|branch|sha>] [--from <git url|local path>] [--root <app>]`
+  fetches the ref shallow with plain `git` (default source
+  `https://github.com/gristleism/personal-platform` or `$PLATFORM_REPO`, default ref
+  the source's `HEAD`), so it works wherever git has credentials, replaces `platform/`
+  (installed `node_modules` inside it are kept) and writes the two files. A failed fetch
+  leaves the old copy alone. Run `pnpm install` afterwards.
+- `platform-vendor check` exits 1 listing `changed:` / `added:` / `missing:` files and
+  says to change the platform repo instead. Apps run it as `pnpm platform:check`, part
+  of `pnpm lint`.
+- `platform-vendor status` prints the ref and commit and whether the copy is intact.
+
+The app root is `--root`, else `$PLATFORM_ROOT`, else the nearest directory with
+`platform.config.json`. Code: `src/vendor.mjs`; tests: `test/vendor.test.mjs`.
