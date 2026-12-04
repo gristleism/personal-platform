@@ -132,5 +132,15 @@ no visual change (web screenshots before and after, pixel compared, plus its e2e
 2. Molecules: blocks and grids, rows and tables, text tabs, `DisplaySwitch` with `createPersistedStore`.
 3. Global layout: page, header and breadcrumb, tab bar, sheet, modal, empty / loading, toast.
 4. Forms: `useForm`, fields, `FormScroll` with the keyboard follower.
-5. Copier template (its dependency on `@platform/ui` lands in phase 1): new apps start from a `Page` with a header, tab bar and one
+5. Media (Ian, 2026-12-04: the players are generic enough): a separate entry `@platform/ui/media` with
+   optional peers `expo-audio`, `expo-video`, `react-native-webview`. Generic: the progress parts
+   (`ProgressBar`, `Scrubber`, `Gauge`), the player look's tokens (track, round head, play button, drawn
+   icons), `AudioPlayer` (transport: play/pause, back 15, forward 30, scrubber, times, speed) and
+   `MiniPlayer` dock driven by a player state, the audio engine (`AudioEngine` over expo-audio with
+   lock-screen metadata, plus a fake for tests), `VideoPlayer` (poster, tap to play, controls) over
+   `VideoSurface` (expo-video / HTML video), the player clock (`playerClock`, element and expo bindings,
+   play / pause / completed events) and the YouTube embed. Stays in Marginalia: the podcast shelf, store,
+   downloads and progress events, episode notes, YouTube lesson segments and questions, the player sheet's
+   module link.
+6. Copier template (its dependency on `@platform/ui` lands in phase 1): new apps start from a `Page` with a header, tab bar and one
    form.
