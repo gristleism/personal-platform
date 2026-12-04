@@ -3,10 +3,15 @@
 // e2e/quiet.spec.ts). Use in an app's flat config:
 //
 //   const { themeRules } = require("@platform/app/eslint");
-//   module.exports = defineConfig([expoConfig, themeRules({ files: ["src/**/*.{ts,tsx}"] })]);
+//   module.exports = defineConfig([
+//     expoConfig,
+//     themeRules({ files: ["src/**/*.{ts,tsx}"], tokenFiles: ["src/theme/appTokens.ts"] }),
+//   ]);
 //
-// The package's own tokens.ts is the one exempt file; tests are exempt
-// because they pass literal values as fixtures.
+// `tokenFiles` are the files allowed literal visual values: the package
+// exempts its own src/theme/tokens.ts (the design system), an app exempts
+// its one file of app-only values. Tests are exempt because they pass
+// literal values as fixtures.
 const COLOR = "(#([0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})\\b|(rgb|rgba|hsl|hsla)\\s*\\()";
 const COLOR_RE = `/^\\s*${COLOR}/`;
 const TYPE_KEYS = "fontWeight|fontSize|lineHeight|fontFamily|letterSpacing|textTransform|fontStyle";
@@ -26,7 +31,7 @@ const negativeOf = (re) => [
   `Property[key.value=/^(${re})$/] > UnaryExpression.value[operator="-"] > Literal.argument[value!=0]`,
 ];
 
-const TOKENS = "@platform/app src/theme/tokens.ts";
+const TOKENS = "the token files (@platform/app src/theme/tokens.ts, or the app's own tokens file)";
 const colorMsg = `Use a colour from the theme (useUnitTheme / useTheme); literal colours belong only in ${TOKENS}.`;
 const themeRestrictions = [
   { selector: `Literal[value=${COLOR_RE}]`, message: colorMsg },
@@ -54,12 +59,13 @@ const TEST_FILES = "src/**/*.test.{ts,tsx}";
 
 /**
  * A flat-config block that applies the restrictions to `files` (default
- * `src/**` of the linted package), except tests and any `ignores` given.
+ * `src/**` of the linted package), except tests and the `tokenFiles` given
+ * (paths relative to the config, the only files allowed literal visual values).
  */
-function themeRules({ files = ["src/**/*.{ts,tsx}"], ignores = [] } = {}) {
+function themeRules({ files = ["src/**/*.{ts,tsx}"], tokenFiles = [] } = {}) {
   return {
     files,
-    ignores: [TEST_FILES, ...ignores],
+    ignores: [TEST_FILES, ...tokenFiles],
     rules: { "no-restricted-syntax": ["error", ...themeRestrictions] },
   };
 }

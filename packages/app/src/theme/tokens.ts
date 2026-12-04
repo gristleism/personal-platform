@@ -1,9 +1,11 @@
 /**
- * Every visual value in the app lives in this file: colours, type, fonts,
+ * The design system's visual values live in this file: colours, type, fonts,
  * weights, spacing, radius, hairline, touch target, media scrim, opacity.
- * Nothing else may contain a literal colour, font size, font weight or radius;
- * read them through `useUnitTheme()` / `useTheme()` (src/theme). The design is
- * being revised, so swapping this file should restyle the whole app.
+ * Nothing else in the platform may contain a literal colour, font size, font
+ * weight or radius; read them through `useUnitTheme()` / `useTheme()`
+ * (src/theme). An app keeps its own sizes (players, readers, bars...) in one
+ * app tokens file of its own, exempted by its `themeRules({ tokenFiles })`;
+ * nothing app-specific belongs here.
  *
  * Source: the design prototype's `:root` and its two dark blocks
  * (design/feed-proto/index.html) and CONTRACT.md "Quiet system" and "Matched to
@@ -31,7 +33,7 @@ export type SurfaceColors = {
 export type Palette = {
   /** Behind the feed (and around it on wide screens). */
   ground: string;
-  /** The page: app bar, read and look units. */
+  /** The page: headers, read and look units. */
   surface: string;
   ink: string;
   muted: string;
@@ -39,8 +41,6 @@ export type Palette = {
   raise: string;
   good: string;
   bad: string;
-  /** The square mark next to "N min left today" (text-coloured). */
-  timeDot: string;
   /** Behind text laid over media. */
   scrim: string;
   /** Text and controls laid over media. */
@@ -59,7 +59,6 @@ export const palettes: Record<Scheme, Palette> = {
     raise: "#F7F7F7",
     good: "#1F7A4D",
     bad: "#B3402E",
-    timeDot: "#333333",
     scrim: "rgba(12, 12, 11, 0.55)",
     onMedia: "#F6F6F3",
     turn: {
@@ -82,7 +81,6 @@ export const palettes: Record<Scheme, Palette> = {
     raise: "#1A1A1A",
     good: "#5FCB93",
     bad: "#EE8572",
-    timeDot: "#E5E5E5",
     scrim: "rgba(12, 12, 11, 0.55)",
     onMedia: "#F6F6F3",
     turn: {
@@ -149,31 +147,6 @@ export const hairline = 1;
 export const touch = 44;
 /** Minimum height of answer options and primary buttons. */
 export const optionHeight = 48;
-/** Size of the square source mark in the unit header. */
-export const markSize = 36;
-/** Square podcast artwork in a unit and in the player. */
-export const artSize = 64;
-/** Height of the two bottom bars (Today, Path, Library, Review / Topics, You, Settings). */
-export const navBarHeight = 52;
-/** Height of the segmented module line (one segment per module). */
-export const segmentHeight = 6;
-/** Track of a progress or scrub bar (the played part is drawn in the text colour). */
-export const barHeight = 2;
-/**
- * Players (dock, player sheet, podcast and video units). The play head is a
- * thin upright bar so it can never read as a tab underline or a module
- * segment; progress is always a gauge (track plus fill) next to a timecode,
- * never a lone line at an edge. `glyph` is the size of the drawn play
- * triangle and pause bars (no icon font).
- */
-export const player = {
-  thumbWidth: 4,
-  thumbHeight: 20,
-  glyph: 14,
-  pauseBarWidth: 4,
-} as const;
-/** The square time-left mark in the app bar. */
-export const dotSize = 7;
 /** Disabled controls. */
 export const disabledOpacity = 0.5;
 /** Pressed feedback on plain controls. */
@@ -183,36 +156,3 @@ export const underlineOffset = 3;
 /** Content width cap on wide screens (web / tablet). */
 export const maxContentWidth = 560;
 
-/**
- * The long read's paged reader (CONTRACT.md "Long read unit"): the one place
- * allowed a fourth text size. The learner steps through `sizes` with the
- * reader's two "A" controls; the default is 17 at line height 1.6. The bars
- * have fixed heights so the feed card can count pages for the same page box.
- */
-export const reader = {
-  sizes: [15, 17, 19],
-  defaultSizeIndex: 1,
-  lineHeightRatio: 1.6,
-  /** Page box: side, top and bottom padding around the text column. */
-  padX: space.xl,
-  padTop: space.xl,
-  padBottom: space.lg,
-  /** Top bar (close, title, text size). */
-  topBarHeight: 56,
-  /** Bottom bar: progress rule, then previous / position / next, then a little air. */
-  bottomRowHeight: 64,
-  bottomPad: space.sm,
-  /** The progress bar on the feed card. */
-  cardBarHeight: 2,
-} as const;
-/** Tallest a single picture in a post is drawn (pt); taller ones are cropped to cover. */
-export const mediaMaxHeight = 440;
-/** Aspect ratio range kept for a single picture in a post (width / height); outside it the picture is cropped. */
-export const mediaAspect = { min: 0.8, max: 1.8 } as const;
-/**
- * Chat transcript caps (CONTRACT.md "Quiet system": a conversation never grows
- * the feed). The transcript scrolls inside min(frac x window height, max):
- * socratic 46% / 380, ask 36% / 300. `stickSlop` is how close to the bottom
- * still counts as "at the newest message".
- */
-export const chatTranscript = { socratic: { frac: 0.46, max: 380 }, ask: { frac: 0.36, max: 300 }, stickSlop: 32 } as const;

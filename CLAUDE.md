@@ -5,7 +5,7 @@ packages plus a Copier template. Read `README.md` first; each package has a READ
 
 - `packages/contracts` (`@platform/contracts`): zod schemas of the platform endpoints (health, telemetry, errors, Sign in with Apple, pairing). Change a contract here first.
 - `packages/api` (`@platform/api`): Hono-on-Workers kit (request log, CORS, body limits, `/health`, bearer tokens via `createTokenAuth`, Apple, pairing, error log + cron/queue recording, telemetry, helpers) and `migrations/` (the platform tables; new apps copy them).
-- `packages/app` (`@platform/app`): Expo kit. `src/theme/tokens.ts` is the ONLY file with visual values (are.na reference); `themeRules` in `eslint/theme.js` enforces that in apps (no literal colours, type values, radii, shadows, spacing numbers); primitives, storage, auth (session, Apple, pairing, `SignInScreen`), base HTTP, error/telemetry reporters, web test hooks.
+- `packages/app` (`@platform/app`): Expo kit. `src/theme/tokens.ts` holds the design system's visual values (are.na reference); an app's own values go in its `apps/mobile/src/theme/appTokens.ts` (imported directly), the only other file `themeRules({tokenFiles})` exempts; `themeRules` in `eslint/theme.js` enforces that in apps (no literal colours, type values, radii, shadows, spacing numbers); primitives, storage, auth (session, Apple, pairing, `SignInScreen`), base HTTP, error/telemetry reporters, web test hooks.
 - `packages/tooling` (`@platform/tooling`): dependency-free Node/bash bins configured by the app's `platform.config.json` (verify, merge-when-green, ci-plan, heartbeat, deploy-status, check-migrations, smoke, staging-check, bootstrap-cloudflare, build-ios-asc) and `platform-vendor` (an app's `platform/` copy: `update`, `check`, `status`; `src/vendor.mjs`).
 - `template/` + `copier.yml`: a new app (`apps/api`, `apps/mobile`, `packages/shared`, `scripts/`, workflows, `platform.config.json`, `CLAUDE.md`). Files ending `.jinja` are rendered; GitHub expressions in workflow templates sit inside `{% raw %}` blocks. The template never contains the vendored files: `scripts/new-app.sh <dest> [copier args]` copies, vendors, copies the migrations, installs and runs `wrangler types`.
 
@@ -33,5 +33,4 @@ Merge to `main`, then tag `vX.Y.Z` and push the tag. Apps pick it up with `pnpm 
 
 ## Known follow-ups
 
-- `packages/app/src/theme/tokens.ts` still holds Better Everyday-only sizes (reader, player, nav bar, segment line, artwork, chat transcript, media) to be split into app token extensions.
 - In an app the vendored packages' own tests run as part of `pnpm test` (they verify the copy; about 10 s).

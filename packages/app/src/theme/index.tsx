@@ -5,12 +5,13 @@ import { getThemePreference, schemeOf, useThemeChoice } from "./preference";
 import * as T from "./tokens";
 
 /**
- * Theme: built from ./tokens (the only file with visual values).
+ * Theme: built from ./tokens (the design system's visual values; an app's own
+ * sizes live in the app and are imported directly, not carried here).
  *
  * - `ThemeProvider` follows the system colour scheme unless the user chose
  *   light or dark in Settings (./preference); on web `?theme=dark|light`
  *   overrides both (for screenshots).
- * - `useTheme()` gives the app-level palette (ground, surface, ink, timeDot...).
+ * - `useTheme()` gives the app-level palette (ground, surface, ink...).
  * - `useUnitTheme()` gives the colours of the surface a unit sits on
  *   (`bg fg muted line raise accent good bad`) plus type, spacing and fonts.
  *   `UnitSurface kind="turn"` flips its subtree to the inverted practice
@@ -37,22 +38,10 @@ type Shared = {
   hairline: number;
   touch: number;
   optionHeight: number;
-  markSize: number;
-  artSize: number;
-  barHeight: number;
-  navBarHeight: number;
-  segmentHeight: number;
-  player: typeof T.player;
-  dotSize: number;
   disabledOpacity: number;
   pressedOpacity: number;
   underlineOffset: number;
   maxContentWidth: number;
-  /** Long read reader sizes and page box (the reader's fourth text size lives here). */
-  reader: typeof T.reader;
-  mediaMaxHeight: number;
-  mediaAspect: typeof T.mediaAspect;
-  chatTranscript: typeof T.chatTranscript;
 };
 
 export type Theme = Shared & { palette: T.Palette; paper: UnitTheme; turn: UnitTheme };
@@ -90,21 +79,10 @@ export function makeTheme(scheme: Scheme, fontsState: FontsState = "loaded"): Th
     hairline: T.hairline,
     touch: T.touch,
     optionHeight: T.optionHeight,
-    markSize: T.markSize,
-    artSize: T.artSize,
-    barHeight: T.barHeight,
-    navBarHeight: T.navBarHeight,
-    segmentHeight: T.segmentHeight,
-    player: T.player,
-    dotSize: T.dotSize,
     disabledOpacity: T.disabledOpacity,
     pressedOpacity: T.pressedOpacity,
     underlineOffset: T.underlineOffset,
     maxContentWidth: T.maxContentWidth,
-    reader: T.reader,
-    mediaMaxHeight: T.mediaMaxHeight,
-    mediaAspect: T.mediaAspect,
-    chatTranscript: T.chatTranscript,
   };
   const media = { scrim: p.scrim, onMedia: p.onMedia };
   const paper: UnitTheme = {
@@ -148,7 +126,7 @@ export function ThemeProvider({ children, fonts = "loaded", scheme }: { children
   return <ThemeContext.Provider value={theme}>{children}</ThemeContext.Provider>;
 }
 
-/** App-level theme: palette (ground, surface, ink, timeDot...) and shared tokens. */
+/** App-level theme: palette (ground, surface, ink...) and shared tokens. */
 export const useTheme = (): Theme => useContext(ThemeContext);
 
 /** Theme of the surface this component sits on (paper, or the inverted practice surface). */

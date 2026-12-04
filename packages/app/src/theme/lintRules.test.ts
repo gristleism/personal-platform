@@ -59,6 +59,19 @@ describe("theme lint rules", () => {
     });
   }
 
+  it("exempts exactly the token files given (tokens.ts here), not its neighbours", async () => {
+    for (const file of ["src/theme/index.tsx", "src/theme/appTokens.ts", "src/auth/tokens.ts"]) {
+      expect((await messages('export const a = { color: "#fff" };', path.join(cwd, file))).length).toBeGreaterThan(0);
+    }
+  });
+
+  it("themeRules takes the app's token files", () => {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports -- the rule set is CommonJS
+    const { themeRules } = require("../../eslint/theme.js");
+    expect(themeRules({ tokenFiles: ["src/theme/appTokens.ts"] }).ignores).toEqual(["src/**/*.test.{ts,tsx}", "src/theme/appTokens.ts"]);
+    expect(themeRules().ignores).toEqual(["src/**/*.test.{ts,tsx}"]);
+  });
+
   it("allows theme-based styles, zero spacing and transparent", async () => {
     const code = `
       declare const t: any;

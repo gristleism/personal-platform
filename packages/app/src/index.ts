@@ -1,7 +1,7 @@
 /**
  * @platform/app: the Expo / React Native kit shared by the personal apps.
  *
- *   theme        tokens (the only file with visual values), ThemeProvider, useTheme/useUnitTheme/useStyles,
+ *   theme        tokens (the design system's visual values), ThemeProvider, useTheme/useUnitTheme/useStyles,
  *                UnitSurface, the light/dark preference
  *   primitives   Body, Title, Meta, Excerpt, Button, IconButton, Row, Stack, TextField
  *   storage      keyStorage (one persisted string per key)

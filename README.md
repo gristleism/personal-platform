@@ -68,7 +68,5 @@ secrets `CLOUDFLARE_API_TOKEN`/`CLOUDFLARE_ACCOUNT_ID`, `OWNER_SETUP_TOKEN`) and
 
 ## Known follow-ups
 
-- `packages/app/src/theme/tokens.ts` still holds sizes only Better Everyday uses (reader, player, nav
-  bar, segment line, artwork, chat transcript, media); they move to app token extensions later.
 - Better Everyday still runs its in-repo `platform/packages` copy; switching it to vendored mode
   (pinned to `v0.1.0`) is the next step of the extraction plan.
