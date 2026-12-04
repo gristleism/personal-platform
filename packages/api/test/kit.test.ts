@@ -113,7 +113,7 @@ describe("restrictTokenKind", () => {
     c.set("auth", { tokenId: "t", kind: c.req.header("x-kind") ?? "device" });
     return next();
   });
-  app.use("*", restrictTokenKind({ kind: "worker", allowPrefixes: ["/v1/worker/"], allowed: [["GET", /^\/v1\/feed$/]] }));
+  app.use("*", restrictTokenKind({ kind: "worker", allowPrefixes: ["/v1/worker/"], allowed: [["GET", /^\/v1\/items$/]] }));
   app.all("*", (c) => c.text("ok"));
   const call = (method: string, path: string, kind: string) => app.request(path, { method, headers: { "x-kind": kind } });
 
@@ -122,9 +122,9 @@ describe("restrictTokenKind", () => {
   });
   it("limits the kind to its prefixes and allow-list", async () => {
     expect((await call("POST", "/v1/worker/jobs/claim", "worker")).status).toBe(200);
-    expect((await call("GET", "/v1/feed/", "worker")).status).toBe(200);
-    expect((await call("HEAD", "/v1/feed", "worker")).status).toBe(200);
-    const res = await call("POST", "/v1/feed", "worker");
+    expect((await call("GET", "/v1/items/", "worker")).status).toBe(200);
+    expect((await call("HEAD", "/v1/items", "worker")).status).toBe(200);
+    const res = await call("POST", "/v1/items", "worker");
     expect(res.status).toBe(403);
     expect(await res.json()).toEqual({ error: "forbidden" });
   });
