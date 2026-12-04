@@ -1,0 +1,30 @@
+{
+  "name": "@platform/worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Job worker kit: claims an app's jobs from its API, runs handlers (Claude via the Agent SDK), reports back",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "platform-install-launchagent": "bin/install-launchagent.mjs"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@platform/contracts": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "eslint": "^9.39.5",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2",
+    "zod": "^3.25.76"
+  }
+}

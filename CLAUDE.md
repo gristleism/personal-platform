@@ -1,12 +1,13 @@
 # personal-platform
 
-The shared base of Ian's personal apps (Better Everyday, the health tracker, ...). pnpm workspace of four
+The shared base of Ian's personal apps (Better Everyday, the health tracker, ...). pnpm workspace of five
 packages plus a Copier template. Read `README.md` first; each package has a README.
 
-- `packages/contracts` (`@platform/contracts`): zod schemas of the platform endpoints (health, telemetry, errors, Sign in with Apple, pairing, the widget's `TodaySummary` + `WidgetSource`). Change a contract here first.
-- `packages/api` (`@platform/api`): Hono-on-Workers kit (request log, CORS, body limits, `/health`, bearer tokens via `createTokenAuth`, Apple, pairing, error log + cron/queue recording, telemetry, `createTodayRoute` + `widgetTokenRestriction` for the home-screen widget, helpers) and `migrations/` (the platform tables; new apps copy them).
+- `packages/contracts` (`@platform/contracts`): zod schemas of the platform endpoints (health, telemetry, errors, Sign in with Apple, pairing, the widget's `TodaySummary` + `WidgetSource`, background jobs: `Job`, claim/heartbeat/complete/fail, `WORKER_TOKEN_KIND`). Change a contract here first.
+- `packages/api` (`@platform/api`): Hono-on-Workers kit (request log, CORS, body limits, `/health`, bearer tokens via `createTokenAuth`, Apple, pairing, error log + cron/queue recording, telemetry, `createTodayRoute` + `widgetTokenRestriction` for the home-screen widget, `createJobRoutes` + `enqueueJob` + `workerTokenRestriction` for background jobs, helpers) and `migrations/` (the platform tables; new apps copy them; an existing app copies a new one in under its next free number, e.g. `0006_jobs.sql` as Health's `0007_jobs.sql`).
 - `packages/app` (`@platform/app`): Expo kit. `src/theme/tokens.ts` holds the design system's visual values (are.na reference); an app's own values go in its `apps/mobile/src/theme/appTokens.ts` (imported directly), the only other file `themeRules({tokenFiles})` exempts; `themeRules` in `eslint/theme.js` enforces that in apps (no literal colours, type values, radii, shadows, spacing numbers); primitives, storage, auth (session, Apple, pairing, `SignInScreen`), widget sources (`@platform/app/widget`: iOS keychain items the home-screen widget reads), base HTTP, error/telemetry reporters, web test hooks.
 - `packages/tooling` (`@platform/tooling`): dependency-free Node/bash bins configured by the app's `platform.config.json` (verify, merge-when-green, ci-plan, heartbeat, deploy-status, check-migrations, smoke, staging-check, bootstrap-cloudflare, build-ios-asc) and `platform-vendor` (an app's `platform/` copy: `update`, `check`, `status`; `src/vendor.mjs`).
+- `packages/worker` (`@platform/worker`): Node 22 kit for an app's own job worker on the Mac mini (`apps/worker`): `createWorker` (long-poll claim, heartbeats, output schema check, complete/fail, backoff, graceful stop), `runClaude` (Claude Agent SDK `query()` in a per-job folder, returns the JSON files in `out/`; the SDK is not a dependency here: the app's worker installs it), `platform-install-launchagent` (LaunchAgent plist). Job types, prompts and schemas stay in the app.
 - `template/` + `copier.yml`: a new app (`apps/api`, `apps/mobile`, `packages/shared`, `scripts/`, workflows, `platform.config.json`, `CLAUDE.md`). Files ending `.jinja` are rendered; GitHub expressions in workflow templates sit inside `{% raw %}` blocks. The template never contains the vendored files: `scripts/new-app.sh <dest> [copier args]` copies, vendors, copies the migrations, installs and runs `wrangler types`.
 
 ## Rules
@@ -20,7 +21,7 @@ packages plus a Copier template. Read `README.md` first; each package has a READ
 
 ```
 pnpm install
-pnpm typecheck && pnpm lint && pnpm test           # all four packages
+pnpm typecheck && pnpm lint && pnpm test           # all five packages
 scripts/new-app.sh /tmp/demo-app --defaults --data app_name="Demo App"
 cd /tmp/demo-app && pnpm typecheck && pnpm lint && pnpm test && pnpm test:e2e
 ```
