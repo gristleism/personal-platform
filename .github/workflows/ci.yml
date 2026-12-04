@@ -1,0 +1,73 @@
+name: CI
+
+# The platform's own checks, then an app generated from the template must pass its own
+# typecheck, lint (incl. platform:check), unit tests and web e2e smoke. GitHub-hosted runner
+# (free minutes), so it stays one lean job.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Packages + generated app
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          # new-app.sh vendors platform/ from this checkout's HEAD with git, and copier clones it.
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Packages - typecheck
+        run: pnpm typecheck
+      - name: Packages - lint
+        run: pnpm lint
+      - name: Packages - test
+        run: pnpm test
+
+      - name: Install Copier
+        run: pipx install 'copier>=9,<10'
+      - name: Generate an app from the template
+        run: scripts/new-app.sh "$RUNNER_TEMP/demo-app" --defaults --data app_name="Demo App"
+      - name: App - typecheck
+        working-directory: ${{ runner.temp }}/demo-app
+        run: pnpm typecheck
+      - name: App - lint (platform:check, migrations, eslint, typegen)
+        working-directory: ${{ runner.temp }}/demo-app
+        run: pnpm lint
+      - name: App - unit tests (API on workerd, mobile jest)
+        working-directory: ${{ runner.temp }}/demo-app
+        run: pnpm --filter @app/api --filter @app/mobile test
+      - name: App - Playwright browser
+        working-directory: ${{ runner.temp }}/demo-app
+        run: pnpm --filter @app/mobile exec playwright install --with-deps chromium
+      - name: App - web e2e smoke + a11y
+        working-directory: ${{ runner.temp }}/demo-app
+        env:
+          CI: "1"
+        run: pnpm test:e2e
+      - name: Upload Playwright results
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: demo-app-playwright
+          path: ${{ runner.temp }}/demo-app/apps/mobile/test-results/
+          retention-days: 7
+          if-no-files-found: ignore

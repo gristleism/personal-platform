@@ -1,0 +1,69 @@
+{
+  "name": "{{ slug }}",
+  "env": { "apiUrl": "{{ token_prefix | upper }}_API_URL", "apiToken": "{{ token_prefix | upper }}_API_TOKEN" },
+  "staging": { "url": "{{ staging_url }}" },
+  "api": { "authProbePath": "/v1/me" },
+  "github": {
+    "mainBranch": "main",
+    "ciWorkflow": "ci.yml",
+    "deployWorkflow": "deploy.yml",
+    "mergeQueue": { "label": "merge-queue", "ttlSeconds": 1500 }
+  },
+  "ci": {
+    "runnerLabels": ["self-hosted", "{{ runner_label }}"],
+    "defaultRunner": "self-hosted",
+    "fallbackRunner": "github",
+    "appPaths": [
+      "apps/mobile/",
+      "packages/shared/",
+      "platform/",
+      "pnpm-lock\\.yaml$",
+      "pnpm-workspace\\.yaml$",
+      "package\\.json$",
+      "\\.github/workflows/ci\\.yml$",
+      "scripts/ci-plan\\.sh$"
+    ]
+  },
+  "verify": {
+    "outDir": "verify-results",
+    "steps": [
+      { "name": "typecheck", "cmd": "pnpm typecheck", "quick": true },
+      { "name": "lint", "cmd": "pnpm lint", "quick": true },
+      { "name": "test", "cmd": "pnpm test", "quick": true },
+      { "name": "e2e", "cmd": "pnpm test:e2e", "env": { "CI": "1" }, "buildMarker": "apps/mobile/dist/index.html" },
+      {
+        "name": "staging",
+        "cmd": "node platform/packages/tooling/bin/staging-check.mjs",
+        "optIn": true,
+        "env": { "NODE_USE_ENV_PROXY": "1" }
+      }
+    ]
+  },
+  "migrations": { "dir": "apps/api/migrations" },
+  "deploy": { "graceMinutes": 20 },
+  "heartbeat": {
+    "checkName": "Heartbeat",
+    "errorsSinceMinutes": 120,
+    "cron": { "expression": "*/5 * * * *", "label": "5-minute cron", "maxAgeMinutes": 15 }
+  },
+  "stagingCheck": {
+    "command": "node platform/packages/tooling/bin/staging-check.mjs",
+    "checks": ["health", "telemetry", "errors"]
+  },
+  "cloudflare": {
+    "apiDir": "apps/api",
+    "wranglerConfig": "apps/api/wrangler.jsonc",
+    "pnpmFilter": "@app/api",
+    "d1": "{{ d1_name }}",
+    "ownerSecret": "OWNER_SETUP_TOKEN"
+  },
+  "ios": {
+    "mobileDir": "apps/mobile",
+    "easProfile": "testflight",
+    "opItem": "op://{{ app_name }}/App Store Connect API key",
+    "opItemEnv": "{{ token_prefix | upper }}_ASC_OP_ITEM",
+    "keychainService": "{{ slug }}-op",
+    "appleTeamId": "{{ apple_team_id }}",
+    "appleTeamType": "COMPANY_OR_ORGANIZATION"
+  }
+}

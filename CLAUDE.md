@@ -1,0 +1,36 @@
+# personal-platform
+
+The shared base of Ian's personal apps (Better Everyday, the health tracker, ...). pnpm workspace of four
+packages plus a Copier template. Read `README.md` first; each package has a README.
+
+- `packages/contracts` (`@platform/contracts`): zod schemas of the platform endpoints (health, telemetry, errors, Sign in with Apple, pairing). Change a contract here first.
+- `packages/api` (`@platform/api`): Hono-on-Workers kit (request log, CORS, body limits, `/health`, bearer tokens via `createTokenAuth`, Apple, pairing, error log + cron/queue recording, telemetry, helpers) and `migrations/` (the platform tables; new apps copy them).
+- `packages/app` (`@platform/app`): Expo kit. `src/theme/tokens.ts` holds the design system's visual values (are.na reference); an app's own values go in its `apps/mobile/src/theme/appTokens.ts` (imported directly), the only other file `themeRules({tokenFiles})` exempts; `themeRules` in `eslint/theme.js` enforces that in apps (no literal colours, type values, radii, shadows, spacing numbers); primitives, storage, auth (session, Apple, pairing, `SignInScreen`), base HTTP, error/telemetry reporters, web test hooks.
+- `packages/tooling` (`@platform/tooling`): dependency-free Node/bash bins configured by the app's `platform.config.json` (verify, merge-when-green, ci-plan, heartbeat, deploy-status, check-migrations, smoke, staging-check, bootstrap-cloudflare, build-ios-asc) and `platform-vendor` (an app's `platform/` copy: `update`, `check`, `status`; `src/vendor.mjs`).
+- `template/` + `copier.yml`: a new app (`apps/api`, `apps/mobile`, `packages/shared`, `scripts/`, workflows, `platform.config.json`, `CLAUDE.md`). Files ending `.jinja` are rendered; GitHub expressions in workflow templates sit inside `{% raw %}` blocks. The template never contains the vendored files: `scripts/new-app.sh <dest> [copier args]` copies, vendors, copies the migrations, installs and runs `wrangler types`.
+
+## Rules
+
+- No app product code: nothing about Better Everyday's feed, learning, topics, podcasts, videos, tutor, jobs, or any other app's features. App specifics are options, config or template answers.
+- These files are vendored into apps byte for byte (`packages/`, `tsconfig.base.json`, `eslint.config.base.mjs`), so a change here reaches every app at its next `pnpm platform:update`. Keep behaviour stable: token prefixes, error codes, SQL tables and routes do not change without a migration plan for every app.
+- Paths inside packages are relative to the package or to the repo root two levels up (`../../tsconfig.base.json`); the same holds in an app's `platform/`.
+- Never commit secrets.
+
+## Verify
+
+```
+pnpm install
+pnpm typecheck && pnpm lint && pnpm test           # all four packages
+scripts/new-app.sh /tmp/demo-app --defaults --data app_name="Demo App"
+cd /tmp/demo-app && pnpm typecheck && pnpm lint && pnpm test && pnpm test:e2e
+```
+
+`new-app.sh` uses this checkout's last commit (commit first). In a cloud session use the preinstalled Chromium (the template's Playwright config picks `/opt/pw-browsers/chromium` when it exists; do not run `playwright install`). The template's e2e serves on port 4273. CI (`.github/workflows/ci.yml`, ubuntu-latest, free minutes) does the same on every PR and push to main.
+
+## Release
+
+Merge to `main`, then tag `vX.Y.Z` and push the tag. Apps pick it up with `pnpm platform:update --ref vX.Y.Z && pnpm install` and `copier update --trust --vcs-ref vX.Y.Z`, each in its own PR merged with its own `scripts/merge-when-green.sh`.
+
+## Known follow-ups
+
+- In an app the vendored packages' own tests run as part of `pnpm test` (they verify the copy; about 10 s).

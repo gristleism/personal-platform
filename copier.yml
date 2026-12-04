@@ -1,0 +1,77 @@
+# Copier template for a new personal app on the platform. Make an app with
+#   scripts/new-app.sh <dest> [--data key=value ...]
+# (runs `copier copy`, vendors platform/ and installs). Update an existing app
+# with `copier update` in it (answers are in .copier-answers.yml).
+_subdirectory: template
+_min_copier_version: "9.0.0"
+_answers_file: .copier-answers.yml
+# Files Copier must never overwrite on `copier update` once the app owns them.
+_skip_if_exists:
+  - apps/mobile/src/home/*
+
+app_name:
+  type: str
+  help: The app's name as people see it (sign-in screen, home screen, App Store)
+  default: Health Tracker
+
+slug:
+  type: str
+  help: Lower-case slug (Expo slug, worker names, package names, D1 names)
+  default: "{{ app_name | lower | replace(' ', '-') }}"
+  validator: "{% if not (slug | regex_search('^[a-z][a-z0-9-]*[a-z0-9]$')) %}lower-case letters, digits and hyphens{% endif %}"
+
+token_prefix:
+  type: str
+  help: First segment of the app's tokens (e.g. ht -> ht_dev_...), also its storage key prefix
+  default: "{% for w in slug.split('-') %}{{ w[0] }}{% endfor %}"
+  validator: "{% if not (token_prefix | regex_search('^[a-z][a-z0-9]{0,7}$')) %}1 to 8 lower-case letters or digits{% endif %}"
+
+bundle_id:
+  type: str
+  help: iOS bundle identifier (also the Sign in with Apple audience)
+  default: "net.bladestudy.{{ slug | replace('-', '') }}"
+
+apple_team_id:
+  type: str
+  help: Apple developer team id (iOS builds with the App Store Connect key)
+  default: XGPA6VK8FF
+
+expo_owner:
+  type: str
+  help: Expo account that owns the EAS project
+  default: gristleism
+
+workers_subdomain:
+  type: str
+  help: Cloudflare workers.dev subdomain of the account
+  default: ianglover
+
+staging_url:
+  type: str
+  help: Deployed staging API
+  default: "https://{{ slug }}-api-staging.{{ workers_subdomain }}.workers.dev"
+
+production_url:
+  type: str
+  help: Deployed production API
+  default: "https://{{ slug }}-api.{{ workers_subdomain }}.workers.dev"
+
+d1_name:
+  type: str
+  help: D1 database name for production (staging adds -staging)
+  default: "{{ slug }}"
+
+github_repo:
+  type: str
+  help: GitHub repository (owner/name)
+  default: "gristleism/{{ slug }}"
+
+runner_label:
+  type: str
+  help: Label of the Mac mini's self-hosted Actions runner for this repo (CI runs on [self-hosted, <label>])
+  default: "{{ slug }}"
+
+timezone:
+  type: str
+  help: The owner's time zone (local days; TIME_ZONE var of the Worker)
+  default: America/New_York

@@ -1,0 +1,3 @@
+# Copy to .dev.vars for `wrangler dev` (gitignored). Dummy value only.
+# In Cloudflare: `wrangler secret put OWNER_SETUP_TOKEN [--env staging]`
+OWNER_SETUP_TOKEN=dev-setup-token-change-me

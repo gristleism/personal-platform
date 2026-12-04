@@ -1,0 +1,35 @@
+{
+  "name": "@app/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "cf-typegen": "wrangler types --strict-vars false --env-file .dev.vars.example",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "db:migrate:local": "wrangler d1 migrations apply DB --local",
+    "db:migrate:staging": "wrangler d1 migrations apply DB --remote --env staging",
+    "db:migrate:prod": "wrangler d1 migrations apply DB --remote",
+    "deploy:staging": "wrangler deploy --env staging",
+    "deploy:prod": "wrangler deploy",
+    "tail": "wrangler tail",
+    "tail:staging": "wrangler tail --env staging",
+    "typegen:check": "node scripts/typegen-check.mjs",
+    "lint": "eslint . && node scripts/typegen-check.mjs"
+  },
+  "dependencies": {
+    "@app/shared": "workspace:*",
+    "@platform/api": "workspace:*",
+    "hono": "^4.13.23",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.10.2",
+    "eslint": "^9.39.5",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.170.0"
+  }
+}

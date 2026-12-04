@@ -1,0 +1,7 @@
+/** Generated from the Copier answers (.copier-answers.yml); `copier update` keeps it in step. */
+export const APP_NAME = "{{ app_name }}";
+/** First segment of the app's tokens and of its storage keys. */
+export const TOKEN_PREFIX = "{{ token_prefix }}";
+/** Window globals (web) where telemetry and reported errors are exposed to tests and agents. */
+export const TELEMETRY_GLOBAL = "__{{ token_prefix | upper }}_TELEMETRY__";
+export const ERRORS_GLOBAL = "__{{ token_prefix | upper }}_ERRORS__";

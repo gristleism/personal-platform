@@ -1,3 +1,72 @@
 # personal-platform
 
-Shared platform for Ian's personal apps: Sign in with Apple and device tokens, the Cloudflare Worker + D1 kit, the Expo kit with the are.na-style design system, dev/ops tooling, and a Copier template for new apps. Extracted from Better Everyday.
+Shared platform for Ian's personal apps, extracted from Better Everyday: Sign in with Apple and device
+tokens, a Cloudflare Worker + D1 kit, an Expo kit with the are.na-style design system, dev/ops tooling
+(verify, merge-when-green, heartbeat, deploy status), and a Copier template for new apps. Features stay in
+each app; the platform holds only what every app needs.
+
+## Layout
+
+```
+packages/contracts   @platform/contracts  zod schemas of the platform endpoints        (README)
+packages/api         @platform/api        Hono-on-Workers kit + migrations/            (README)
+packages/app         @platform/app        Expo / React Native kit, theme, primitives   (README)
+packages/tooling     @platform/tooling    scripts as bins, platform.config.json, vendoring (README)
+tsconfig.base.json, eslint.config.base.mjs  shared configs the packages (and apps) extend
+template/ + copier.yml                      Copier template of a new app
+scripts/new-app.sh                          make a new app (copier copy + vendor + install)
+```
+
+- [packages/contracts/README.md](packages/contracts/README.md)
+- [packages/api/README.md](packages/api/README.md)
+- [packages/app/README.md](packages/app/README.md)
+- [packages/tooling/README.md](packages/tooling/README.md)
+
+## How apps use it
+
+Each app keeps a **vendored, read-only copy** at `platform/`: exactly this repo's `packages/`,
+`tsconfig.base.json` and `eslint.config.base.mjs` at one tag, plus `PLATFORM_VERSION` and
+`MANIFEST.sha256`. It is listed in the app's `pnpm-workspace.yaml` (`platform/packages/*`), so apps
+import `@platform/*` as workspace packages: no registry, no tokens in EAS or on runners. `pnpm lint` in
+the app runs `pnpm platform:check`, which fails when the copy differs from its manifest.
+
+## Make a new app
+
+```
+scripts/new-app.sh ~/code/health-tracker --data app_name="Health Tracker"
+# answers: app name, slug, token prefix, bundle id, Apple team id, Expo owner, workers.dev subdomain,
+# staging/production URLs (derived), D1 name, GitHub repo, Mac runner label, time zone
+cd ~/code/health-tracker && pnpm verify
+```
+
+It runs `copier copy` from this checkout's HEAD, vendors `platform/` from the same commit (its tag when
+HEAD is tagged), copies the platform migrations into `apps/api/migrations`, runs `pnpm install` and
+`wrangler types`, and makes a first commit. Add `--defaults` to take every default. The app then needs a
+GitHub repo, a runner on the Mac mini with its label, Cloudflare (`scripts/bootstrap-cloudflare.sh`,
+secrets `CLOUDFLARE_API_TOKEN`/`CLOUDFLARE_ACCOUNT_ID`, `OWNER_SETUP_TOKEN`) and an EAS project
+(`eas init`); its `CLAUDE.md` says how.
+
+## Release
+
+1. Change the platform here (PR, CI green, merge).
+2. Tag: `git tag vX.Y.Z && git push origin vX.Y.Z`.
+3. In each app, in its own PR: `pnpm platform:update --ref vX.Y.Z && pnpm install`, then
+   `copier update --trust --vcs-ref vX.Y.Z` for template changes, then `pnpm verify`.
+
+## Rules
+
+- No app product code here: nothing about one app's features (Better Everyday's feed, learning,
+  topics, podcasts, videos, tutor, jobs). Generic only; app specifics are passed in as options or config.
+- Never edit an app's `platform/` copy: change this repo, tag, update.
+- Never commit secrets.
+
+## Checks
+
+`pnpm install && pnpm typecheck && pnpm lint && pnpm test` (all packages). CI
+(`.github/workflows/ci.yml`, GitHub-hosted) runs those, then generates an app with
+`scripts/new-app.sh` and runs its typecheck, lint, API and mobile unit tests and web e2e smoke.
+
+## Known follow-ups
+
+- Better Everyday still runs its in-repo `platform/packages` copy; switching it to vendored mode
+  (pinned to `v0.1.0`) is the next step of the extraction plan.
