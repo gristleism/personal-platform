@@ -52,7 +52,7 @@ src/display    DisplaySwitch (separate entry: icons need react-native-svg)
 src/layout     Page, Section, Headline, Header + Breadcrumb + HeaderTitle + BackLink + HeaderAction + Brand, TabBar, TextTabBar, TopBar,
                Collapsible, KeepMounted, Sheet, ModalScreen, Toast, EmptyState, Loading
 src/keyboard   the iOS keyboard follower (Sheet and forms use it)
-src/forms      useForm, Field, FormScroll (keyboard), SubmitButton, FormError
+src/forms      useForm, Field, FormScroll (keyboard), SubmitButton, FormError, SubmitError
 ```
 
 Imports: `@platform/ui` (everything), or a layer: `@platform/ui/theme`, `/atoms`, `/molecules`, `/layout`,
@@ -97,7 +97,7 @@ One pattern for every form, from field state to the keyboard to the submit.
 const form = useForm({
   initial: { name: "", minutes: "15" },
   validate: { name: (v) => (v.trim() ? null : "Give it a name"), minutes: (v) => (isInt(v, 5, 30) ? null : "5 to 30 minutes") },
-  submit: async (values) => { await api.create(values); },        // throw FormError(message, fieldErrors?) for server errors
+  submit: async (values) => { await api.create(values); },        // throw SubmitError(message, fieldErrors?) for server errors
 });
 <FormScroll>                                                       // keyboard: keeps the focused field and the submit above it
   <Field form={form} name="name" label="Name" help="Two or three words" autoFocus />
@@ -107,20 +107,21 @@ const form = useForm({
 </FormScroll>
 ```
 
-- State is a pure reducer (`formReducer`, unit tested): values, touched, errors, `status`
-  (`idle | submitting | failed | done`), `formError`. Field errors show after the field is blurred or after a
+- State is a pure reducer (`formReducer` in `src/forms/model.ts`, unit tested): values, touched, errors,
+  server errors, `attempted`, `status` (`idle | submitting | failed | done`), `formError`. Field errors show after the field is blurred or after a
   submit attempt, never while typing the first time; a fixed field clears its error as you type.
 - Validation: per-field functions `(value, values) => string | null`, run on change, on blur and before
   submit. Submit with errors focuses the first bad field and does not call `submit`.
 - Submit: one in flight (double taps ignored), the button disabled and labelled by the app while busy,
-  `FormError` with a message thrown by `submit` (or a generic one) shown above the button; field errors from
-  the server go on their fields. Return on a field moves to the next field; on the last one it submits.
+  `FormError` shows the message of a `SubmitError` thrown by `submit` (any other throw shows the generic
+  `failedMessage`) above the button; a `SubmitError`'s field errors go on their fields until they change.
+  Return on a field moves to the next text field in the order of `initial`; on the last one it submits.
 - Keyboard: `FormScroll` is a ScrollView with `keyboardShouldPersistTaps`, iOS keyboard insets, and the
   keyboard follower moved from Marginalia (`useKeyboardFollow`: measures the focused input and scrolls it,
   plus its button row, above the keyboard; layered so a sheet's form does not move the page under it).
-  `Sheet` uses the same follower.
-- Fields render through `TextField` (and `Toggle`, `Option` groups via `field(name)` bindings), so a form's
-  look is the atoms' look; label 13 muted above, help or error 13 under (error in `bad` with words).
+  `Sheet` uses the same follower, so a form in a sheet puts its fields straight in the sheet (no `FormScroll`).
+- Fields render through `TextField` (`form.text(name)` gives the bindings `Field` uses); a `Toggle` or an
+  `Option` group binds with `form.values[name]` and `form.set(name, value)`. So a form's look is the atoms' look; label 13 muted above, help or error 13 under (error in `bad` with words).
 
 ## 6. Phases
 
