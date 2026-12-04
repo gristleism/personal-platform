@@ -1,0 +1,5 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+  # The vendored platform (read-only; `pnpm platform:update --ref <tag>` replaces it).
+  - "platform/packages/*"

@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "{{ app_name }}",
+    "slug": "{{ slug }}",
+    "owner": "{{ expo_owner }}",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "{{ slug | replace('-', '') }}",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "bundleIdentifier": "{{ bundle_id }}",
+      "supportsTablet": false,
+      "usesAppleSignIn": true,
+      "config": { "usesNonExemptEncryption": false }
+    },
+    "web": {
+      "output": "single",
+      "bundler": "metro"
+    },
+    "plugins": ["expo-router", "expo-secure-store", "expo-apple-authentication"],
+    "experiments": { "typedRoutes": true }
+  }
+}

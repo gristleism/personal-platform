@@ -1,0 +1,68 @@
+# {{ app_name }}
+
+Personal, single-user app on Ian's personal platform (github.com/gristleism/personal-platform). pnpm monorepo, generated from the platform's Copier template (answers in `.copier-answers.yml`).
+
+- `apps/api` — Cloudflare Worker (Hono) on `@platform/api`. D1 (`DB`). Top-level `wrangler.jsonc` is production; `--env staging` is staging. Vars: `ENVIRONMENT`, `GIT_SHA` (set by deploy), `CORS_ORIGINS`, `APPLE_AUDIENCES` (`{{ bundle_id }}`), `TIME_ZONE` (`{{ timezone }}`: the owner's local days). Routes in `src/index.ts`; the app's own routes go under `src/routes/` and after `requireAuth`.
+- `apps/mobile` — Expo SDK 58 / React Native with expo-router, on `@platform/app`. The web export is the autonomous test target. `src/app/_layout.tsx` (ThemeProvider, error boundary), `src/app/index.tsx` (sign-in gate), `src/home/HomeScreen.tsx` (first screen), `src/api/client.ts` (the app's API client on `createHttp`), `src/platform.ts` (storage keys `{{ token_prefix }}_api_token`, `{{ token_prefix }}_pending_pairing`, `{{ token_prefix }}_theme_v1`; never rename them), `src/appInfo.ts` (name and prefix from the Copier answers).
+- `packages/shared` (`@app/shared`) — zod schemas that are the API contract; re-exports `@platform/contracts`. Change the contract here first.
+- `platform/` — the **vendored, read-only** copy of the platform (`packages/{contracts,api,app,tooling}`, `tsconfig.base.json`, `eslint.config.base.mjs`, `PLATFORM_VERSION`, `MANIFEST.sha256`). Never edit it here: `pnpm lint` runs `pnpm platform:check`, which fails on any changed, added or missing file. To change it: change the platform repo, merge, tag `vX.Y.Z`, then here `pnpm platform:update --ref vX.Y.Z && pnpm install` (and `copier update` for template changes) in its own PR. `pnpm platform:status` prints the vendored version. Package docs: `platform/packages/*/README.md`.
+- `platform.config.json` — configuration of the platform tooling (`platform/packages/tooling/README.md`): verify steps, staging URL, runner labels, migrations dir, heartbeat, Cloudflare names, iOS build. `scripts/*` are thin wrappers around its bins.
+
+## Design system
+
+`@platform/app`'s `src/theme/tokens.ts` (in `platform/`) is the ONLY file with visual values (colours light/dark + the inverted surface, type sizes, weights, spacing scale, gutter, radius 0, hairline), matched to the are.na reference. Read them via `useUnitTheme()` / `useStyles(makeStyles)` from `@platform/app/theme` (define `makeStyles` at module level). Build screens from `@platform/app/primitives` (Body, Title, Meta, Excerpt, Button, IconButton, Row, Stack, TextField). The family is the system Helvetica Neue; no font files are loaded. `pnpm lint` enforces this with `themeRules` from `@platform/app/eslint` on all of `apps/mobile/src` except tests: no literal colours (transparent is fine), font weight/size/line height/family/letter spacing/transform/style, radius, shadow/elevation, or non-zero margin/padding/gap numbers. A value that is missing belongs in the platform's tokens (or, later, an app token extension), not in a component.
+
+Mobile sign-in: `@platform/app`'s session (`loading|signedOut|signedIn`, `useSession`, `initSession`, `signIn`, `signOut`; a 401 on any authenticated request signs out) gates `src/app/index.tsx`. `SignInScreen` (`src/auth/SignInScreen.tsx` passes the app's words) leads with Sign in with Apple on iOS; the pairing code is behind "Use a code instead"; "Use a token instead" checks a pasted token with `GET /v1/me`. Fixture mode (`EXPO_PUBLIC_USE_FIXTURES=1` or no API url) is always signed in and talks to no API. Web test hooks: `?theme=dark|light`, `?signin=1` (force the sign-in screen), `?signin=1&apple=1` (the Apple layout with a stand-in button).
+
+## Verify a change (all run locally, no credentials)
+
+`pnpm verify` runs everything below and writes `verify-results/latest.json` plus one log per step; `pnpm verify --quick` is typecheck, lint and unit tests; `--only e2e` / `--skip e2e` pick steps.
+
+```
+pnpm install
+pnpm typecheck
+pnpm lint                         # platform:check, migration numbering, eslint, theme rules, apps/api typegen:check
+pnpm test                         # API tests on local workerd with a real D1 (@cloudflare/vitest-plugin); mobile jest
+pnpm test:e2e                     # Playwright against the exported web build (fixture mode, port 4273), smoke + axe
+```
+
+`e2e/a11y.spec.ts` runs axe (WCAG 2/2.1 A+AA) on every screen in light and dark and fails on any serious/critical violation not in its `KNOWN_ISSUES` (rule + page regex + target regex + why); an entry that no longer occurs fails too. Do not skip rules. Add every new screen to it.
+
+`pnpm lint` also runs `apps/api` `typegen:check`, which fails when `worker-configuration.d.ts` differs from `wrangler types`; fix with `pnpm --filter @app/api cf-typegen`. Migrations live in `apps/api/migrations` (`0001`-`0005` are the platform's tables: `api_tokens`, `telemetry_events`, `device_pairings`, `error_log` + `cron_runs`, `owner_identities`); `pnpm lint` fails when two share a number or there is a gap. The API tests apply all migrations to the local D1 before running.
+
+`pnpm verify --staging` adds the `staging` step: `scripts/staging-check.mjs` calls the deployed API (`{{ token_prefix | upper }}_API_URL`, default staging; `{{ token_prefix | upper }}_API_TOKEN`, or `proxy` in a cloud session) and checks health, a telemetry round trip and `GET /v1/errors`.
+
+## Merge
+
+Merge only with `scripts/merge-when-green.sh <pr> --update --wait` (run it in the background). It merges `main` into the branch if it is behind, starts CI on that exact head, waits, and merges when every check passed. Exit 3 = behind `main`, 4 = checks running, 1 = a check failed, 6 (without `--wait`) = another PR is ahead in the queue. Merges take turns through the `merge-queue` label so `main` does not move under the PR being tested. Do not merge any other way.
+
+CI runs on the Mac mini's self-hosted runner (labels `self-hosted, {{ runner_label }}`). If no job has started there after 4 minutes, the merge script starts the run again on a GitHub-hosted runner; `CI_RUNNER=github scripts/merge-when-green.sh ...` goes straight to GitHub. CI is on demand: once when a PR is opened (not drafts) and when the merge script asks, not on every push. While you work, run `pnpm verify` locally. `scripts/ci-plan.sh` skips the e2e job when a PR touches none of `ci.appPaths`.
+
+## Deploy
+
+Merging to `main` runs CI, then deploys the API to staging (D1 migrations, then Worker): CI's last job on a push to `main` starts the `Deploy` workflow (`workflow_dispatch`, `target=staging`, `sha`). Backup: the two-hourly Heartbeat runs `scripts/deploy-status.mjs --heal`, which starts a missed staging deploy. Production is the manual `Deploy` workflow (its `target` input defaults to production, so pass `target=staging` for a staging redeploy). Both skip until the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repo secrets exist.
+
+First deploy: `CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=... scripts/bootstrap-cloudflare.sh staging` (and `prod`) creates the D1 databases and prints the ids to paste over `REPLACE_WITH_D1_ID` in `apps/api/wrangler.jsonc`; then `wrangler secret put OWNER_SETUP_TOKEN [--env staging]`. Never commit secrets; local ones go in `apps/api/.dev.vars` (gitignored, see `.dev.vars.example`).
+
+iOS: TestFlight builds run from the Expo connector (`build_run`, profile `testflight` = the staging API url, auto-submit). When signing changes the build runs on the Mac mini: `scripts/build-ios-asc.sh` (App Store Connect key from 1Password, `ios` in `platform.config.json`); `--check` only validates.
+
+## Introspection
+
+- `GET /health` returns `{ok, version, environment}`; `version` is the deployed git sha.
+- `GET /v1/me` (any token) says which kind of token is calling; it is the heartbeat's and smoke test's authenticated probe.
+- `POST /v1/telemetry` and `GET /v1/telemetry/summary?name=&sinceMinutes=` give count/avg/p50/p95 for any metric the app reports (`mark` from `@platform/app/telemetry`).
+- `GET /v1/errors?sinceMinutes=60&source=http|cron|queue|app&limit=50` returns stored unhandled request errors (requestId, route, stack, git sha), failed crons, and a heartbeat per cron expression. `POST /v1/errors` stores client errors (the app's global handlers do this). Rows older than 30 days are pruned by the `*/5` cron.
+- Worker logs are structured JSON (Workers Logs); `pnpm --filter @app/api tail`. D1 can be queried through the Cloudflare connector.
+- Heartbeat: `scripts/heartbeat.sh` checks that CI is green on `main`, staging serves `main`'s head, signed-in requests work, the `*/5` cron is alive and no server errors were logged in the last 2 hours. The `Heartbeat` workflow runs it every two hours and keeps one issue labelled `heartbeat` open while something is wrong: an open one means fix that first.
+- `node scripts/deploy-status.mjs [--json]` prints main's head, the latest CI and Deploy runs, the sha staging serves and a verdict; the `Deploy result` workflow reports a failed CI push run or Deploy run to staging's `POST /v1/errors` (needs the `SMOKE_API_TOKEN` secret).
+
+## Auth
+
+Bearer tokens (`@platform/api` `createTokenAuth`, `apps/api/src/auth.ts`), only SHA-256 hashes in `api_tokens`. Tokens look like `{{ token_prefix }}_dev_...` (`device`: the app) and `{{ token_prefix }}_svc_...` (`service`: automation, agents). `OWNER_SETUP_TOKEN` (a Worker secret) mints the first token with `POST /v1/auth/tokens` and stops working once an un-revoked device token exists (409 `already_bootstrapped`); revoke the device tokens in D1 to mint again. Request bodies are capped in `apps/api/src/bodyLimits.ts` (1 MB default, 413 `payload_too_large`).
+
+Device pairing: `POST /v1/auth/pair/start` and `/claim` (no auth), `POST /v1/auth/pair/approve {code}` (device or service token). Sign in with Apple: `POST /v1/auth/apple {identityToken, deviceName}` (no auth) verifies Apple's JWT (aud in `APPLE_AUDIENCES`), binds the first Apple id as the owner in `owner_identities` and returns a device token; any other Apple id gets 403 `not_owner`. To unbind: `DELETE FROM owner_identities WHERE provider = 'apple'` in D1.
+
+## Rules
+
+- No platform code in the app and no app code in the platform: generic things (auth, theme, primitives, tooling) are changed in the platform repo and vendored; the app's own features stay here.
+- Never commit secrets.

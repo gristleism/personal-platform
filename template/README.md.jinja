@@ -1,0 +1,12 @@
+# {{ app_name }}
+
+A personal app on [personal-platform](https://github.com/gristleism/personal-platform). See `CLAUDE.md` for how it is built, verified, merged and deployed.
+
+```
+pnpm install
+pnpm verify          # typecheck, lint (incl. platform:check), unit tests, e2e
+pnpm dev:api         # wrangler dev (copy apps/api/.dev.vars.example to .dev.vars first)
+pnpm dev:web         # Expo web
+```
+
+`platform/` is vendored from the platform repo and read-only: `pnpm platform:status`, `pnpm platform:update --ref vX.Y.Z`.

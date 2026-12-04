@@ -1,0 +1,27 @@
+{
+  "name": "{{ slug }}",
+  "private": true,
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "typecheck": "pnpm -r --if-present typecheck",
+    "lint": "pnpm platform:check && node scripts/check-migrations.mjs && pnpm -r --if-present lint",
+    "test": "pnpm -r --if-present test",
+    "test:e2e": "pnpm --filter @app/mobile test:e2e",
+    "verify": "node scripts/verify.mjs",
+    "platform:update": "node platform/packages/tooling/bin/vendor.mjs update",
+    "platform:check": "node platform/packages/tooling/bin/vendor.mjs check",
+    "platform:status": "node platform/packages/tooling/bin/vendor.mjs status",
+    "dev:api": "pnpm --filter @app/api dev",
+    "dev:web": "pnpm --filter @app/mobile web"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "globals": "^16.5.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.74.0"
+  }
+}

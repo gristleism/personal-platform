@@ -1,0 +1,47 @@
+{% raw %}name: Deploy result
+
+# A failed CI run on a push to main (which skips the staging
+# deploy) or a failed Deploy run writes an entry to the staging API's error log
+# (POST /v1/errors, source "app", message "[deploy] ...", detail.kind
+# "deploy_status"), so GET /v1/errors and the heartbeat see
+# it. Needs secrets.SMOKE_API_TOKEN (device or service token); without it the
+# run only prints the status. Locally: node scripts/deploy-status.mjs.
+
+on:
+  workflow_run:
+    workflows: [CI, Deploy]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  report:
+    name: Report failure
+    if: >-
+      github.event.workflow_run.conclusion == 'failure' &&
+      (github.event.workflow_run.name == 'Deploy' || github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      {% endraw %}{{ token_prefix | upper }}{% raw %}_API_TOKEN: ${{ secrets.SMOKE_API_TOKEN }}
+      STAGING_URL: ${{ vars.STAGING_API_URL || '{% endraw %}{{ staging_url }}{% raw %}' }}
+      TRIGGER_NAME: ${{ github.event.workflow_run.name }}
+      TRIGGER_URL: ${{ github.event.workflow_run.html_url }}
+      TRIGGER_SHA: ${{ github.event.workflow_run.head_sha }}
+      TRIGGER_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          # the wrapper in scripts/ runs the platform tooling package; platform.config.json is a root file
+          sparse-checkout: |
+            scripts
+            platform/packages/tooling
+      - name: Report to the error log
+        run: |
+          node scripts/deploy-status.mjs --report | tee -a "$GITHUB_STEP_SUMMARY" || true
+{% endraw %}

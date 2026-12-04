@@ -1,0 +1,66 @@
+{% raw %}name: Heartbeat
+
+# Two-hourly health check of main and staging (scripts/heartbeat.sh). Builds
+# nothing, so it costs about a minute every two hours. A problem opens (or updates) one
+# issue labelled "heartbeat"; the next clean run closes it. Threads look for an
+# open issue with that label to learn that something is broken.
+
+on:
+  schedule:
+    - cron: "7 */2 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: heartbeat
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  checks: read
+  issues: write
+  actions: write # starts the staging deploy when it was missed
+
+jobs:
+  heartbeat:
+    name: Heartbeat
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      {% endraw %}{{ token_prefix | upper }}{% raw %}_API_TOKEN: ${{ secrets.SMOKE_API_TOKEN }}
+      STAGING_URL: ${{ vars.STAGING_API_URL || '{% endraw %}{{ staging_url }}{% raw %}' }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      # Self-healing: CI passed on main's head, 20 minutes went by and no deploy
+      # ran for it. Start it; the next heartbeat reports the result.
+      - name: Start a missed staging deploy
+        run: node scripts/deploy-status.mjs --heal | tee -a "$GITHUB_STEP_SUMMARY" || true
+      - name: Check main and staging
+        id: check
+        run: |
+          if scripts/heartbeat.sh; then echo "ok=true" >> "$GITHUB_OUTPUT"; else echo "ok=false" >> "$GITHUB_OUTPUT"; fi
+          cat heartbeat-report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Open, update or close the heartbeat issue
+        env:
+          OK: ${{ steps.check.outputs.ok }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh label create heartbeat --color B60205 --description "Opened by the heartbeat when main or staging is broken" 2>/dev/null || true
+          open="$(gh issue list --label heartbeat --state open --json number --jq '.[0].number // empty')"
+          printf '\n[Run](%s)\n' "$RUN_URL" >> heartbeat-report.md
+          if [[ "$OK" == "true" ]]; then
+            if [[ -n "$open" ]]; then
+              gh issue comment "$open" --body-file heartbeat-report.md
+              gh issue close "$open"
+            fi
+          elif [[ -n "$open" ]]; then
+            gh issue comment "$open" --body-file heartbeat-report.md
+          else
+            gh issue create --label heartbeat --title "Heartbeat: main or staging is broken" --body-file heartbeat-report.md
+          fi
+      - name: Fail the run when something is wrong
+        if: steps.check.outputs.ok != 'true'
+        run: exit 1
+{% endraw %}

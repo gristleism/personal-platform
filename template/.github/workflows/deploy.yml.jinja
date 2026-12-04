@@ -1,0 +1,121 @@
+{% raw %}name: Deploy
+
+# Staging: the CI workflow starts this (workflow_dispatch, target staging, sha =
+# the commit it tested) as its last job after a push to main passes. It used to
+# be a workflow_run trigger, which GitHub did not deliver for three green runs
+# in a row on 2026-12-02. The two-hourly Heartbeat starts it too when staging is
+# behind a green main (scripts/deploy-status.mjs --heal).
+# Production (or a manual staging redeploy): workflow_dispatch by hand.
+# Every deploy job is skipped (not failed) until the CLOUDFLARE_API_TOKEN and
+# CLOUDFLARE_ACCOUNT_ID repository secrets exist.
+#
+# Optional repo configuration:
+#   vars.STAGING_API_URL / vars.PRODUCTION_API_URL  -> override the default workers.dev URLs used by the smoke test
+#   secrets.SMOKE_API_TOKEN                         -> smoke test also hits an authenticated route
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Environment to deploy
+        type: choice
+        options: [production, staging]
+        default: production
+      ref:
+        description: Git ref to deploy (default = the branch selected above)
+        type: string
+        required: false
+      sha:
+        description: Commit to deploy (set by CI and the heartbeat; default = the head of the ref)
+        type: string
+        required: false
+
+concurrency:
+  group: deploy-${{ inputs.target || 'staging' }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    name: Plan
+    runs-on: ubuntu-latest
+    outputs:
+      enabled: ${{ steps.plan.outputs.enabled }}
+      target: ${{ steps.plan.outputs.target }}
+      sha: ${{ steps.plan.outputs.sha }}
+    steps:
+      - id: plan
+        env:
+          HAS_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+          HAS_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+          TARGET: ${{ inputs.target || 'staging' }}
+          SHA: ${{ inputs.sha || github.sha }}
+        run: |
+          if [[ ! "$SHA" =~ ^[0-9a-f]{40}$ ]]; then echo "::error::sha must be a full commit id, got '$SHA'"; exit 1; fi
+          echo "target=$TARGET" >> "$GITHUB_OUTPUT"
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+          if [[ "$HAS_TOKEN" == "true" && "$HAS_ACCOUNT" == "true" ]]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+            echo "Deploying $SHA to $TARGET" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Deploy skipped::CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID secrets are not configured."
+            echo "Deploy skipped: Cloudflare secrets not configured." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+  deploy:
+    name: Deploy API (${{ needs.plan.outputs.target }})
+    needs: plan
+    if: needs.plan.outputs.enabled == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: ${{ needs.plan.outputs.target }}
+      url: ${{ needs.plan.outputs.target == 'production' && (vars.PRODUCTION_API_URL || '{% endraw %}{{ production_url }}{% raw %}') || (vars.STAGING_API_URL || '{% endraw %}{{ staging_url }}{% raw %}') }}
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      WRANGLER_SEND_METRICS: "false"
+      TARGET: ${{ needs.plan.outputs.target }}
+      SHA: ${{ needs.plan.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.sha || inputs.ref || needs.plan.outputs.sha }}
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Resolve wrangler env flag
+        id: env
+        run: |
+          if [[ "$TARGET" == "production" ]]; then echo "flag=" >> "$GITHUB_OUTPUT"; else echo "flag=--env $TARGET" >> "$GITHUB_OUTPUT"; fi
+          if grep -q REPLACE_WITH_D1_ID apps/api/wrangler.jsonc; then
+            echo "::warning::apps/api/wrangler.jsonc still has a REPLACE_WITH_D1_ID placeholder; run scripts/bootstrap-cloudflare.sh and paste the D1 id."
+          fi
+
+      - name: Apply D1 migrations (remote)
+        working-directory: apps/api
+        run: pnpm exec wrangler d1 migrations apply DB --remote ${{ steps.env.outputs.flag }}
+
+      - name: Deploy Worker
+        working-directory: apps/api
+        run: pnpm exec wrangler deploy ${{ steps.env.outputs.flag }} --var "GIT_SHA:$SHA"
+
+      - name: Smoke test
+        env:
+          API_URL: ${{ needs.plan.outputs.target == 'production' && (vars.PRODUCTION_API_URL || '{% endraw %}{{ production_url }}{% raw %}') || (vars.STAGING_API_URL || '{% endraw %}{{ staging_url }}{% raw %}') }}
+          {% endraw %}{{ token_prefix | upper }}{% raw %}_API_TOKEN: ${{ secrets.SMOKE_API_TOKEN }}
+          EXPECT_VERSION: ${{ needs.plan.outputs.sha }}
+        run: |
+          if [[ -z "$API_URL" ]]; then
+            echo "::notice::No ${TARGET^^}_API_URL repository variable set; skipping smoke test."
+            exit 0
+          fi
+          scripts/smoke.sh "$API_URL"
+{% endraw %}

@@ -1,0 +1,51 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Top level = production. `--env staging` selects the staging block below.
+  // Bindings are not inherited by environments, so staging repeats them all.
+  "name": "{{ slug }}-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-25",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  // */5: maintenance (error log pruning) and the cron heartbeat the platform heartbeat checks.
+  "triggers": { "crons": ["*/5 * * * *"] },
+  "vars": {
+    "ENVIRONMENT": "production",
+    "GIT_SHA": "dev",
+    "CORS_ORIGINS": "*",
+    "APPLE_AUDIENCES": "{{ bundle_id }}",
+    "TIME_ZONE": "{{ timezone }}"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "{{ d1_name }}",
+      // scripts/bootstrap-cloudflare.sh prod prints the id to paste here.
+      "database_id": "REPLACE_WITH_D1_ID",
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  "env": {
+    "staging": {
+      "name": "{{ slug }}-api-staging",
+      "triggers": { "crons": ["*/5 * * * *"] },
+      "vars": {
+        "ENVIRONMENT": "staging",
+        "GIT_SHA": "dev",
+        "CORS_ORIGINS": "*",
+        "APPLE_AUDIENCES": "{{ bundle_id }}",
+        "TIME_ZONE": "{{ timezone }}"
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "{{ d1_name }}-staging",
+          // scripts/bootstrap-cloudflare.sh staging prints the id to paste here.
+          "database_id": "REPLACE_WITH_D1_ID",
+          "migrations_dir": "migrations"
+        }
+      ]
+    }
+  }
+}

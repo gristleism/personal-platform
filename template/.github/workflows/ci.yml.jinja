@@ -1,0 +1,151 @@
+{% raw %}name: CI
+
+# Runs once when a PR is opened (or leaves draft), on demand when
+# scripts/merge-when-green.sh asks for a verdict on the head it is about to
+# merge, and on main. It does not run on every push to a PR: run `pnpm verify`
+# locally while you work. scripts/ci-plan.sh skips work that cannot change the
+# result (see that file).
+on:
+  pull_request:
+    types: [opened, reopened, ready_for_review]
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Pull request number (lets the e2e job skip when the PR does not touch the app)
+        required: false
+        type: string
+      runner:
+        description: Where to run. self-hosted (the Mac mini, free minutes) is the default; github is the fallback when the Mac is offline.
+        type: choice
+        options: [self-hosted, github]
+        default: self-hosted
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || inputs.pr || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  checks: read
+  pull-requests: read
+
+jobs:
+  check:
+    name: Typecheck & unit tests
+    if: github.event.pull_request.draft != true
+    # The Mac mini unless a run asks for a GitHub-hosted runner (runner=github).
+    runs-on: ${{ inputs.runner == 'github' && 'ubuntu-latest' || fromJSON('["self-hosted","{% endraw %}{{ runner_label }}{% raw %}"]') }}
+    timeout-minutes: 15
+    env:
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - uses: actions/checkout@v5
+      # Saves runner minutes: see scripts/ci-plan.sh.
+      - name: Plan
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          PR: ${{ github.event.pull_request.number || inputs.pr }}
+          BEFORE: ${{ github.event.before }}
+          JOB_NAME: "Typecheck & unit tests"
+        run: scripts/ci-plan.sh check
+      # GitHub-hosted runners install Node and pnpm (version from package.json "packageManager");
+      # the Mac mini already has both.
+      - uses: pnpm/action-setup@v4
+        if: steps.plan.outputs.run == 'true' && runner.environment == 'github-hosted'
+      - uses: actions/setup-node@v5
+        if: steps.plan.outputs.run == 'true' && runner.environment == 'github-hosted'
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Tool versions
+        if: steps.plan.outputs.run == 'true'
+        run: node --version && pnpm --version
+      - run: pnpm install --frozen-lockfile
+        if: steps.plan.outputs.run == 'true'
+      - run: pnpm typecheck
+        if: steps.plan.outputs.run == 'true'
+      - run: pnpm lint
+        if: steps.plan.outputs.run == 'true'
+      # API tests run inside workerd via @cloudflare/vitest-plugin with local D1/R2/Queues.
+      - run: pnpm test
+        if: steps.plan.outputs.run == 'true'
+
+  e2e:
+    name: E2E (Playwright, web build)
+    if: github.event.pull_request.draft != true
+    # The Mac mini unless a run asks for a GitHub-hosted runner (runner=github).
+    runs-on: ${{ inputs.runner == 'github' && 'ubuntu-latest' || fromJSON('["self-hosted","{% endraw %}{{ runner_label }}{% raw %}"]') }}
+    timeout-minutes: 25
+    env:
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - uses: actions/checkout@v5
+      # Saves runner minutes: see scripts/ci-plan.sh.
+      - name: Plan
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          PR: ${{ github.event.pull_request.number || inputs.pr }}
+          BEFORE: ${{ github.event.before }}
+          JOB_NAME: "E2E (Playwright, web build)"
+        run: scripts/ci-plan.sh e2e
+      - uses: pnpm/action-setup@v4
+        if: steps.plan.outputs.run == 'true' && runner.environment == 'github-hosted'
+      - uses: actions/setup-node@v5
+        if: steps.plan.outputs.run == 'true' && runner.environment == 'github-hosted'
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Tool versions
+        if: steps.plan.outputs.run == 'true'
+        run: node --version && pnpm --version
+      - run: pnpm install --frozen-lockfile
+        if: steps.plan.outputs.run == 'true'
+      - run: pnpm --filter @app/mobile exec playwright install ${{ runner.os == 'Linux' && '--with-deps' || '' }} chromium
+        if: steps.plan.outputs.run == 'true'
+      - run: pnpm test:e2e
+        if: steps.plan.outputs.run == 'true'
+      - name: Upload Playwright report
+        if: steps.plan.outputs.run == 'true' && failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            apps/mobile/playwright-report/
+            apps/mobile/test-results/
+          retention-days: 14
+          if-no-files-found: ignore
+
+  # A green push to main always ends in a staging deploy: this job starts the
+  # Deploy workflow itself, for the commit that was just tested. (A
+  # workflow_run trigger on Deploy did this before and GitHub sometimes did
+  # not deliver it.) The two-hourly Heartbeat is the backup.
+  deploy:
+    name: Start staging deploy
+    needs: [check, e2e]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ${{ fromJSON('["self-hosted","{% endraw %}{{ runner_label }}{% raw %}"]') }}
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Start the Deploy workflow for this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in 1 2 3; do
+            if gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/deploy.yml/dispatches" \
+              -f ref=main -f 'inputs[target]=staging' -f "inputs[sha]=$GITHUB_SHA"; then
+              echo "Started the staging deploy of $GITHUB_SHA" | tee -a "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep $((attempt * 10))
+          done
+          echo "::error::Could not start the staging deploy of $GITHUB_SHA"
+          exit 1
+{% endraw %}
