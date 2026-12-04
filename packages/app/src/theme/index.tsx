@@ -42,6 +42,8 @@ type Shared = {
   pressedOpacity: number;
   underlineOffset: number;
   maxContentWidth: number;
+  segmentHeight: number;
+  tabIndicator: number;
 };
 
 export type Theme = Shared & { palette: T.Palette; paper: UnitTheme; turn: UnitTheme };
@@ -83,6 +85,8 @@ export function makeTheme(scheme: Scheme, fontsState: FontsState = "loaded"): Th
     pressedOpacity: T.pressedOpacity,
     underlineOffset: T.underlineOffset,
     maxContentWidth: T.maxContentWidth,
+    segmentHeight: T.segmentHeight,
+    tabIndicator: T.tabIndicator,
   };
   const media = { scrim: p.scrim, onMedia: p.onMedia };
   const paper: UnitTheme = {

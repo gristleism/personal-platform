@@ -155,4 +155,8 @@ export const pressedOpacity = 0.6;
 export const underlineOffset = 3;
 /** Content width cap on wide screens (web / tablet). */
 export const maxContentWidth = 560;
+/** Height of one segment of a SegmentBar (progress through steps, days, exercises). */
+export const segmentHeight = 6;
+/** Thickness of the underline under the active tab of a TextTabBar. */
+export const tabIndicator = 3;
 
