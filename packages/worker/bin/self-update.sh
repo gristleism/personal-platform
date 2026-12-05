@@ -50,7 +50,10 @@ if [[ "$HEAD_SHA" != "$REMOTE_SHA" ]]; then
   fi
   git merge --quiet --ff-only "origin/$BRANCH"
 fi
-pnpm install --frozen-lockfile --silent
+# CI=true: without a TTY pnpm refuses to rebuild node_modules (e.g. after the
+# checkout moved to another volume, which changes its store) unless told it
+# runs unattended. Output goes to stderr so the caller logs the reason.
+CI=true pnpm install --frozen-lockfile --reporter=append-only 1>&2
 if [[ -n "$BUILD" ]]; then bash -c "$BUILD"; fi
 git rev-parse HEAD >"$STAMP"
 echo "updated to $(git rev-parse --short HEAD)"
