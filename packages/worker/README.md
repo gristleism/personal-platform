@@ -14,7 +14,7 @@ native binary, about 400 MB), so apps without a worker never install it.
 
 ## Exports
 
-- `createWorker(options): Worker` with `run(signal?)` and `runOnce()`.
+- `createWorker(options): Worker` with `run(signal?)` (resolves `"stopped"` or `"updated"`, see self-update below) and `runOnce()`.
   Options: `apiUrl`, `token` (a `worker` token, `<prefix>_wkr_...`, or a
   `service` token), `workerId`, `handlers: Record<type, (job, ctx) =>
   Promise<unknown>>`, `types?` (default the handler keys), `outputSchemas?:
@@ -68,6 +68,37 @@ native binary, about 400 MB), so apps without a worker never install it.
   directory (the app's `apps/worker`); pass `query` (imported from
   `@anthropic-ai/claude-agent-sdk`) to make it explicit. Also `AgentQuery`,
   `AgentMessage`, `readJsonFiles(dir)`.
+- Mac upkeep (moved from Marginalia's worker):
+  - `createWorker({dataDir, dataDirRecheckMs = 60_000})`: before every claim
+    `checkDataDir(dataDir)`; while the folder cannot be used nothing is
+    claimed (logged once per change: `data_dir_unavailable` /
+    `data_dir_available`). `checkDataDir` never creates a folder on an
+    unmounted `/Volumes/<drive>` (macOS would make the mount point a plain
+    folder on the internal disk), needs the parent to exist on a drive, and
+    writes a probe file. Also `volumeRoot`, `diskSpace` (statfs), `duBytes`.
+  - Logging (`log.ts`): `createLogger({sinks, base, minLevel, timeKey})`
+    returns a `FullLogger` (`debug`, `info`, `warn`, `error`, `child`), one
+    JSON line per event; `stdoutSink`, `RotatingFileSink(file, maxBytes =
+    10 MB, keep = 5)`, `MemorySink`. Every line goes through `redact`:
+    `addSecret(value)` registers a value (8+ characters) that is replaced by
+    `[redacted]`. `createWorker` registers its token; `jsonLogger` (the
+    default) redacts too.
+  - 1Password (`secrets.ts`): `opRead("op://Vault/Item/field", {keychainService})`
+    runs the `op` CLI with only `OP_SERVICE_ACCOUNT_TOKEN`, `PATH`, `HOME`,
+    `TMPDIR`; the token is `OP_SERVICE_ACCOUNT_TOKEN` or, on macOS, the login
+    Keychain item `keychainService`. Values read are redacted from logs.
+    Also `opToken`, `opVaults`, `readKeychain(service)`, `isSecretRef`,
+    `OpError`, and `withoutSecrets(env, names)` (an env without `OP_*` and
+    the named variables, for Claude's `env`).
+  - Self-update: `createWorker({selfUpdate: {repoDir, branch?, watch?,
+    build?, stamp?, everyMs = 10 min}})` runs `bin/self-update.sh`
+    (`platform-self-update`) while no job runs. It fast-forwards the
+    checkout; when a watched path (plus `package.json`, `pnpm-lock.yaml`)
+    moved it runs `pnpm install --frozen-lockfile` and `build`, and the
+    worker stops like on SIGTERM: `run()` resolves `"updated"`, so exit
+    and launchd's KeepAlive starts the new code. Skips a checkout that is
+    not on the branch or has local changes. `runSelfUpdate(options)` runs
+    it once (`current` | `updated` | `failed`).
 - `platform-install-launchagent` (`bin/install-launchagent.mjs`, pure Node):
   writes `~/Library/LaunchAgents/<label>.plist` that runs `node
   [--env-file=<file>] [--node-arg ...] <entry>` in `--cwd`, `RunAtLoad`,
