@@ -31,7 +31,7 @@ cd /tmp/demo-app && pnpm typecheck && pnpm lint && pnpm test && pnpm test:e2e
 
 ## Release
 
-Merge to `main`. Claude sessions cannot push tags or create releases: ask Ian to tag `vX.Y.Z` on GitHub, and meanwhile pin apps to `main`'s commit sha. Apps pick it up with `pnpm platform:update --ref <vX.Y.Z or sha> && pnpm install` and `copier update --trust --vcs-ref vX.Y.Z`, each in its own PR merged with its own `scripts/merge-when-green.sh`.
+Releases are tagged by CI: add a line `vX.Y.Z  <note>` to `RELEASES` in the PR that finishes the release (or `vX.Y.Z <sha>  <note>` for a commit already on `main`); after the merge, CI's `Tag releases` job (on a push to `main`, after the checks) creates the tag on that PR's merge commit (`scripts/tag-releases.sh`; tags are never moved, a PR's CI dry-runs the file). Claude sessions still cannot push tags themselves. Until the tag exists, pin apps to `main`'s commit sha. Apps pick it up with `pnpm platform:update --ref <vX.Y.Z or sha> && pnpm install` and `copier update --trust --vcs-ref vX.Y.Z`, each in its own PR merged with its own `scripts/merge-when-green.sh`.
 
 ## Known follow-ups
 

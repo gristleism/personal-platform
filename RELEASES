@@ -1,0 +1,6 @@
+# Platform releases. CI on main creates every tag listed here that does not exist yet, after the checks pass.
+# One line per release: the tag (vX.Y.Z), then the commit. A line without a commit tags the merge commit that
+# adds the line. Tags are never moved or deleted: a listed tag that already points elsewhere fails the job.
+v0.2.0 84b7a9dd79e793619d9a6629b9e5fedf6038d4bf  @platform/ui phase 1: package, theme, atoms
+v0.3.0 70a4e1d600faf1ae4c9391196863453a64e76809  @platform/ui phase 2: molecules, display switch, job kit
+v0.4.0 2397481396c161f6b6b63af958ef41b93f748f78  @platform/ui phase 3: global layout
