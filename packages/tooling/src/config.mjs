@@ -130,6 +130,13 @@ export const SCHEMA = obj({
       keychainService: str(), // Keychain item with the read-only service-account token
       appleTeamId: str(),
       appleTeamType: str("COMPANY_OR_ORGANIZATION"),
+      // platform-mobile-release: what a merge to main sends to the phone.
+      release: obj({
+        channel: opt(str()), // EAS Update channel; default = easProfile (set it as the profile's "channel" in eas.json)
+        environment: str("production"), // EAS environment for `eas update --environment` (SDK 55+ requires one)
+        maxBuildsPerDay: num(3), // store builds of easProfile per local day, counting manual ones
+        timeZone: str("UTC"), // where the day starts for maxBuildsPerDay
+      }),
     },
     { optional: true },
   ),
