@@ -15,3 +15,4 @@ v0.11.0  @platform/app widget: startWidget, widget/reload, the Today widget's Sw
 v0.12.0  @platform/contracts time: local-day helpers (localDate, zonedTimeToUtc, addLocalDays, cutDate ...)
 v0.13.0  @platform/worker: data-drive check, redacting logs, 1Password, self-update
 v0.14.0  @platform/app outbox: createOutbox, an offline-safe send queue
+v0.15.0  small moves: @platform/app data hooks, local reminders, RootErrorBoundary; tooling typegen-check
