@@ -3,13 +3,14 @@ import { z } from "zod";
 /**
  * Platform API contract: the endpoints every personal app built on the
  * platform has (health, telemetry, error log, Sign in with Apple, device
- * pairing, the widget's today summary, background jobs). App-specific contracts live in each app's own shared package.
+ * pairing, the widget's today summary, background jobs) and the local-day helpers. App-specific contracts live in each app's own shared package.
  */
 export * from "./errors";
 export * from "./pairing";
 export * from "./appleAuth";
 export * from "./today";
 export * from "./jobs";
+export * from "./time";
 
 /** Client/server performance and behaviour events, used for introspection. */
 export const TelemetryEvent = z.object({
