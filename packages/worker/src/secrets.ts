@@ -88,6 +88,28 @@ export async function opVaults(o: OpOptions = {}): Promise<string[]> {
   return list.map((v) => v.name ?? "").filter(Boolean);
 }
 
+/**
+ * For a doctor command, when a reference does not resolve: what is actually there, names only. The field
+ * labels of the item the reference names, or, when there is no such item, the titles in that vault that
+ * look related. Never returns, logs or keeps a field value (values seen are registered with the redactor).
+ */
+export async function opDescribeRef(ref: string, o: OpOptions = {}): Promise<{ labels: string[] } | { similarTitles: string[]; items: number }> {
+  const m = /^op:\/\/([^/]+)\/([^/]+)\/.+$/.exec(ref);
+  if (!m) throw new OpError(`not a secret reference: ${ref}`);
+  const [, vault, item] = m as unknown as [string, string, string];
+  try {
+    const out = await runOp(["item", "get", item, "--vault", vault, "--format", "json"], o);
+    const fields = (JSON.parse(out) as { fields?: { label?: string; value?: unknown }[] }).fields ?? [];
+    for (const f of fields) if (typeof f.value === "string") addSecret(f.value);
+    return { labels: fields.map((f) => f.label ?? "").filter(Boolean) };
+  } catch {
+    const out = await runOp(["item", "list", "--vault", vault, "--format", "json"], o);
+    const titles = (JSON.parse(out) as { title?: string }[]).map((i) => i.title ?? "").filter(Boolean);
+    const words = item.toLowerCase().split(/\s+/).filter((w) => w.length > 2);
+    return { similarTitles: titles.filter((t) => words.some((w) => t.toLowerCase().includes(w))), items: titles.length };
+  }
+}
+
 /** The process environment without `OP_*` variables and the given secret names, for a child such as Claude. */
 export function withoutSecrets(env: Record<string, string | undefined> = process.env, names: string[] = []): Record<string, string> {
   const out: Record<string, string> = {};

@@ -12,6 +12,7 @@
     "platform-heartbeat": "bin/heartbeat.sh",
     "platform-deploy-status": "bin/deploy-status.mjs",
     "platform-check-migrations": "bin/check-migrations.mjs",
+    "platform-typegen-check": "bin/typegen-check.mjs",
     "platform-smoke": "bin/smoke.sh",
     "platform-staging-check": "bin/staging-check.mjs",
     "platform-bootstrap-cloudflare": "bin/bootstrap-cloudflare.sh",

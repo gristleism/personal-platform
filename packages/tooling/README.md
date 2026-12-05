@@ -24,6 +24,7 @@ purpose: `ci-plan`, `heartbeat` and `deploy-status` run before (or without)
 | `platform-heartbeat` | main's CI, staging serves main, authenticated probe, error log, cron alive, staging check; writes `heartbeat-report.md` |
 | `platform-deploy-status [--json\|--report\|--heal]` | CI and deploy result on main, staging version; `--heal` starts a missed staging deploy |
 | `platform-check-migrations` | numbered `NNNN_name.sql` files without duplicates or gaps in `migrations.dir` |
+| `platform-typegen-check` | fails when `apps/api/worker-configuration.d.ts` differs from `wrangler types` (regenerated into a scratch file; the folder is `PLATFORM_API_DIR`, the first argument or the current folder; the fix command names the API package from its `package.json`). An app's `apps/api/scripts/typegen-check.mjs` is a wrapper that sets `PLATFORM_API_DIR` |
 | `platform-smoke <url>` | `/health`, then the authenticated probe and a 401 without token |
 | `platform-staging-check` | generic checks (health, telemetry round trip, `/v1/errors`) plus the app's hook |
 | `platform-bootstrap-cloudflare prod\|staging` | creates the D1 database, R2 bucket and queue named in `cloudflare` |

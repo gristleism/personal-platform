@@ -14,9 +14,12 @@ peer dependencies). No product code. Subpath exports:
 | `@platform/app/telemetry` | `mark`, `flush` (`POST /v1/telemetry`) |
 | `@platform/app/lifecycle` | `onForeground` |
 | `@platform/app/outbox` | `createOutbox({name, path, toBody?, bodyKey?, revive?, rejectedCount?, ...})`: an offline-safe send queue (records with an `id`, persisted under `<name>_queue`, batched posts with the device token, timer + foreground flushes, backoff 10 s doubling to 10 min with Retry-After, 401 pauses until the token changes, 400/413 split down to the bad record, drops as telemetry `<name>_dropped`, nothing in fixture mode); returns `{enqueue, flush, start, stop, pending, configure, reset}` |
+| `@platform/app/data` | `createChangeBus<C>()` (`on`, `emit`: the API client emits after a write), `useLoad(load, key?, subscribe?)` (loads on mount, on a new key and on every notice, keeps the last data, newest answer wins; `{data, error, reload}`), `usePoll(active, reload, ms = 5000)` (pass `active && useIsFocused()` from expo-router) |
+| `@platform/app/notifications` | `createLocalReminders({tag, showInForeground?})`: local reminders with expo-notifications (an optional peer, required lazily; web = no-op): `permission`, `request`, `requestOnce`, `setCategory(id, actions)`, `replace(plan, {cancel: "tagged" \| "all"})` (cancels the app's reminders by `data.tag`, or every one, and schedules DATE triggers), `cancel`, `onOpened(cb)` (the launching reminder and every later one, each once, ours only) |
+| `@platform/app/RootError` | `RootErrorBoundary({error, retry, message?})` (in its own ThemeProvider) and `RootErrorScreen`: the root error boundary's screen (`testID` `root-error`, `root-error-retry`), reported once as where "root". `src/app/_layout.tsx`: `export function ErrorBoundary(props) { return <RootErrorBoundary {...props} />; }` |
 | `@platform/app/testHooks` | web-only hooks: `?theme=dark\|light`, `?signin=1`, `?apple=1`, `webQueryParam` |
 | `@platform/app/widget` | the unified iOS home-screen widget's sources: `registerWidgetSource({appId, name, baseUrl, scheme?, mintToken, accessGroup})` (iOS only: when no usable item exists, mints a `widget` token and stores the `WidgetSource` JSON in the shared keychain group), `readWidgetSource`, `clearWidgetSource(appId, accessGroup)` (sign-out), `setWidgetReloader(fn)` + `reloadWidgets()` (WidgetKit reload, at most once per 30 s, trailing call kept); `startWidget({appId, name, scheme?, accessGroup, tokenName?, reloader?})` wires all of it into the session (see below), `mintWidgetToken`, `widgetActive` |
-| `@platform/app/widget/reload` | `reloadWidgetTimelines()`: WidgetKit reload through `@bacons/apple-targets` (lazy `require`); only for the app hosting the extension, which installs that package |
+| `@platform/app/widget/reload` | `reloadWidgetTimelines({loadModule})`: WidgetKit reload through `@bacons/apple-targets`; only for the app hosting the extension, which installs that package and passes `() => require("@bacons/apple-targets")` (resolved from the app's folder) |
 
 ## Home-screen widget
 
@@ -39,7 +42,8 @@ startWidget({
   name: "Demo App",
   scheme: "demoapp://",
   accessGroup: "TEAMID.net.example.shared",
-  reloader: () => void reloadWidgetTimelines(), // hosting app only: WidgetKit reloads the caller's own widgets
+  // Hosting app only (WidgetKit reloads the caller's own widgets); the require resolves from the app.
+  reloader: () => void reloadWidgetTimelines({ loadModule: () => require("@bacons/apple-targets") }),
 });
 ```
 
@@ -108,4 +112,4 @@ If expo-secure-store is upgraded, check `query(with:options:requireAuthenticatio
 `SecureStoreModule.swift` again: the service suffix and the `Data` account are its implementation details.
 
 Checks: `pnpm --filter @platform/app typecheck`, `lint`, `test` (jest-expo: auth, session, pairing,
-telemetry, widget, outbox). The theme, components and lint rules are tested in `@platform/ui`.
+telemetry, widget, outbox, data, notifications, RootError). The theme, components and lint rules are tested in `@platform/ui`.
