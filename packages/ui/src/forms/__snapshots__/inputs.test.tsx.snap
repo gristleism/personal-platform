@@ -89,7 +89,6 @@ exports[`choice menu with hints: dark 1`] = `
         >
           <View>
             <View
-              accessibilityLabel="Oral"
               accessibilityRole="menuitem"
               accessibilityState={
                 {
@@ -165,7 +164,6 @@ exports[`choice menu with hints: dark 1`] = `
               </View>
             </View>
             <View
-              accessibilityLabel="Subcutaneous, Under the skin"
               accessibilityRole="menuitem"
               accessibilityState={
                 {
@@ -252,6 +250,7 @@ exports[`choice menu with hints: dark 1`] = `
               </View>
               <Text
                 accessibilityElementsHidden={true}
+                aria-hidden={true}
                 importantForAccessibility="no"
                 style={
                   {
@@ -267,7 +266,6 @@ exports[`choice menu with hints: dark 1`] = `
               </Text>
             </View>
             <View
-              accessibilityLabel="Intramuscular"
               accessibilityRole="menuitem"
               accessibilityState={
                 {
@@ -437,7 +435,6 @@ exports[`choice menu with hints: light 1`] = `
         >
           <View>
             <View
-              accessibilityLabel="Oral"
               accessibilityRole="menuitem"
               accessibilityState={
                 {
@@ -513,7 +510,6 @@ exports[`choice menu with hints: light 1`] = `
               </View>
             </View>
             <View
-              accessibilityLabel="Subcutaneous, Under the skin"
               accessibilityRole="menuitem"
               accessibilityState={
                 {
@@ -600,6 +596,7 @@ exports[`choice menu with hints: light 1`] = `
               </View>
               <Text
                 accessibilityElementsHidden={true}
+                aria-hidden={true}
                 importantForAccessibility="no"
                 style={
                   {
@@ -615,7 +612,6 @@ exports[`choice menu with hints: light 1`] = `
               </Text>
             </View>
             <View
-              accessibilityLabel="Intramuscular"
               accessibilityRole="menuitem"
               accessibilityState={
                 {
@@ -785,7 +781,6 @@ exports[`choice menu with hints: turn (light) 1`] = `
         >
           <View>
             <View
-              accessibilityLabel="Oral"
               accessibilityRole="menuitem"
               accessibilityState={
                 {
@@ -861,7 +856,6 @@ exports[`choice menu with hints: turn (light) 1`] = `
               </View>
             </View>
             <View
-              accessibilityLabel="Subcutaneous, Under the skin"
               accessibilityRole="menuitem"
               accessibilityState={
                 {
@@ -948,6 +942,7 @@ exports[`choice menu with hints: turn (light) 1`] = `
               </View>
               <Text
                 accessibilityElementsHidden={true}
+                aria-hidden={true}
                 importantForAccessibility="no"
                 style={
                   {
@@ -963,7 +958,6 @@ exports[`choice menu with hints: turn (light) 1`] = `
               </Text>
             </View>
             <View
-              accessibilityLabel="Intramuscular"
               accessibilityRole="menuitem"
               accessibilityState={
                 {
@@ -1047,7 +1041,6 @@ exports[`choice menu with hints: turn (light) 1`] = `
 exports[`date and time rows, closed and open (the library's calendar and steppers): dark 1`] = `
 <>
   <View
-    accessibilityLabel="Starts, Sat 5 Dec 2026"
     accessibilityRole="button"
     accessibilityState={
       {
@@ -1147,6 +1140,7 @@ exports[`date and time rows, closed and open (the library's calendar and stepper
       </Text>
       <Text
         accessibilityElementsHidden={true}
+        aria-hidden={true}
         importantForAccessibility="no"
         style={
           {
@@ -1163,7 +1157,6 @@ exports[`date and time rows, closed and open (the library's calendar and stepper
     </View>
   </View>
   <View
-    accessibilityLabel="Mixed on, Thu 3 Dec 2026"
     accessibilityRole="button"
     accessibilityState={
       {
@@ -1263,6 +1256,7 @@ exports[`date and time rows, closed and open (the library's calendar and stepper
       </Text>
       <Text
         accessibilityElementsHidden={true}
+        aria-hidden={true}
         importantForAccessibility="no"
         style={
           {
@@ -3870,7 +3864,6 @@ exports[`date and time rows, closed and open (the library's calendar and stepper
     </View>
   </View>
   <View
-    accessibilityLabel="Morning, 7:30 AM"
     accessibilityRole="button"
     accessibilityState={
       {
@@ -3970,6 +3963,7 @@ exports[`date and time rows, closed and open (the library's calendar and stepper
       </Text>
       <Text
         accessibilityElementsHidden={true}
+        aria-hidden={true}
         importantForAccessibility="no"
         style={
           {
@@ -4415,7 +4409,6 @@ exports[`date and time rows, closed and open (the library's calendar and stepper
 exports[`date and time rows, closed and open (the library's calendar and steppers): light 1`] = `
 <>
   <View
-    accessibilityLabel="Starts, Sat 5 Dec 2026"
     accessibilityRole="button"
     accessibilityState={
       {
@@ -4515,6 +4508,7 @@ exports[`date and time rows, closed and open (the library's calendar and stepper
       </Text>
       <Text
         accessibilityElementsHidden={true}
+        aria-hidden={true}
         importantForAccessibility="no"
         style={
           {
@@ -4531,7 +4525,6 @@ exports[`date and time rows, closed and open (the library's calendar and stepper
     </View>
   </View>
   <View
-    accessibilityLabel="Mixed on, Thu 3 Dec 2026"
     accessibilityRole="button"
     accessibilityState={
       {
@@ -4631,6 +4624,7 @@ exports[`date and time rows, closed and open (the library's calendar and stepper
       </Text>
       <Text
         accessibilityElementsHidden={true}
+        aria-hidden={true}
         importantForAccessibility="no"
         style={
           {
@@ -7238,7 +7232,6 @@ exports[`date and time rows, closed and open (the library's calendar and stepper
     </View>
   </View>
   <View
-    accessibilityLabel="Morning, 7:30 AM"
     accessibilityRole="button"
     accessibilityState={
       {
@@ -7338,6 +7331,7 @@ exports[`date and time rows, closed and open (the library's calendar and stepper
       </Text>
       <Text
         accessibilityElementsHidden={true}
+        aria-hidden={true}
         importantForAccessibility="no"
         style={
           {
@@ -7783,7 +7777,6 @@ exports[`date and time rows, closed and open (the library's calendar and stepper
 exports[`date and time rows, closed and open (the library's calendar and steppers): turn (light) 1`] = `
 <>
   <View
-    accessibilityLabel="Starts, Sat 5 Dec 2026"
     accessibilityRole="button"
     accessibilityState={
       {
@@ -7883,6 +7876,7 @@ exports[`date and time rows, closed and open (the library's calendar and stepper
       </Text>
       <Text
         accessibilityElementsHidden={true}
+        aria-hidden={true}
         importantForAccessibility="no"
         style={
           {
@@ -7899,7 +7893,6 @@ exports[`date and time rows, closed and open (the library's calendar and stepper
     </View>
   </View>
   <View
-    accessibilityLabel="Mixed on, Thu 3 Dec 2026"
     accessibilityRole="button"
     accessibilityState={
       {
@@ -7999,6 +7992,7 @@ exports[`date and time rows, closed and open (the library's calendar and stepper
       </Text>
       <Text
         accessibilityElementsHidden={true}
+        aria-hidden={true}
         importantForAccessibility="no"
         style={
           {
@@ -10606,7 +10600,6 @@ exports[`date and time rows, closed and open (the library's calendar and stepper
     </View>
   </View>
   <View
-    accessibilityLabel="Morning, 7:30 AM"
     accessibilityRole="button"
     accessibilityState={
       {
@@ -10706,6 +10699,7 @@ exports[`date and time rows, closed and open (the library's calendar and stepper
       </Text>
       <Text
         accessibilityElementsHidden={true}
+        aria-hidden={true}
         importantForAccessibility="no"
         style={
           {
@@ -13432,7 +13426,6 @@ exports[`sections and rows: dark 1`] = `
       </View>
     </View>
     <View
-      accessibilityLabel="Route, Subcutaneous"
       accessibilityRole="button"
       accessibilityState={
         {
@@ -13532,6 +13525,7 @@ exports[`sections and rows: dark 1`] = `
         </Text>
         <Text
           accessibilityElementsHidden={true}
+          aria-hidden={true}
           importantForAccessibility="no"
           style={
             {
@@ -13702,6 +13696,7 @@ exports[`sections and rows: dark 1`] = `
             </Text>
             <Text
               accessibilityElementsHidden={true}
+              aria-hidden={true}
               importantForAccessibility="no"
               style={
                 {
@@ -13810,6 +13805,7 @@ exports[`sections and rows: dark 1`] = `
           />
           <Text
             accessibilityElementsHidden={true}
+            aria-hidden={true}
             importantForAccessibility="no"
             style={
               {
@@ -13951,7 +13947,6 @@ exports[`sections and rows: light 1`] = `
       </View>
     </View>
     <View
-      accessibilityLabel="Route, Subcutaneous"
       accessibilityRole="button"
       accessibilityState={
         {
@@ -14051,6 +14046,7 @@ exports[`sections and rows: light 1`] = `
         </Text>
         <Text
           accessibilityElementsHidden={true}
+          aria-hidden={true}
           importantForAccessibility="no"
           style={
             {
@@ -14221,6 +14217,7 @@ exports[`sections and rows: light 1`] = `
             </Text>
             <Text
               accessibilityElementsHidden={true}
+              aria-hidden={true}
               importantForAccessibility="no"
               style={
                 {
@@ -14329,6 +14326,7 @@ exports[`sections and rows: light 1`] = `
           />
           <Text
             accessibilityElementsHidden={true}
+            aria-hidden={true}
             importantForAccessibility="no"
             style={
               {
@@ -14470,7 +14468,6 @@ exports[`sections and rows: turn (light) 1`] = `
       </View>
     </View>
     <View
-      accessibilityLabel="Route, Subcutaneous"
       accessibilityRole="button"
       accessibilityState={
         {
@@ -14570,6 +14567,7 @@ exports[`sections and rows: turn (light) 1`] = `
         </Text>
         <Text
           accessibilityElementsHidden={true}
+          aria-hidden={true}
           importantForAccessibility="no"
           style={
             {
@@ -14740,6 +14738,7 @@ exports[`sections and rows: turn (light) 1`] = `
             </Text>
             <Text
               accessibilityElementsHidden={true}
+              aria-hidden={true}
               importantForAccessibility="no"
               style={
                 {
@@ -14848,6 +14847,7 @@ exports[`sections and rows: turn (light) 1`] = `
           />
           <Text
             accessibilityElementsHidden={true}
+            aria-hidden={true}
             importantForAccessibility="no"
             style={
               {
@@ -15731,6 +15731,7 @@ exports[`segmented control, switch, switch row, stepper and weekdays: dark 1`] =
         </View>
         <Text
           accessibilityElementsHidden={true}
+          aria-hidden={true}
           importantForAccessibility="no"
           style={
             {
@@ -17133,6 +17134,7 @@ exports[`segmented control, switch, switch row, stepper and weekdays: light 1`] 
         </View>
         <Text
           accessibilityElementsHidden={true}
+          aria-hidden={true}
           importantForAccessibility="no"
           style={
             {
@@ -18535,6 +18537,7 @@ exports[`segmented control, switch, switch row, stepper and weekdays: turn (ligh
         </View>
         <Text
           accessibilityElementsHidden={true}
+          aria-hidden={true}
           importantForAccessibility="no"
           style={
             {
@@ -19077,7 +19080,6 @@ exports[`segmented control, switch, switch row, stepper and weekdays: turn (ligh
 exports[`select row: open, choose, dismiss: open 1`] = `
 <>
   <View
-    accessibilityLabel="Route, Subcutaneous"
     accessibilityRole="button"
     accessibilityState={
       {
@@ -19177,6 +19179,7 @@ exports[`select row: open, choose, dismiss: open 1`] = `
       </Text>
       <Text
         accessibilityElementsHidden={true}
+        aria-hidden={true}
         importantForAccessibility="no"
         style={
           {
@@ -19279,7 +19282,6 @@ exports[`select row: open, choose, dismiss: open 1`] = `
         >
           <View>
             <View
-              accessibilityLabel="Oral"
               accessibilityRole="menuitem"
               accessibilityState={
                 {
@@ -19355,7 +19357,6 @@ exports[`select row: open, choose, dismiss: open 1`] = `
               </View>
             </View>
             <View
-              accessibilityLabel="Subcutaneous, Under the skin"
               accessibilityRole="menuitem"
               accessibilityState={
                 {
@@ -19442,6 +19443,7 @@ exports[`select row: open, choose, dismiss: open 1`] = `
               </View>
               <Text
                 accessibilityElementsHidden={true}
+                aria-hidden={true}
                 importantForAccessibility="no"
                 style={
                   {
@@ -19457,7 +19459,6 @@ exports[`select row: open, choose, dismiss: open 1`] = `
               </Text>
             </View>
             <View
-              accessibilityLabel="Intramuscular"
               accessibilityRole="menuitem"
               accessibilityState={
                 {

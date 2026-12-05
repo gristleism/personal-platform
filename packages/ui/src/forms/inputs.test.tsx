@@ -75,7 +75,8 @@ test("a pressable row is one button that says its value", () => {
   const r = render(<FormRow label="Route" value="Subcutaneous" chevron onPress={onPress} testID="route" />);
   const row = r.byTestId("route");
   expect(row.props.accessibilityRole).toBe("button");
-  expect(row.props.accessibilityLabel).toBe("Route, Subcutaneous");
+  // Its visible label and value name it (an aria-label would differ from the text on the web).
+  expect(row.props.accessibilityLabel).toBeUndefined();
   press(row);
   expect(onPress).toHaveBeenCalledTimes(1);
 });
@@ -232,7 +233,7 @@ test("select row: open, choose, dismiss", () => {
   expect(has(r, "route-menu")).toBe(true);
   expect(r.byTestId("route").props.accessibilityState.expanded).toBe(true);
   expect(r.byTestId("route-menu-option-subq").props.accessibilityState.selected).toBe(true);
-  expect(r.byTestId("route-menu-option-subq").props.accessibilityLabel).toBe("Subcutaneous, Under the skin");
+  expect(r.byTestId("route-menu-option-subq").props.accessibilityLabel).toBeUndefined();
   expect(r.json()).toMatchSnapshot("open");
   // The current choice closes without a change.
   press(r.byTestId("route-menu-option-subq"));
@@ -299,7 +300,7 @@ test("date row opens the calendar; picking a day changes the value", () => {
   expect(r.byTestId("starts-picker-calendar-day-2027-01-11").props.accessibilityState.disabled).toBe(true);
   press(r.byTestId("starts-picker-calendar-day-2027-01-04"));
   expect(textOf(r.byTestId("starts-value"))).toBe("Mon 4 Jan 2027");
-  expect(r.byTestId("starts").props.accessibilityLabel).toBe("Starts, Mon 4 Jan 2027");
+  expect(r.byTestId("starts").props.accessibilityLabel).toBeUndefined();
   press(r.byTestId("starts"));
   expect(has(r, "starts-picker-calendar")).toBe(false);
 });

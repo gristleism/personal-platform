@@ -118,6 +118,7 @@ export function Switch({ value, onChange, accessibilityLabel, disabled, testID }
       accessibilityRole="switch"
       accessibilityLabel={accessibilityLabel}
       accessibilityState={{ checked: value, disabled: !!disabled }}
+      aria-checked={value}
       style={({ pressed }) => [s.switchHit, pressed && s.pressed, disabled && s.disabled]}
     >
       <SwitchMark value={value} />
@@ -136,6 +137,7 @@ export function SwitchRow({ label, value, onChange, disabled, testID }: { label:
       accessibilityRole="switch"
       accessibilityLabel={label}
       accessibilityState={{ checked: value, disabled: !!disabled }}
+      aria-checked={value}
       style={({ pressed }) => [pressed && s.pressed, disabled && s.disabled]}
     >
       <View style={s.noTouch} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
@@ -185,6 +187,7 @@ export function SegmentedControl<T extends string | number>({
             accessibilityRole="radio"
             accessibilityLabel={o.label}
             accessibilityState={{ checked: on, disabled: !!disabled }}
+            aria-checked={on}
             style={({ pressed }) => [s.segment, i === 0 && s.segmentFirst, on && s.segmentOn, pressed && !on && s.pressed]}
           >
             <Text style={[s.segmentText, on && s.segmentTextOn]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={F.minFontScale}>
@@ -286,7 +289,7 @@ export function Stepper({
   return (
     <View style={s.withUnit}>
       {box}
-      <Text style={s.unit} accessibilityElementsHidden importantForAccessibility="no">
+      <Text style={s.unit} accessibilityElementsHidden importantForAccessibility="no" aria-hidden>
         {unit}
       </Text>
     </View>
@@ -377,7 +380,7 @@ export function NumberField({
         style={[s.number, focused && s.numberFocused]}
       />
       {typeof unit === "string" ? (
-        <Text style={s.unit} accessibilityElementsHidden importantForAccessibility="no">
+        <Text style={s.unit} accessibilityElementsHidden importantForAccessibility="no" aria-hidden>
           {unit}
         </Text>
       ) : (
@@ -428,6 +431,7 @@ export function WeekdayPicker({
             accessibilityRole="checkbox"
             accessibilityLabel={names[d]}
             accessibilityState={{ checked: on, disabled: !!disabled }}
+            aria-checked={on}
             style={({ pressed }) => [s.day, on && s.dayOn, pressed && s.pressed]}
           >
             <Text style={[s.dayText, on && s.dayTextOn]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={F.minFontScale}>

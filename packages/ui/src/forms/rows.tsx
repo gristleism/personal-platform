@@ -64,7 +64,7 @@ export function FormSection({ label, right, children, testID }: { label: string;
 export function Chevron({ glyph = "›" }: { glyph?: string }) {
   const s = useStyles(makeStyles);
   return (
-    <Text style={s.chevron} accessibilityElementsHidden importantForAccessibility="no">
+    <Text style={s.chevron} accessibilityElementsHidden importantForAccessibility="no" aria-hidden>
       {glyph}
     </Text>
   );
@@ -124,7 +124,8 @@ export function FormRow({ label, value, onPress, chevron, children, disabled, ex
       onPress={onPress}
       disabled={disabled}
       accessibilityRole="button"
-      accessibilityLabel={accessibilityLabel ?? (value ? `${label}, ${value}` : label)}
+      // Label and value are visible text, so they name the row; a given label or a control beside it overrides.
+      accessibilityLabel={accessibilityLabel ?? (children ? label : undefined)}
       accessibilityHint={accessibilityHint}
       accessibilityState={{ disabled: !!disabled, ...(expanded !== undefined ? { expanded } : {}) }}
       style={({ pressed }) => [s.row, pressed && !disabled && s.pressed, disabled && s.disabled]}
