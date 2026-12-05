@@ -15,15 +15,15 @@ const makeStyles = (u: UnitTheme) => ({
   pressed: { opacity: u.pressedOpacity },
 });
 
-export type TextActionProps = { label: string; onPress: () => void; testID?: string };
+export type TextActionProps = { label: string; onPress: () => void; testID?: string; /** When the spoken text differs ("Remove, Abdomen"). */ accessibilityLabel?: string };
 /** @deprecated name: the props of a card's action are `TextActionProps`. */
 export type CardAction = TextActionProps;
 
 /** A quiet underlined text action (13), 44pt tall: the one action in a card footer or a top bar. */
-export function TextAction({ label, onPress, testID }: TextActionProps) {
+export function TextAction({ label, onPress, testID, accessibilityLabel }: TextActionProps) {
   const s = useStyles(makeStyles);
   return (
-    <Pressable onPress={onPress} accessibilityRole="button" style={({ pressed }) => [s.action, pressed && s.pressed]} testID={testID}>
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={accessibilityLabel} style={({ pressed }) => [s.action, pressed && s.pressed]} testID={testID}>
       <Text style={s.actionText}>{label}</Text>
     </Pressable>
   );
