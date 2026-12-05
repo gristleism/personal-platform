@@ -9,8 +9,9 @@ import { expect, test } from "@playwright/test";
 type Known = { rule: string; pages: RegExp; target: RegExp; why: string };
 const KNOWN_ISSUES: Known[] = [];
 
-const screens = [
+const screens: { name: string; url: string; ready: string; click?: string }[] = [
   { name: "home", url: "/", ready: "home-screen" },
+  { name: "settings", url: "/", ready: "settings-page", click: "tab-settings" },
   { name: "sign in", url: "/?signin=1", ready: "pairing-code" },
   { name: "sign in apple", url: "/?signin=1&apple=1", ready: "apple-button" },
 ];
@@ -20,6 +21,7 @@ for (const theme of ["light", "dark"]) {
     const name = `${s.name} (${theme})`;
     test(`a11y: ${name}`, async ({ page }) => {
       await page.goto(`${s.url}${s.url.includes("?") ? "&" : "?"}theme=${theme}`);
+      if (s.click) await page.getByTestId(s.click).click();
       await expect(page.getByTestId(s.ready)).toBeVisible();
       await page.evaluate(() => document.fonts.ready);
       const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
