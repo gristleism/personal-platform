@@ -27,6 +27,7 @@ scripts/new-app.sh                          make a new app (copier copy + vendor
 - [packages/tooling/README.md](packages/tooling/README.md)
 - [packages/worker/README.md](packages/worker/README.md)
 - [packages/gateway/README.md](packages/gateway/README.md) and [docs/mcp-gateway.md](docs/mcp-gateway.md)
+- [docs/event-log.md](docs/event-log.md) and [docs/memory.md](docs/memory.md) (agent memory, proposal)
 
 ## How apps use it
 
