@@ -17,6 +17,7 @@
     "./errors": "./src/errors/index.ts",
     "./telemetry": "./src/telemetry/index.ts",
     "./lifecycle": "./src/lifecycle.ts",
+    "./outbox": "./src/outbox/index.ts",
     "./testHooks": "./src/testHooks.ts",
     "./widget": "./src/widget/index.ts",
     "./widget/reload": "./src/widget/reload.ts",

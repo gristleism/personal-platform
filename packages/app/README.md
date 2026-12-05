@@ -13,6 +13,7 @@ peer dependencies). No product code. Subpath exports:
 | `@platform/app/errors` | `reportError`, `installGlobalErrorHandlers` (`POST /v1/errors`) |
 | `@platform/app/telemetry` | `mark`, `flush` (`POST /v1/telemetry`) |
 | `@platform/app/lifecycle` | `onForeground` |
+| `@platform/app/outbox` | `createOutbox({name, path, toBody?, bodyKey?, revive?, rejectedCount?, ...})`: an offline-safe send queue (records with an `id`, persisted under `<name>_queue`, batched posts with the device token, timer + foreground flushes, backoff 10 s doubling to 10 min with Retry-After, 401 pauses until the token changes, 400/413 split down to the bad record, drops as telemetry `<name>_dropped`, nothing in fixture mode); returns `{enqueue, flush, start, stop, pending, configure, reset}` |
 | `@platform/app/testHooks` | web-only hooks: `?theme=dark\|light`, `?signin=1`, `?apple=1`, `webQueryParam` |
 | `@platform/app/widget` | the unified iOS home-screen widget's sources: `registerWidgetSource({appId, name, baseUrl, scheme?, mintToken, accessGroup})` (iOS only: when no usable item exists, mints a `widget` token and stores the `WidgetSource` JSON in the shared keychain group), `readWidgetSource`, `clearWidgetSource(appId, accessGroup)` (sign-out), `setWidgetReloader(fn)` + `reloadWidgets()` (WidgetKit reload, at most once per 30 s, trailing call kept); `startWidget({appId, name, scheme?, accessGroup, tokenName?, reloader?})` wires all of it into the session (see below), `mintWidgetToken`, `widgetActive` |
 | `@platform/app/widget/reload` | `reloadWidgetTimelines()`: WidgetKit reload through `@bacons/apple-targets` (lazy `require`); only for the app hosting the extension, which installs that package |
@@ -107,4 +108,4 @@ If expo-secure-store is upgraded, check `query(with:options:requireAuthenticatio
 `SecureStoreModule.swift` again: the service suffix and the `Data` account are its implementation details.
 
 Checks: `pnpm --filter @platform/app typecheck`, `lint`, `test` (jest-expo: auth, session, pairing,
-telemetry, widget). The theme, components and lint rules are tested in `@platform/ui`.
+telemetry, widget, outbox). The theme, components and lint rules are tested in `@platform/ui`.
