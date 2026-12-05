@@ -75,7 +75,7 @@ redirect `https://claude.ai/api/mcp/auth_callback` plus port-agnostic loopback r
 Claude Code, `application/x-www-form-urlencoded` token requests, `invalid_grant` for a dead
 refresh token, answers well under 10 s.
 
-The authorize step has to prove it is Ian. Recommended: **sign in with GitHub** (one GitHub
+The authorize step has to prove it is Ian. Decided (Ian, 2026-12-05): **sign in with GitHub** (one GitHub
 OAuth app; the gateway accepts only GitHub user id 7738663). It is Cloudflare's reference setup,
 works in any browser including the phone, and needs no app change. Alternatives: Sign in with
 Apple on the web (needs a Services ID and domain verification in the Apple developer console,
@@ -223,8 +223,7 @@ data worth reading.
 
 ## Open questions for Ian
 
-1. Sign-in at the authorize step: GitHub (recommended), Apple on the web, or approve a code in an
-   app?
+1. ~~Sign-in at the authorize step~~: decided, GitHub (2026-12-05).
 2. Gateway home: `gateway/` in this repo (recommended) or its own repo?
 3. Phase 1 read-only on staging, writes later app by app: OK?
 4. Anything that must never be reachable from Claude (for example parts of Health)?
