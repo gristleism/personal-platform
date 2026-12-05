@@ -1,3 +1,5 @@
+import type { EventActor } from "@platform/contracts";
+
 /**
  * Bindings and Hono variables every platform app has. An app's own bindings
  * extend `PlatformBindings` (its generated `Env` usually satisfies it as is),
@@ -23,6 +25,12 @@ export interface AuthContext<K extends string = string> {
   /** The token's name (`api_tokens.name`); the event log names agents by it. */
   tokenName?: string;
   kind: K | "setup";
+  /**
+   * Who is really acting, when the token is not the whole story: an MCP tool
+   * running a route in process sets the model (`agent`, `mcp:<client>`, via
+   * `mcp`). `actorFromAuth` returns it as is.
+   */
+  actor?: EventActor;
 }
 
 export type PlatformEnv<K extends string = string, B extends PlatformBindings = PlatformBindings> = {

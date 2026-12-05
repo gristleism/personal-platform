@@ -64,12 +64,21 @@ export interface ToolDefinition<I extends z.ZodTypeAny, O extends z.ZodTypeAny, 
   /** Extra hints; `readOnlyHint` follows from `access`. */
   annotations?: Omit<McpToolAnnotations, "readOnlyHint">;
   run(ctx: McpToolContext<E>, input: z.output<I>): Promise<z.input<O>> | z.input<O>;
+  /**
+   * For a big write (starts work on the Mac, replaces a whole setting): the
+   * tool gets a `confirm` argument, and a call without `confirm: true` answers
+   * `{done: false, preview, next}` from this and changes nothing. Only the
+   * confirmed call runs `run` (and counts as a write).
+   */
+  confirm?: { preview(ctx: McpToolContext<E>, input: z.output<I>): Promise<unknown> | unknown };
   /** Rendering for the model; default pretty JSON. */
   render?(output: z.output<O>): string;
 }
 
 export interface McpTool<E extends PlatformBindings = PlatformBindings> {
   descriptor: McpToolDescriptor;
+  /** True when the tool previews unless called with `confirm: true`. */
+  confirms?: boolean;
   invoke(ctx: McpToolContext<E>, args: unknown): Promise<McpToolResult>;
 }
 
@@ -91,12 +100,23 @@ export function defineTool<I extends z.ZodTypeAny, O extends z.ZodTypeAny = z.Zo
   def: ToolDefinition<I, O, E>,
 ): McpTool<E> {
   if (!MCP_TOOL_NAME.test(def.name)) throw new Error(`MCP tool name ${JSON.stringify(def.name)} must match ${MCP_TOOL_NAME}`);
-  const inputSchema = toJsonSchema(def.input);
+  if (def.confirm && def.access !== "write") throw new Error(`MCP tool ${def.name}: only write tools take confirm`);
+  let inputType: z.ZodTypeAny = def.input;
+  if (def.confirm) {
+    if (!(def.input instanceof z.ZodObject)) throw new Error(`MCP tool ${def.name}: input must be a zod object`);
+    inputType = def.input.extend({
+      confirm: z.boolean().optional().describe("true to do it; without it the tool only previews what would happen and changes nothing."),
+    });
+  }
+  const inputSchema = toJsonSchema(inputType);
   if (inputSchema.type !== "object") throw new Error(`MCP tool ${def.name}: input must be a zod object`);
+  const description = def.confirm
+    ? `${def.description} Asks first: without confirm: true it only answers a preview; show it to Ian and call again with confirm: true if he agrees.`
+    : def.description;
   const descriptor: McpToolDescriptor = {
     name: def.name,
     title: def.title,
-    description: def.description,
+    description,
     access: def.access,
     inputSchema,
     ...(def.output ? { outputSchema: toJsonSchema(def.output) } : {}),
@@ -108,10 +128,16 @@ export function defineTool<I extends z.ZodTypeAny, O extends z.ZodTypeAny = z.Zo
   };
   return {
     descriptor,
+    confirms: Boolean(def.confirm),
     async invoke(ctx, args) {
-      const input = def.input.safeParse(args ?? {});
+      const input = inputType.safeParse(args ?? {});
       if (!input.success) return fail("invalid_input", issuesText(input.error));
-      const raw = await def.run(ctx, input.data);
+      if (def.confirm && (input.data as { confirm?: boolean }).confirm !== true) {
+        const preview = await def.confirm.preview(ctx, input.data as z.output<I>);
+        const data = { done: false, preview, next: "Nothing changed. Call again with the same arguments and confirm: true to do it." };
+        return { ok: true, data, text: JSON.stringify(data, null, 2) };
+      }
+      const raw = await def.run(ctx, input.data as z.output<I>);
       let data: unknown = raw;
       if (def.output) {
         const out = def.output.safeParse(raw);
@@ -144,12 +170,25 @@ export interface ToolRegistryOptions<E extends PlatformBindings> {
   events?: EventLog<E>;
   /** Kill switch, read on every call; default: the env var `MCP_ENABLED` is not "0" or "false". */
   enabled?(env: E): boolean;
+  /**
+   * Write tools. `enabled` is read on every write call; default: the env var
+   * `MCP_WRITES` is "1" (so writes are off until the app turns them on).
+   * `perHour` caps confirmed writes through MCP (counted from the
+   * `mcp.tool_called` events of the last hour); default 30. A registry with
+   * write tools needs `events`.
+   */
+  writes?: { enabled?(env: E): boolean; perHour?: number };
 }
+
+/** Confirmed MCP writes allowed per app per hour unless the app says otherwise. */
+export const MCP_WRITES_PER_HOUR = 30;
 
 export interface ToolRegistry<E extends PlatformBindings = PlatformBindings> {
   list(): McpToolDescriptor[];
   call(name: string, args: unknown, caller: unknown, ctx: { env: E; waitUntil(p: Promise<unknown>): void }): Promise<McpToolResult>;
 }
+
+const writesEnabled = (env: PlatformBindings) => (env as unknown as { MCP_WRITES?: string }).MCP_WRITES === "1";
 
 const defaultEnabled = (env: PlatformBindings) => {
   const v = (env as unknown as { MCP_ENABLED?: string }).MCP_ENABLED;
@@ -164,6 +203,10 @@ export function createToolRegistry<E extends PlatformBindings>(options: ToolRegi
     byName.set(t.descriptor.name, t);
   }
   const enabled = options.enabled ?? defaultEnabled;
+  const hasWrites = tools.some((t) => t.descriptor.access === "write");
+  if (hasWrites && !options.events) throw new Error("createToolRegistry: write tools need the app's event log (events)");
+  const writesOn = options.writes?.enabled ?? writesEnabled;
+  const perHour = options.writes?.perHour ?? MCP_WRITES_PER_HOUR;
   return {
     list: () => tools.map((t) => t.descriptor),
     async call(name, args, rawCaller, { env, waitUntil }) {
@@ -176,9 +219,20 @@ export function createToolRegistry<E extends PlatformBindings>(options: ToolRegi
         return fail("forbidden", `${name} changes data and needs the ${MCP_WRITE_SCOPE} scope.`);
       }
       const actor = mcpActor(caller.data);
+      const isWrite = tool.descriptor.access === "write";
+      // A preview (a confirm tool called without confirm: true) changes nothing and is not counted.
+      const changes = isWrite && (!tool.confirms || (args as { confirm?: unknown } | null)?.confirm === true);
+      if (isWrite && !writesOn(env)) return fail("disabled", "Changes through MCP are turned off for this app (MCP_WRITES).");
+      if (changes) {
+        const since = new Date(Date.now() - 3_600_000).toISOString();
+        const row = await env.DB.prepare("SELECT count(*) AS n FROM events WHERE type = 'mcp.tool_called' AND occurred_at >= ?").bind(since).first<{ n: number }>();
+        if ((row?.n ?? 0) >= perHour) {
+          return fail("unavailable", `This app takes at most ${perHour} changes an hour through MCP; try again later.`);
+        }
+      }
       try {
         const result = await tool.invoke({ env, caller: caller.data, actor, events: options.events, waitUntil }, args);
-        if (result.ok && tool.descriptor.access === "write" && options.events) {
+        if (result.ok && changes && options.events) {
           await options.events
             .statement(env.DB, env, actor, { type: "mcp.tool_called", payload: { tool: name, args: summarizeArgs(args) } })
             .run()

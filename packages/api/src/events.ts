@@ -42,9 +42,10 @@ export function ulid(now: number = Date.now()): string {
   return time + rand;
 }
 
-/** The actor of a request, from its token: device and setup tokens are Ian; worker and other tokens are agents. */
+/** The actor of a request, from its token (or the actor an in-process MCP call set): device and setup tokens are Ian; worker and other tokens are agents. */
 export function actorFromAuth(auth: AuthContext | undefined): EventActor {
   if (!auth) return { kind: "system", id: "unauthenticated", via: "api" };
+  if (auth.actor) return auth.actor;
   if (auth.kind === "device") return { kind: "human", id: "owner", via: "app" };
   if (auth.kind === "setup") return { kind: "human", id: "owner", via: "api" };
   const who = auth.tokenName ?? auth.tokenId ?? "unknown";
