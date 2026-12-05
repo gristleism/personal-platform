@@ -17,6 +17,7 @@
     "platform-staging-check": "bin/staging-check.mjs",
     "platform-bootstrap-cloudflare": "bin/bootstrap-cloudflare.sh",
     "platform-build-ios-asc": "bin/build-ios-asc.sh",
+    "platform-mobile-release": "bin/mobile-release.mjs",
     "platform-vendor": "bin/vendor.mjs"
   },
   "exports": {

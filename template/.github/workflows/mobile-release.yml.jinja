@@ -1,0 +1,91 @@
+{% raw %}name: Mobile release
+# The run name carries the commit, so the next run knows what was released last.
+run-name: Mobile release ${{ inputs.sha }}
+
+# Gets every green merge to main onto the phone. CI's last job on a push to
+# main starts this (workflow_dispatch, sha = the commit it tested), after the
+# staging deploy has been started. platform-mobile-release
+# (platform/packages/tooling/src/mobile-release.mjs) then decides:
+#   - nothing, when no app, shared or lockfile path (ci.appPaths) changed since
+#     the commit of the last successful run;
+#   - an over-the-air EAS Update on the profile's channel, when a TestFlight
+#     build with the same runtime version (fingerprint of the native code and
+#     config) exists: the phone picks it up on the next launch or two;
+#   - otherwise a TestFlight build with auto-submit, at most
+#     ios.release.maxBuildsPerDay a day (the run fails when the cap is hit).
+# Skipped (not failed) until the EXPO_TOKEN repository secret exists.
+
+on:
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: Commit to release (full sha; CI passes the commit it tested)
+        type: string
+        required: true
+      runner:
+        description: Where to run. self-hosted (the Mac mini) is the default; github is the fallback.
+        type: choice
+        options: [self-hosted, github]
+        default: self-hosted
+
+# One at a time; a newer waiting run replaces an older waiting one, and the
+# "since" below still covers the commits in between.
+concurrency:
+  group: mobile-release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  release:
+    name: Update or TestFlight build
+    runs-on: ${{ inputs.runner == 'github' && 'ubuntu-latest' || fromJSON('["self-hosted","{% endraw %}{{ runner_label }}{% raw %}"]') }}
+    timeout-minutes: 30
+    steps:
+      - name: Plan
+        id: plan
+        env:
+          HAS_TOKEN: ${{ secrets.EXPO_TOKEN != '' }}
+          SHA: ${{ inputs.sha }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ ! "$SHA" =~ ^[0-9a-f]{40}$ ]]; then echo "::error::sha must be a full commit id, got '$SHA'"; exit 1; fi
+          if [[ "$HAS_TOKEN" != "true" ]]; then
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Mobile release skipped::The EXPO_TOKEN secret is not configured."
+            echo "Mobile release skipped: EXPO_TOKEN secret not configured." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          echo "enabled=true" >> "$GITHUB_OUTPUT"
+          since="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/mobile-release.yml/runs?status=success&per_page=1" \
+            --jq '.workflow_runs[0].display_title // ""' 2>/dev/null | grep -oE '[0-9a-f]{40}' || true)"
+          echo "since=$since" >> "$GITHUB_OUTPUT"
+          echo "Releasing $SHA (last released: ${since:-unknown})" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/checkout@v5
+        if: steps.plan.outputs.enabled == 'true'
+        with:
+          ref: ${{ inputs.sha }}
+      # The Mac mini's home links pnpm's store to the external drive, which
+      # macOS blocks for the runner: keep it under the runner's own folder.
+      - name: Caches on the internal disk
+        if: steps.plan.outputs.enabled == 'true' && runner.environment != 'github-hosted'
+        run: echo "npm_config_store_dir=$RUNNER_WORKSPACE/../_pnpm-store" >> "$GITHUB_ENV"
+      - uses: pnpm/action-setup@v4
+        if: steps.plan.outputs.enabled == 'true' && runner.environment == 'github-hosted'
+      - uses: actions/setup-node@v5
+        if: steps.plan.outputs.enabled == 'true' && runner.environment == 'github-hosted'
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+        if: steps.plan.outputs.enabled == 'true'
+      - name: Update over the air, or build for TestFlight
+        if: steps.plan.outputs.enabled == 'true'
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+          RELEASE_SHA: ${{ inputs.sha }}
+          SINCE: ${{ steps.plan.outputs.since }}
+        run: node scripts/mobile-release.mjs ${SINCE:+--since "$SINCE"}
+{% endraw %}
