@@ -134,9 +134,11 @@ All in `@platform/contracts` and `@platform/api`, so the apps get it with their 
   and a line in `CLAUDE.md`. The gateway gets one binding per app (`{"binding": "APP_FLORI",
   "service": "florilegium-api-staging", "entrypoint": "McpEntrypoint"}`).
 
-Where the gateway lives: recommended `gateway/` in this repo (its own `wrangler.jsonc`, deploy
-workflow and D1 for the audit log). It is platform infrastructure with no product code; the
-app list is config. The alternative is its own repo made from a slim template.
+Where the gateway lives (decided, Ian, 2026-12-05): **its own small private repo** (`gristleism/gateway`).
+The gateway's logic (`createGateway`, OAuth wiring, federation, audit) is written and tested here in
+`@platform/api`; the gateway repo vendors the platform like an app does and holds only its
+`wrangler.jsonc` (the app bindings), the audit-log migration, its deploy workflow and its Cloudflare
+secrets. This repo stays a library: it never deploys and holds no credentials.
 
 ## Safety
 
@@ -224,7 +226,7 @@ data worth reading.
 ## Open questions for Ian
 
 1. ~~Sign-in at the authorize step~~: decided, GitHub (2026-12-05).
-2. Gateway home: `gateway/` in this repo (recommended) or its own repo?
+2. ~~Gateway home~~: decided, its own repo (2026-12-05).
 3. ~~Phase 1 read-only on staging, writes later app by app~~: agreed (2026-12-05).
 4. ~~Anything that must never be reachable from Claude~~: nothing is off-limits (2026-12-05); the safety rules above still apply.
 
