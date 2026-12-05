@@ -1,6 +1,6 @@
 # Event log: one append-only history that agents can query with SQL (design, not built)
 
-Status: proposal for Ian's review (2026-12-05). Nothing here is built. It sits on top of the MCP
+Status: agreed with Ian on 2026-12-05 (answers at the end); being built in phases. It sits on top of the MCP
 gateway (`docs/mcp-gateway.md`) and is meant as the foundation of a later memory system.
 
 ## Goal
@@ -187,9 +187,8 @@ How `events_sql` stays read-only (D1 has no read-only connection):
 5. Every call is in `mcp_calls` already; the app adds nothing to `events` for reads.
 
 The gateway design says "no raw SQL without a separate decision". This is that decision, limited
-to reads: read-only SQL over the app's own D1, all tables but the three above (Ian said nothing in
-the apps is off-limits to Claude). If Ian prefers, step one can allow only the `events` table and
-widen later.
+to reads: read-only SQL over the app's own D1, all tables but the secret ones above (agreed with
+Ian, 2026-12-05).
 
 ## Foundation for memory
 
@@ -223,10 +222,10 @@ built on top of it and never edits it:
 5. Done when Claude, connected to the gateway, answers "what did I and the agents change across
    my apps this week" with one `events_sql` call.
 
-## Open questions for Ian
+## Decisions (Ian, 2026-12-05)
 
-1. `events_sql` over all tables (except the three secret ones), or the `events` table only to
-   start?
-2. Better Everyday: copy learner events into `events` (recommended: one place to look), or leave
-   them in `learner_events` and have the tools union the two?
-3. Keep events forever (recommended; tiny), or prune after a year?
+1. `events_sql` sees every table of the app's D1 from the start, except the secret-holding ones
+   (`api_tokens`, `device_pairings`, `owner_identities`, `sqlite_*`, `_cf_*`).
+2. Better Everyday copies its learner events into `events` (and backfills the existing rows);
+   `learner_events` stays for its current readers.
+3. Events are kept forever; no retention pruning (only `purgeEvents` for explicit deletes).
