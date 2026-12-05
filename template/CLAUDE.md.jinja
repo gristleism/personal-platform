@@ -36,7 +36,7 @@ pnpm test:e2e                     # Playwright against the exported web build (f
 
 Merge only with `scripts/merge-when-green.sh <pr> --update --wait` (run it in the background). It merges `main` into the branch if it is behind, starts CI on that exact head, waits, and merges when every check passed. Exit 3 = behind `main`, 4 = checks running, 1 = a check failed, 6 (without `--wait`) = another PR is ahead in the queue. Merges take turns through the `merge-queue` label so `main` does not move under the PR being tested. Do not merge any other way.
 
-CI runs on the Mac mini's self-hosted runner (labels `self-hosted, {{ runner_label }}`). If no job has started there after 4 minutes, the merge script starts the run again on a GitHub-hosted runner; `CI_RUNNER=github scripts/merge-when-green.sh ...` goes straight to GitHub. CI is on demand: once when a PR is opened (not drafts) and when the merge script asks, not on every push. While you work, run `pnpm verify` locally. `scripts/ci-plan.sh` skips the e2e job when a PR touches none of `ci.appPaths`.
+Every workflow (CI, Deploy, Deploy result, Heartbeat, Mobile release) runs on Ian's self-hosted runners (labels `self-hosted, {{ runner_label }}`; the Mac minis and the laptop), never on GitHub-hosted runners, whose minutes are billed. The merge script waits for them however busy they are (`ci.fallbackRunner` is `none`); `CI_RUNNER=github scripts/merge-when-green.sh ...` goes to GitHub only when Ian asks. CI is on demand: once when a PR is opened (not drafts) and when the merge script asks, not on every push. While you work, run `pnpm verify` locally. `scripts/ci-plan.sh` skips the e2e job when a PR touches none of `ci.appPaths`.
 
 ## Deploy
 

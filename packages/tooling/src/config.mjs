@@ -88,7 +88,7 @@ export const SCHEMA = obj({
   ci: obj({
     runnerLabels: list(str(), { def: [] }), // documentation for workflows (YAML cannot read this file)
     defaultRunner: str("self-hosted"),
-    fallbackRunner: str("github"),
+    fallbackRunner: str("none"), // "none" = never leave the self-hosted runners; "github" = GitHub-hosted after MERGE_RUNNER_FALLBACK_SECONDS
     appPaths: list(str(), { min: 1 }), // ERE fragments; a PR touching none of them skips the e2e job
   }),
   verify: obj({ outDir: str("verify-results"), steps: list(Step, { min: 1 }) }),

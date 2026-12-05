@@ -16,9 +16,11 @@
 #              Without it the script makes one pass, so an agent can end its
 #              turn and run it again when the CI event arrives.
 #
-# CI runs on the Mac mini runner by default (free minutes). If no job has
-# started there after 4 minutes (Mac off or busy), the script starts CI again on
-# a GitHub-hosted runner. CI_RUNNER=github goes straight to GitHub.
+# CI runs on the self-hosted runners by default (free minutes) and waits for
+# them however busy they are: GitHub-hosted minutes are billed. Only when
+# platform.config.json sets ci.fallbackRunner (e.g. "github") does the script
+# start CI again there after MERGE_RUNNER_FALLBACK_SECONDS (240) with no job
+# started. CI_RUNNER=github goes straight to GitHub.
 #
 # Merges take turns. The script labels the PR `merge-queue`; the PR that was
 # labelled first goes first, the others wait (with --wait) or return 6. Only the
@@ -140,10 +142,11 @@ while :; do
     fi
   fi
   pending="$(jq '[.[] | select(.status != "completed")] | length' <<<"$runs")"
-  # Nothing has started on this head (no runs yet, or all still queued): the Mac
-  # mini may be off. After FALLBACK_SECONDS, start CI on a GitHub-hosted runner.
+  # Nothing has started on this head (no runs yet, or all still queued): the
+  # runners may be off or busy. With a fallback runner configured, start CI
+  # there after FALLBACK_SECONDS; without one ("none", the default), keep waiting.
   started="$(jq '[.[] | select(.status != "queued")] | length' <<<"$runs")"
-  if [[ "$started" == "0" && "$fell_back_for" != "$head_sha" ]]; then
+  if [[ "$started" == "0" && "$fell_back_for" != "$head_sha" && -n "$PC_CI_FALLBACK_RUNNER" && "$PC_CI_FALLBACK_RUNNER" != "none" && "$RUNNER" != "$PC_CI_FALLBACK_RUNNER" ]]; then
     if [[ "$stalled_head" != "$head_sha" ]]; then stalled_head="$head_sha"; stalled_since="$(date +%s)"; fi
     if (( $(date +%s) - stalled_since >= FALLBACK_SECONDS )); then
       fell_back_for="$head_sha"

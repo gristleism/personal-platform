@@ -19,7 +19,7 @@ purpose: `ci-plan`, `heartbeat` and `deploy-status` run before (or without)
 | bin | what it does |
 | --- | --- |
 | `platform-verify` | typecheck/lint/test/e2e/... from `verify.steps`; `--quick`, `--only a,b`, `--skip a`, `--staging`; writes `<outDir>/<step>.log` and `latest.json` |
-| `platform-merge-when-green <pr> [--update] [--wait]` | the only way to merge: queue label, head contains base, every check green on that head, CI started on demand with GitHub fallback |
+| `platform-merge-when-green <pr> [--update] [--wait]` | the only way to merge: queue label, head contains base, every check green on that head, CI started on demand on the self-hosted runners (optional fallback) |
 | `platform-ci-plan check\|e2e` | decides in CI whether a job has anything to do (uses `ci.appPaths`) |
 | `platform-heartbeat` | main's CI, staging serves main, authenticated probe, error log, cron alive, staging check; writes `heartbeat-report.md` |
 | `platform-deploy-status [--json\|--report\|--heal]` | CI and deploy result on main, staging version; `--heal` starts a missed staging deploy |
@@ -60,7 +60,7 @@ github.mergeQueue.label     "merge-queue"
 github.mergeQueue.ttlSeconds 1500
 ci.runnerLabels             []            the self-hosted runner labels; workflows are YAML and repeat them (documentation)
 ci.defaultRunner            "self-hosted" value of the workflow's `runner` input for the normal run
-ci.fallbackRunner           "github"      value used when no job started on the default runner
+ci.fallbackRunner           "none"        "none" = wait for the self-hosted runners; else the runner value used when no job started in MERGE_RUNNER_FALLBACK_SECONDS
 ci.appPaths*                string[]      ERE fragments, joined as ^(a|b|...); a PR touching none skips e2e
 verify.outDir               "verify-results"
 verify.steps*               [{name*, cmd*, quick=false, optIn=false, reuseBuild=false, env={}, buildMarker?}]
