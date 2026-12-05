@@ -1,4 +1,7 @@
 import type { ClaimResponse, Job, JobProgress } from "@platform/contracts";
+import { addSecret, jsonLogger, type Logger } from "./log";
+import { runSelfUpdate, type SelfUpdateOptions, type SelfUpdateResult } from "./selfUpdate";
+import { checkDataDir, type StorageStatus } from "./storage";
 
 /**
  * The job loop of an app's worker process: long-poll `POST /v1/worker/jobs/claim`,
@@ -6,19 +9,6 @@ import type { ClaimResponse, Job, JobProgress } from "@platform/contracts";
  * output against the type's schema, then complete or fail the job. The API is
  * `createJobRoutes` from `@platform/api`, mounted at `/v1/worker/jobs`.
  */
-
-export interface Logger {
-  info(msg: string, fields?: Record<string, unknown>): void;
-  warn(msg: string, fields?: Record<string, unknown>): void;
-  error(msg: string, fields?: Record<string, unknown>): void;
-}
-
-/** One JSON line per event: stdout for info, stderr for warnings and errors. */
-export const jsonLogger: Logger = {
-  info: (msg, fields) => console.log(JSON.stringify({ at: new Date().toISOString(), level: "info", msg, ...fields })),
-  warn: (msg, fields) => console.error(JSON.stringify({ at: new Date().toISOString(), level: "warn", msg, ...fields })),
-  error: (msg, fields) => console.error(JSON.stringify({ at: new Date().toISOString(), level: "error", msg, ...fields })),
-};
 
 export interface JobContext {
   /** Aborted when the job is cancelled, its lease is lost, or the worker stops. Pass it on (e.g. to runClaude). */
@@ -71,14 +61,33 @@ export interface WorkerOptions {
   backoff?: { initialMs?: number; maxMs?: number };
   /** After a stop, how long running jobs may finish before they are aborted and put back in the queue. Default 10 000 ms. */
   stopGraceMs?: number;
+  /**
+   * The jobs' data folder. When set, it is checked before every claim (`checkDataDir`): while it cannot be
+   * used (an external drive is not mounted, the folder is not writable) nothing is claimed and the check
+   * repeats every `dataDirRecheckMs`. The folder is never created on an unmounted `/Volumes/<drive>`.
+   */
+  dataDir?: string;
+  /** Default 60 000 ms. */
+  dataDirRecheckMs?: number;
+  /**
+   * Self-update while idle (`runSelfUpdate`, every `everyMs`, default 10 min): when new code is in place
+   * the worker stops like on SIGTERM and `run()` resolves "updated"; exit the process then, and launchd's
+   * KeepAlive starts the new code.
+   */
+  selfUpdate?: SelfUpdateOptions;
   /** Injected in tests. */
   fetch?: typeof fetch;
   sleep?: (ms: number, signal?: AbortSignal) => Promise<void>;
+  checkDataDir?: (dir: string) => StorageStatus;
+  runSelfUpdate?: (o: SelfUpdateOptions) => Promise<SelfUpdateResult>;
 }
 
 export interface Worker {
-  /** Runs until `signal` aborts (default: SIGTERM or SIGINT), then lets running jobs finish (`stopGraceMs`). */
-  run(signal?: AbortSignal): Promise<void>;
+  /**
+   * Runs until `signal` aborts (default: SIGTERM or SIGINT) or a self-update put new code in place, then
+   * lets running jobs finish (`stopGraceMs`). Resolves "updated" after a self-update, else "stopped".
+   */
+  run(signal?: AbortSignal): Promise<"stopped" | "updated">;
   /** Claims and runs at most one job (no long poll). True when it ran one. */
   runOnce(): Promise<boolean>;
 }
@@ -149,6 +158,11 @@ export function createWorker(options: WorkerOptions): Worker {
   const initialBackoff = options.backoff?.initialMs ?? 1000;
   const maxBackoff = options.backoff?.maxMs ?? 60_000;
   const base = apiUrl.replace(/\/+$/, "");
+  const dataDirCheck = options.checkDataDir ?? checkDataDir;
+  const recheckMs = options.dataDirRecheckMs ?? 60_000;
+  const update = options.runSelfUpdate ?? runSelfUpdate;
+  let running = 0;
+  addSecret(token);
   if (types.length === 0) throw new Error("createWorker: no job types");
   for (const t of types) if (!handlers[t]) throw new Error(`createWorker: no handler for job type ${t}`);
 
@@ -196,6 +210,15 @@ export function createWorker(options: WorkerOptions): Worker {
   }
 
   async function execute(job: Job, stopping: AbortSignal): Promise<void> {
+    running++;
+    try {
+      await executeJob(job, stopping);
+    } finally {
+      running--;
+    }
+  }
+
+  async function executeJob(job: Job, stopping: AbortSignal): Promise<void> {
     const handler = handlers[job.type];
     const started = Date.now();
     log.info("job_started", { id: job.id, type: job.type, attempt: job.attempts });
@@ -291,9 +314,29 @@ export function createWorker(options: WorkerOptions): Worker {
     return res.job;
   }
 
+  /** Whether the data folder can be used now; logs each change of state once. */
+  let dataDirReason: string | null = null;
+  function dataDirReady(): boolean {
+    if (!options.dataDir) return true;
+    const status = dataDirCheck(options.dataDir);
+    if (status.available) {
+      if (dataDirReason !== null) log.info("data_dir_available", { dataDir: options.dataDir });
+      dataDirReason = null;
+      return true;
+    }
+    const reason = status.reason ?? "unavailable";
+    if (reason !== dataDirReason) log.warn("data_dir_unavailable", { dataDir: options.dataDir, reason, recheckMs });
+    dataDirReason = reason;
+    return false;
+  }
+
   async function slot(n: number, stopping: AbortSignal) {
     let delay = initialBackoff;
     while (!stopping.aborted) {
+      if (!dataDirReady()) {
+        await wait(recheckMs, stopping);
+        continue;
+      }
       let job: Job | null;
       try {
         job = await claim(waitSeconds, stopping);
@@ -311,12 +354,46 @@ export function createWorker(options: WorkerOptions): Worker {
 
   return {
     async run(signal) {
-      const stopping = signal ?? stopSignal();
-      log.info("worker_started", { workerId, types, concurrency, apiUrl: base });
-      await Promise.all(Array.from({ length: Math.max(1, concurrency) }, (_, i) => slot(i, stopping)));
-      log.info("worker_stopped", { workerId });
+      const outer = signal ?? stopSignal();
+      const stop = new AbortController();
+      const stopping = stop.signal;
+      const onOuter = () => stop.abort(outer.reason);
+      if (outer.aborted) onOuter();
+      else outer.addEventListener("abort", onOuter, { once: true });
+      let updated = false;
+      let timer: ReturnType<typeof setInterval> | undefined;
+      const su = options.selfUpdate;
+      if (su) {
+        let checking = false;
+        timer = setInterval(() => {
+          if (checking || running > 0 || stopping.aborted) return;
+          checking = true;
+          void update(su)
+            .then((r) => {
+              if (r.outcome === "updated" && !stopping.aborted) {
+                log.info("self_update_restart", { detail: r.detail });
+                updated = true;
+                stop.abort(new Error("self-update"));
+              } else if (r.outcome === "failed") log.warn("self_update_failed", { code: r.code, detail: r.detail });
+            })
+            .finally(() => {
+              checking = false;
+            });
+        }, su.everyMs ?? 10 * 60_000);
+        timer.unref?.();
+      }
+      log.info("worker_started", { workerId, types, concurrency, apiUrl: base, ...(options.dataDir ? { dataDir: options.dataDir } : {}) });
+      try {
+        await Promise.all(Array.from({ length: Math.max(1, concurrency) }, (_, i) => slot(i, stopping)));
+      } finally {
+        if (timer) clearInterval(timer);
+        outer.removeEventListener("abort", onOuter);
+      }
+      log.info("worker_stopped", { workerId, ...(updated ? { reason: "self-update" } : {}) });
+      return updated ? "updated" : "stopped";
     },
     async runOnce() {
+      if (!dataDirReady()) return false;
       const job = await claim(0);
       if (!job) return false;
       await execute(job, new AbortController().signal);

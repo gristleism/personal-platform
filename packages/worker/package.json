@@ -10,7 +10,8 @@
     "node": ">=22"
   },
   "bin": {
-    "platform-install-launchagent": "bin/install-launchagent.mjs"
+    "platform-install-launchagent": "bin/install-launchagent.mjs",
+    "platform-self-update": "bin/self-update.sh"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",
