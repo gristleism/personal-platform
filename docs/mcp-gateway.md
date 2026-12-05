@@ -211,6 +211,95 @@ data worth reading.
   `inbox` lets a Claude session route it (a health link to `health_research_add`, a topic idea
   to `be_topic_create`). The gateway does not guess the app itself.
 
+## Phase 2: writes (approved)
+
+Ian, 2026-12-05: "I think I probably would want agents to be able to make changes". This is the
+plan for that. Ian approved it as proposed on 2026-12-05 (Health stack writes stay optional, Florilegium `queue_remove` included).
+
+### How a write works
+
+- **Same routes as the app.** A write tool runs the app's own POST/PATCH/PUT route in process,
+  like the read tools run its GETs. Each app lists the exact method and path pairs its tools may
+  call (`writeApi`); anything else is refused. So a write from Claude goes through the same
+  validation, limits and side effects (jobs queued, availability refreshed) as a tap in the app.
+- **Logged as an agent.** The in-process request carries the MCP caller, and `actorFromAuth`
+  gives `{kind: agent, id: mcp:<client name>, via: mcp}`. Every change the route records in
+  `events` then says a model made it, with the gateway's call id as `correlation`, next to the
+  `mcp.tool_called` event the registry already writes and the gateway's `mcp_calls` row.
+- **Asked first.** Write tools are annotated `destructiveHint: false`, so Claude asks before
+  each one unless Ian sets it to "always allow" (recommended: keep "ask").
+- **Preview, then confirm, for big ones.** Tools marked *confirm* below answer a call without
+  `confirm: true` with a preview of what would happen (what is queued, which limit it uses) and
+  change nothing; the same call with `confirm: true` does it. These are the ones that start
+  Claude work on the Mac or replace a whole setting.
+- **No deletes.** No delete, archive, purge, cancel of a topic setup, import, token or secret
+  tool. The one removal offered is taking a film off the queue (one tap to undo), and it is
+  listed separately so Ian can say no to it.
+- **Switches.** Gateway `MCP_WRITES=1` (staging only) lets a client be granted `mcp:write`; the
+  claude.ai connector has to be re-added once to get that grant. Each app also gets
+  `MCP_WRITES` (default off), so writes can be turned off per app without touching the gateway.
+- **Limits.** The apps' own limits stay (Health's 10 jobs a day, BE's 2 new topics a day and 5
+  live topics, the Mac's nightly budget). On top: 30 writes an hour per app through MCP.
+
+### Tools
+
+**Florilegium** (`flo_`)
+
+| Tool | Route | Note |
+|---|---|---|
+| `title_add` | `POST /v1/titles` | Film, show (TMDB), album (Discogs), book (Hardcover) |
+| `diary_log` | `POST /v1/diary` | A viewing or read, with date, rating, like, season |
+| `diary_update` | `PATCH /v1/diary/:id` | Fix the date, rating or note |
+| `rate` | `PUT /v1/library/:titleId` | Rating and like without a viewing |
+| `queue_add` | `PUT /v1/watchlist/:titleId` | Adds the title first when needed |
+| `pick` | `POST /v1/picker` | Same filters as the Pick screen |
+| `pick_outcome` | `POST /v1/picker/:pickId`, `POST /v1/home/choose` | Chosen or skipped |
+| `list_ask` | `POST /v1/lists/agent` | *confirm*: queues an agent list on the Mac |
+| `services_set` | `PUT /v1/services` | *confirm*: replaces the whole set |
+| `queue_remove` | `DELETE /v1/watchlist/:titleId` | Optional (the one removal) |
+
+**Better Everyday** (`be_`)
+
+| Tool | Route | Note |
+|---|---|---|
+| `topic_update` | `PATCH /v1/topics/:id` | Pause, resume, daily minutes |
+| `alert_ack` | `POST /v1/alerts/:id/ack` | |
+| `job_cancel` | `POST /v1/worker/jobs/:id/cancel` | One queued or running job |
+| `worker_config` | `PUT /v1/worker/config` | Pause or resume the Mac worker, nightly budget |
+| `video_discover`, `podcast_discover` | `POST /v1/videos/discover`, `POST /v1/podcasts/discover` | Look for more for a module |
+| `video_update` | `PATCH /v1/videos/:id` | Recommend or dismiss a video |
+| `youtube_channel_follow` | `POST /v1/youtube/channels`, `PATCH .../:id` | Follow, ignore, notes |
+| `topic_create` | `POST /v1/topics/new` | *confirm*: starts the setup chain on the Mac |
+
+Learning itself (answers, grades, reviews, progress) stays the learner's: no tool writes events
+or cards.
+
+**Health** (`health_`)
+
+| Tool | Route | Note |
+|---|---|---|
+| `research_add` | `POST /v1/research` | A link and/or text into the inbox |
+| `topic_ask` | `POST /v1/topics/:id/questions` | A directed question |
+| `topic_refresh` | `POST /v1/topics/:id/refresh` | |
+| `topic_notes` | `PATCH /v1/topics/:id` | Notes on a topic |
+| `plan_propose` | `POST /v1/training/proposals` | A draft only; accepting stays in the app |
+| `research_retry` | `POST /v1/research/:id/retry`, question retry | |
+
+Optional, Ian's call: the stack and logs (`item_add`, `item_update` incl. pause, `check_off`,
+`workout_log`). The first plan kept them out because dosing data is the most sensitive in any
+app; with the event log every change is now attributable and can be put back by hand.
+
+### Order
+
+1. Platform: the in-process write caller with the method/path allow list, the MCP actor on the
+   request, the preview/confirm helper, per-app `MCP_WRITES`, the hourly cap; tests. Release.
+2. Florilegium (the writes Ian asked for), then turn on `MCP_WRITES=1` at the gateway on staging.
+3. Better Everyday.
+4. Health.
+
+One PR per app, each with tests that call the tools over RPC and check the `events` rows
+(actor `agent`, via `mcp`). Staging only, as in phase 1.
+
 ## Phases
 
 1. **Read-only gateway on staging.** Platform kit (contracts, `defineTool`,
@@ -219,7 +308,7 @@ data worth reading.
    against an in-memory MCP client; the gateway's OAuth flow end to end in workerd; each app's
    tools in its own vitest suite. Done when Ian connects claude.ai and Claude Code and asks "what
    is left today across my apps".
-2. **Writes**, behind `write` scope and the kill switch, one app per PR.
+2. **Writes**, behind `write` scope and the kill switch, one app per PR (approved plan above).
 3. **Capture endpoint + Shortcut**, `inbox` tool.
 4. Maybe later: MCP resources and prompts (for example a "weekly review" prompt), widget data from
    the gateway, Florilegium's tools.
