@@ -1,0 +1,1057 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`progress line, media track, scrubbers and gauge: dark 1`] = `
+<>
+  <View
+    accessibilityLabel="Read"
+    accessibilityRole="progressbar"
+    accessibilityValue={
+      {
+        "max": 100,
+        "min": 0,
+        "now": 40,
+      }
+    }
+    style={
+      {
+        "backgroundColor": "#333333",
+        "borderRadius": 0,
+        "height": 2,
+        "overflow": "hidden",
+      }
+    }
+    testID="line"
+  >
+    <View
+      style={
+        [
+          {
+            "backgroundColor": "#E5E5E5",
+            "borderRadius": 0,
+            "height": 2,
+          },
+          {
+            "width": "40%",
+          },
+        ]
+      }
+    />
+  </View>
+  <View
+    accessibilityLabel="Played"
+    accessibilityRole="progressbar"
+    accessibilityValue={
+      {
+        "max": 100,
+        "min": 0,
+        "now": 100,
+      }
+    }
+    style={
+      {
+        "height": 3,
+        "overflow": "hidden",
+      }
+    }
+  >
+    <View
+      style={
+        {
+          "backgroundColor": "#E5E5E5",
+          "bottom": 0,
+          "left": 0,
+          "opacity": 0.25,
+          "position": "absolute",
+          "right": 0,
+          "top": 0,
+        }
+      }
+    />
+    <View
+      style={
+        [
+          {
+            "backgroundColor": "#E5E5E5",
+            "height": 3,
+          },
+          {
+            "width": "100%",
+          },
+        ]
+      }
+    />
+  </View>
+  <View
+    accessibilityActions={
+      [
+        {
+          "name": "increment",
+        },
+        {
+          "name": "decrement",
+        },
+      ]
+    }
+    accessibilityLabel="Position"
+    accessibilityRole="adjustable"
+    accessibilityValue={
+      {
+        "text": "1:00 of 4:00",
+      }
+    }
+    accessible={true}
+    aria-valuemax={100}
+    aria-valuemin={0}
+    aria-valuenow={25}
+    aria-valuetext="1:00 of 4:00"
+    onAccessibilityAction={[Function]}
+    onLayout={[Function]}
+    onMoveShouldSetResponder={[Function]}
+    onResponderGrant={[Function]}
+    onResponderMove={[Function]}
+    onResponderRelease={[Function]}
+    onResponderTerminate={[Function]}
+    onResponderTerminationRequest={[Function]}
+    onStartShouldSetResponder={[Function]}
+    style={
+      {
+        "justifyContent": "center",
+        "minHeight": 44,
+      }
+    }
+    testID="thin"
+  >
+    <View
+      pointerEvents="none"
+      style={
+        {
+          "backgroundColor": "#333333",
+          "borderRadius": 0,
+          "height": 2,
+          "overflow": "hidden",
+        }
+      }
+    >
+      <View
+        style={
+          [
+            {
+              "backgroundColor": "#E5E5E5",
+              "borderRadius": 0,
+              "height": 2,
+            },
+            {
+              "width": "25%",
+            },
+          ]
+        }
+      />
+    </View>
+    <View
+      pointerEvents="none"
+      style={
+        [
+          {
+            "backgroundColor": "#E5E5E5",
+            "borderRadius": 0,
+            "height": 20,
+            "marginLeft": -2,
+            "position": "absolute",
+            "top": 12,
+            "width": 4,
+          },
+          undefined,
+          {
+            "left": "25%",
+          },
+        ]
+      }
+    />
+  </View>
+  <View
+    accessibilityActions={
+      [
+        {
+          "name": "increment",
+        },
+        {
+          "name": "decrement",
+        },
+      ]
+    }
+    accessibilityLabel="Position"
+    accessibilityRole="adjustable"
+    accessibilityValue={
+      {
+        "max": 100,
+        "min": 0,
+        "now": 50,
+      }
+    }
+    accessible={true}
+    aria-valuemax={100}
+    aria-valuemin={0}
+    aria-valuenow={50}
+    onAccessibilityAction={[Function]}
+    onLayout={[Function]}
+    onMoveShouldSetResponder={[Function]}
+    onResponderGrant={[Function]}
+    onResponderMove={[Function]}
+    onResponderRelease={[Function]}
+    onResponderTerminate={[Function]}
+    onResponderTerminationRequest={[Function]}
+    onStartShouldSetResponder={[Function]}
+    style={
+      {
+        "justifyContent": "center",
+        "minHeight": 44,
+      }
+    }
+    testID="media"
+  >
+    <View
+      pointerEvents="none"
+      style={
+        {
+          "height": 3,
+          "overflow": "hidden",
+        }
+      }
+    >
+      <View
+        style={
+          {
+            "backgroundColor": "#E5E5E5",
+            "bottom": 0,
+            "left": 0,
+            "opacity": 0.25,
+            "position": "absolute",
+            "right": 0,
+            "top": 0,
+          }
+        }
+      />
+      <View
+        style={
+          [
+            {
+              "backgroundColor": "#E5E5E5",
+              "height": 3,
+            },
+            {
+              "width": "50%",
+            },
+          ]
+        }
+      />
+    </View>
+    <View
+      pointerEvents="none"
+      style={
+        [
+          {
+            "backgroundColor": "#E5E5E5",
+            "borderRadius": 10,
+            "height": 12,
+            "marginLeft": -6,
+            "position": "absolute",
+            "top": 16,
+            "width": 12,
+          },
+          false,
+          {
+            "left": "50%",
+          },
+        ]
+      }
+      testID="media-playhead"
+    />
+  </View>
+  <View
+    style={
+      {
+        "alignItems": "center",
+        "flexDirection": "row",
+        "gap": 8,
+      }
+    }
+    testID="gauge"
+  >
+    <View
+      style={
+        {
+          "flex": 1,
+          "minWidth": 0,
+        }
+      }
+    >
+      <View
+        accessibilityLabel="Progress"
+        accessibilityRole="progressbar"
+        accessibilityValue={
+          {
+            "max": 100,
+            "min": 0,
+            "now": 30,
+          }
+        }
+        style={
+          {
+            "height": 3,
+            "overflow": "hidden",
+          }
+        }
+      >
+        <View
+          style={
+            {
+              "backgroundColor": "#E5E5E5",
+              "bottom": 0,
+              "left": 0,
+              "opacity": 0.25,
+              "position": "absolute",
+              "right": 0,
+              "top": 0,
+            }
+          }
+        />
+        <View
+          style={
+            [
+              {
+                "backgroundColor": "#E5E5E5",
+                "height": 3,
+              },
+              {
+                "width": "30%",
+              },
+            ]
+          }
+        />
+      </View>
+    </View>
+    <Text
+      numberOfLines={1}
+      style={
+        {
+          "color": "#B2B2B2",
+          "fontFamily": "Helvetica Neue",
+          "fontSize": 13,
+          "fontVariant": [
+            "tabular-nums",
+          ],
+          "fontWeight": "400",
+          "lineHeight": 17.55,
+        }
+      }
+      testID="gauge-time"
+    >
+      4:12 / 25:00
+    </Text>
+  </View>
+</>
+`;
+
+exports[`progress line, media track, scrubbers and gauge: light 1`] = `
+<>
+  <View
+    accessibilityLabel="Read"
+    accessibilityRole="progressbar"
+    accessibilityValue={
+      {
+        "max": 100,
+        "min": 0,
+        "now": 40,
+      }
+    }
+    style={
+      {
+        "backgroundColor": "#DEDEDE",
+        "borderRadius": 0,
+        "height": 2,
+        "overflow": "hidden",
+      }
+    }
+    testID="line"
+  >
+    <View
+      style={
+        [
+          {
+            "backgroundColor": "#333333",
+            "borderRadius": 0,
+            "height": 2,
+          },
+          {
+            "width": "40%",
+          },
+        ]
+      }
+    />
+  </View>
+  <View
+    accessibilityLabel="Played"
+    accessibilityRole="progressbar"
+    accessibilityValue={
+      {
+        "max": 100,
+        "min": 0,
+        "now": 100,
+      }
+    }
+    style={
+      {
+        "height": 3,
+        "overflow": "hidden",
+      }
+    }
+  >
+    <View
+      style={
+        {
+          "backgroundColor": "#333333",
+          "bottom": 0,
+          "left": 0,
+          "opacity": 0.25,
+          "position": "absolute",
+          "right": 0,
+          "top": 0,
+        }
+      }
+    />
+    <View
+      style={
+        [
+          {
+            "backgroundColor": "#333333",
+            "height": 3,
+          },
+          {
+            "width": "100%",
+          },
+        ]
+      }
+    />
+  </View>
+  <View
+    accessibilityActions={
+      [
+        {
+          "name": "increment",
+        },
+        {
+          "name": "decrement",
+        },
+      ]
+    }
+    accessibilityLabel="Position"
+    accessibilityRole="adjustable"
+    accessibilityValue={
+      {
+        "text": "1:00 of 4:00",
+      }
+    }
+    accessible={true}
+    aria-valuemax={100}
+    aria-valuemin={0}
+    aria-valuenow={25}
+    aria-valuetext="1:00 of 4:00"
+    onAccessibilityAction={[Function]}
+    onLayout={[Function]}
+    onMoveShouldSetResponder={[Function]}
+    onResponderGrant={[Function]}
+    onResponderMove={[Function]}
+    onResponderRelease={[Function]}
+    onResponderTerminate={[Function]}
+    onResponderTerminationRequest={[Function]}
+    onStartShouldSetResponder={[Function]}
+    style={
+      {
+        "justifyContent": "center",
+        "minHeight": 44,
+      }
+    }
+    testID="thin"
+  >
+    <View
+      pointerEvents="none"
+      style={
+        {
+          "backgroundColor": "#DEDEDE",
+          "borderRadius": 0,
+          "height": 2,
+          "overflow": "hidden",
+        }
+      }
+    >
+      <View
+        style={
+          [
+            {
+              "backgroundColor": "#333333",
+              "borderRadius": 0,
+              "height": 2,
+            },
+            {
+              "width": "25%",
+            },
+          ]
+        }
+      />
+    </View>
+    <View
+      pointerEvents="none"
+      style={
+        [
+          {
+            "backgroundColor": "#333333",
+            "borderRadius": 0,
+            "height": 20,
+            "marginLeft": -2,
+            "position": "absolute",
+            "top": 12,
+            "width": 4,
+          },
+          undefined,
+          {
+            "left": "25%",
+          },
+        ]
+      }
+    />
+  </View>
+  <View
+    accessibilityActions={
+      [
+        {
+          "name": "increment",
+        },
+        {
+          "name": "decrement",
+        },
+      ]
+    }
+    accessibilityLabel="Position"
+    accessibilityRole="adjustable"
+    accessibilityValue={
+      {
+        "max": 100,
+        "min": 0,
+        "now": 50,
+      }
+    }
+    accessible={true}
+    aria-valuemax={100}
+    aria-valuemin={0}
+    aria-valuenow={50}
+    onAccessibilityAction={[Function]}
+    onLayout={[Function]}
+    onMoveShouldSetResponder={[Function]}
+    onResponderGrant={[Function]}
+    onResponderMove={[Function]}
+    onResponderRelease={[Function]}
+    onResponderTerminate={[Function]}
+    onResponderTerminationRequest={[Function]}
+    onStartShouldSetResponder={[Function]}
+    style={
+      {
+        "justifyContent": "center",
+        "minHeight": 44,
+      }
+    }
+    testID="media"
+  >
+    <View
+      pointerEvents="none"
+      style={
+        {
+          "height": 3,
+          "overflow": "hidden",
+        }
+      }
+    >
+      <View
+        style={
+          {
+            "backgroundColor": "#333333",
+            "bottom": 0,
+            "left": 0,
+            "opacity": 0.25,
+            "position": "absolute",
+            "right": 0,
+            "top": 0,
+          }
+        }
+      />
+      <View
+        style={
+          [
+            {
+              "backgroundColor": "#333333",
+              "height": 3,
+            },
+            {
+              "width": "50%",
+            },
+          ]
+        }
+      />
+    </View>
+    <View
+      pointerEvents="none"
+      style={
+        [
+          {
+            "backgroundColor": "#333333",
+            "borderRadius": 10,
+            "height": 12,
+            "marginLeft": -6,
+            "position": "absolute",
+            "top": 16,
+            "width": 12,
+          },
+          false,
+          {
+            "left": "50%",
+          },
+        ]
+      }
+      testID="media-playhead"
+    />
+  </View>
+  <View
+    style={
+      {
+        "alignItems": "center",
+        "flexDirection": "row",
+        "gap": 8,
+      }
+    }
+    testID="gauge"
+  >
+    <View
+      style={
+        {
+          "flex": 1,
+          "minWidth": 0,
+        }
+      }
+    >
+      <View
+        accessibilityLabel="Progress"
+        accessibilityRole="progressbar"
+        accessibilityValue={
+          {
+            "max": 100,
+            "min": 0,
+            "now": 30,
+          }
+        }
+        style={
+          {
+            "height": 3,
+            "overflow": "hidden",
+          }
+        }
+      >
+        <View
+          style={
+            {
+              "backgroundColor": "#333333",
+              "bottom": 0,
+              "left": 0,
+              "opacity": 0.25,
+              "position": "absolute",
+              "right": 0,
+              "top": 0,
+            }
+          }
+        />
+        <View
+          style={
+            [
+              {
+                "backgroundColor": "#333333",
+                "height": 3,
+              },
+              {
+                "width": "30%",
+              },
+            ]
+          }
+        />
+      </View>
+    </View>
+    <Text
+      numberOfLines={1}
+      style={
+        {
+          "color": "#696969",
+          "fontFamily": "Helvetica Neue",
+          "fontSize": 13,
+          "fontVariant": [
+            "tabular-nums",
+          ],
+          "fontWeight": "400",
+          "lineHeight": 17.55,
+        }
+      }
+      testID="gauge-time"
+    >
+      4:12 / 25:00
+    </Text>
+  </View>
+</>
+`;
+
+exports[`progress line, media track, scrubbers and gauge: turn (light) 1`] = `
+<>
+  <View
+    accessibilityLabel="Read"
+    accessibilityRole="progressbar"
+    accessibilityValue={
+      {
+        "max": 100,
+        "min": 0,
+        "now": 40,
+      }
+    }
+    style={
+      {
+        "backgroundColor": "#3A3A3A",
+        "borderRadius": 0,
+        "height": 2,
+        "overflow": "hidden",
+      }
+    }
+    testID="line"
+  >
+    <View
+      style={
+        [
+          {
+            "backgroundColor": "#E5E5E5",
+            "borderRadius": 0,
+            "height": 2,
+          },
+          {
+            "width": "40%",
+          },
+        ]
+      }
+    />
+  </View>
+  <View
+    accessibilityLabel="Played"
+    accessibilityRole="progressbar"
+    accessibilityValue={
+      {
+        "max": 100,
+        "min": 0,
+        "now": 100,
+      }
+    }
+    style={
+      {
+        "height": 3,
+        "overflow": "hidden",
+      }
+    }
+  >
+    <View
+      style={
+        {
+          "backgroundColor": "#E5E5E5",
+          "bottom": 0,
+          "left": 0,
+          "opacity": 0.25,
+          "position": "absolute",
+          "right": 0,
+          "top": 0,
+        }
+      }
+    />
+    <View
+      style={
+        [
+          {
+            "backgroundColor": "#E5E5E5",
+            "height": 3,
+          },
+          {
+            "width": "100%",
+          },
+        ]
+      }
+    />
+  </View>
+  <View
+    accessibilityActions={
+      [
+        {
+          "name": "increment",
+        },
+        {
+          "name": "decrement",
+        },
+      ]
+    }
+    accessibilityLabel="Position"
+    accessibilityRole="adjustable"
+    accessibilityValue={
+      {
+        "text": "1:00 of 4:00",
+      }
+    }
+    accessible={true}
+    aria-valuemax={100}
+    aria-valuemin={0}
+    aria-valuenow={25}
+    aria-valuetext="1:00 of 4:00"
+    onAccessibilityAction={[Function]}
+    onLayout={[Function]}
+    onMoveShouldSetResponder={[Function]}
+    onResponderGrant={[Function]}
+    onResponderMove={[Function]}
+    onResponderRelease={[Function]}
+    onResponderTerminate={[Function]}
+    onResponderTerminationRequest={[Function]}
+    onStartShouldSetResponder={[Function]}
+    style={
+      {
+        "justifyContent": "center",
+        "minHeight": 44,
+      }
+    }
+    testID="thin"
+  >
+    <View
+      pointerEvents="none"
+      style={
+        {
+          "backgroundColor": "#3A3A3A",
+          "borderRadius": 0,
+          "height": 2,
+          "overflow": "hidden",
+        }
+      }
+    >
+      <View
+        style={
+          [
+            {
+              "backgroundColor": "#E5E5E5",
+              "borderRadius": 0,
+              "height": 2,
+            },
+            {
+              "width": "25%",
+            },
+          ]
+        }
+      />
+    </View>
+    <View
+      pointerEvents="none"
+      style={
+        [
+          {
+            "backgroundColor": "#E5E5E5",
+            "borderRadius": 0,
+            "height": 20,
+            "marginLeft": -2,
+            "position": "absolute",
+            "top": 12,
+            "width": 4,
+          },
+          undefined,
+          {
+            "left": "25%",
+          },
+        ]
+      }
+    />
+  </View>
+  <View
+    accessibilityActions={
+      [
+        {
+          "name": "increment",
+        },
+        {
+          "name": "decrement",
+        },
+      ]
+    }
+    accessibilityLabel="Position"
+    accessibilityRole="adjustable"
+    accessibilityValue={
+      {
+        "max": 100,
+        "min": 0,
+        "now": 50,
+      }
+    }
+    accessible={true}
+    aria-valuemax={100}
+    aria-valuemin={0}
+    aria-valuenow={50}
+    onAccessibilityAction={[Function]}
+    onLayout={[Function]}
+    onMoveShouldSetResponder={[Function]}
+    onResponderGrant={[Function]}
+    onResponderMove={[Function]}
+    onResponderRelease={[Function]}
+    onResponderTerminate={[Function]}
+    onResponderTerminationRequest={[Function]}
+    onStartShouldSetResponder={[Function]}
+    style={
+      {
+        "justifyContent": "center",
+        "minHeight": 44,
+      }
+    }
+    testID="media"
+  >
+    <View
+      pointerEvents="none"
+      style={
+        {
+          "height": 3,
+          "overflow": "hidden",
+        }
+      }
+    >
+      <View
+        style={
+          {
+            "backgroundColor": "#E5E5E5",
+            "bottom": 0,
+            "left": 0,
+            "opacity": 0.25,
+            "position": "absolute",
+            "right": 0,
+            "top": 0,
+          }
+        }
+      />
+      <View
+        style={
+          [
+            {
+              "backgroundColor": "#E5E5E5",
+              "height": 3,
+            },
+            {
+              "width": "50%",
+            },
+          ]
+        }
+      />
+    </View>
+    <View
+      pointerEvents="none"
+      style={
+        [
+          {
+            "backgroundColor": "#E5E5E5",
+            "borderRadius": 10,
+            "height": 12,
+            "marginLeft": -6,
+            "position": "absolute",
+            "top": 16,
+            "width": 12,
+          },
+          false,
+          {
+            "left": "50%",
+          },
+        ]
+      }
+      testID="media-playhead"
+    />
+  </View>
+  <View
+    style={
+      {
+        "alignItems": "center",
+        "flexDirection": "row",
+        "gap": 8,
+      }
+    }
+    testID="gauge"
+  >
+    <View
+      style={
+        {
+          "flex": 1,
+          "minWidth": 0,
+        }
+      }
+    >
+      <View
+        accessibilityLabel="Progress"
+        accessibilityRole="progressbar"
+        accessibilityValue={
+          {
+            "max": 100,
+            "min": 0,
+            "now": 30,
+          }
+        }
+        style={
+          {
+            "height": 3,
+            "overflow": "hidden",
+          }
+        }
+      >
+        <View
+          style={
+            {
+              "backgroundColor": "#E5E5E5",
+              "bottom": 0,
+              "left": 0,
+              "opacity": 0.25,
+              "position": "absolute",
+              "right": 0,
+              "top": 0,
+            }
+          }
+        />
+        <View
+          style={
+            [
+              {
+                "backgroundColor": "#E5E5E5",
+                "height": 3,
+              },
+              {
+                "width": "30%",
+              },
+            ]
+          }
+        />
+      </View>
+    </View>
+    <Text
+      numberOfLines={1}
+      style={
+        {
+          "color": "#B2B2B2",
+          "fontFamily": "Helvetica Neue",
+          "fontSize": 13,
+          "fontVariant": [
+            "tabular-nums",
+          ],
+          "fontWeight": "400",
+          "lineHeight": 17.55,
+        }
+      }
+      testID="gauge-time"
+    >
+      4:12 / 25:00
+    </Text>
+  </View>
+</>
+`;

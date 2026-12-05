@@ -135,7 +135,8 @@ no visual change (web screenshots before and after, pixel compared, plus its e2e
 2. Molecules: blocks and grids, rows and tables, text tabs, `DisplaySwitch` with `createPersistedStore`.
 3. Global layout: page, header and breadcrumb, tab bar, sheet, modal, empty / loading, toast.
 4. Forms: `useForm`, fields, `FormScroll` with the keyboard follower.
-5. Media (Ian, 2026-12-04: the players are generic enough): a separate entry `@platform/ui/media` with
+5. Media (Ian, 2026-12-04: the players are generic enough), in two steps: 5a the progress parts, player
+   tokens, the media clock and `VideoSurface`; 5b the audio engine, transport, dock and YouTube embed. a separate entry `@platform/ui/media` with
    optional peers `expo-audio`, `expo-video`, `react-native-webview`. Generic: the progress parts
    (`ProgressBar`, `Scrubber`, `Gauge`), the player look's tokens (track, round head, play button, drawn
    icons), `AudioPlayer` (transport: play/pause, back 15, forward 30, scrubber, times, speed) and
