@@ -11,8 +11,10 @@ run-name: Mobile release ${{ inputs.sha }}
 #   - an over-the-air EAS Update on the profile's channel, when a TestFlight
 #     build with the same runtime version (fingerprint of the native code and
 #     config) exists: the phone picks it up on the next launch or two;
-#   - otherwise a TestFlight build with auto-submit, at most
-#     ios.release.maxBuildsPerDay a day (the run fails when the cap is hit).
+#   - otherwise (native code or config changed) nothing yet: the run ends
+#     green with a "TestFlight build waiting for approval" warning. Builds are
+#     batched at larger steps with the owner's OK: run this workflow again with
+#     build=true (and the sha) to start a TestFlight build with auto-submit.
 # Skipped (not failed) until the EXPO_TOKEN repository secret exists.
 
 on:
@@ -22,6 +24,10 @@ on:
         description: Commit to release (full sha; CI passes the commit it tested)
         type: string
         required: true
+      build:
+        description: Approve a TestFlight build when native code changed (otherwise a native change only waits)
+        type: boolean
+        default: false
       runner:
         description: Where to run. self-hosted (the Mac mini) is the default; github is the fallback.
         type: choice
@@ -81,11 +87,17 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
         if: steps.plan.outputs.enabled == 'true'
-      - name: Update over the air, or build for TestFlight
+      - name: Update over the air, or build for TestFlight when approved
         if: steps.plan.outputs.enabled == 'true'
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
           RELEASE_SHA: ${{ inputs.sha }}
           SINCE: ${{ steps.plan.outputs.since }}
-        run: node scripts/mobile-release.mjs ${SINCE:+--since "$SINCE"}
+          BUILD: ${{ inputs.build }}
+        run: |
+          if [[ "$BUILD" == "true" ]]; then
+            node scripts/mobile-release.mjs --build
+          else
+            node scripts/mobile-release.mjs ${SINCE:+--since "$SINCE"}
+          fi
 {% endraw %}
