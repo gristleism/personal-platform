@@ -19,7 +19,7 @@ peer dependencies). No product code. Subpath exports:
 | `@platform/app/RootError` | `RootErrorBoundary({error, retry, message?})` (in its own ThemeProvider) and `RootErrorScreen`: the root error boundary's screen (`testID` `root-error`, `root-error-retry`), reported once as where "root". `src/app/_layout.tsx`: `export function ErrorBoundary(props) { return <RootErrorBoundary {...props} />; }` |
 | `@platform/app/testHooks` | web-only hooks: `?theme=dark\|light`, `?signin=1`, `?apple=1`, `webQueryParam` |
 | `@platform/app/widget` | the unified iOS home-screen widget's sources: `registerWidgetSource({appId, name, baseUrl, scheme?, mintToken, accessGroup})` (iOS only: when no usable item exists, mints a `widget` token and stores the `WidgetSource` JSON in the shared keychain group), `readWidgetSource`, `clearWidgetSource(appId, accessGroup)` (sign-out), `setWidgetReloader(fn)` + `reloadWidgets()` (WidgetKit reload, at most once per 30 s, trailing call kept); `startWidget({appId, name, scheme?, accessGroup, tokenName?, reloader?})` wires all of it into the session (see below), `mintWidgetToken`, `widgetActive` |
-| `@platform/app/widget/reload` | `reloadWidgetTimelines()`: WidgetKit reload through `@bacons/apple-targets` (lazy `require`); only for the app hosting the extension, which installs that package |
+| `@platform/app/widget/reload` | `reloadWidgetTimelines({loadModule})`: WidgetKit reload through `@bacons/apple-targets`; only for the app hosting the extension, which installs that package and passes `() => require("@bacons/apple-targets")` (resolved from the app's folder) |
 
 ## Home-screen widget
 
@@ -42,7 +42,8 @@ startWidget({
   name: "Demo App",
   scheme: "demoapp://",
   accessGroup: "TEAMID.net.example.shared",
-  reloader: () => void reloadWidgetTimelines(), // hosting app only: WidgetKit reloads the caller's own widgets
+  // Hosting app only (WidgetKit reloads the caller's own widgets); the require resolves from the app.
+  reloader: () => void reloadWidgetTimelines({ loadModule: () => require("@bacons/apple-targets") }),
 });
 ```
 
