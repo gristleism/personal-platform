@@ -19,6 +19,10 @@ export * from "./model";
  *   </FormScroll>
  *
  * Inside a `Sheet` put the fields straight in: the sheet's body already scrolls and follows the keyboard.
+ *
+ * Other inputs (README "Choosing an input"): FormSection / FormRow, SegmentedControl, SelectRow, NumberField +
+ * UnitMenu, Stepper, Switch / SwitchRow, DateRow / TimeRow, WeekdayPicker, ReorderableList; each binds with
+ * `form.values[name]` and `form.set(name, value)`.
  */
 
 /** Throw from `submit` to show `message` over the button and `fields` under their fields. */
@@ -283,3 +287,12 @@ export function FormScroll({ children, testID, layer = 0 }: { children: ReactNod
     </ScrollView>
   );
 }
+
+// Inputs for Settings-like forms (DESIGN.md §5 "Choosing an input").
+export { Chevron, FormRow, FormRowPanel, FormSection, type FormRowProps } from "./rows";
+export { cleanNumber, clampNumberText, NumberField, SegmentedControl, Stepper, stepValue, Switch, SwitchRow, toggleDay, WeekdayPicker, type SegmentOption } from "./controls";
+export { ChoiceMenu, measureAnchor, menuPlacement, SelectRow, UnitMenu, type Anchor, type ChoiceOption } from "./select";
+export { CalendarMonth, DateField, DateRow, TimeRow, type DateFieldProps, type DateMode } from "./dateRow";
+export { configureDatePicker, nativeDatePicker, type NativeDatePickerProps } from "./datePicker";
+export { moveItem, ReorderableList } from "./reorder";
+export * from "./dates";

@@ -207,3 +207,18 @@ export const player = {
   playButton: 56,
   playButtonCompact: 48,
 } as const;
+/**
+ * Form inputs (@platform/ui/forms, the iOS Settings-like rows): the boxed number field and unit menu, the
+ * square switch (outline and knob), the value cell of a stepper, the anchored choice menu's width, and how
+ * far a segment's label may shrink to fit.
+ */
+export const formControl = {
+  numberWidth: 88,
+  unitWidth: 64,
+  switchWidth: 44,
+  switchHeight: 26,
+  switchKnob: 18,
+  stepperValue: 48,
+  menuWidth: 280,
+  minFontScale: 0.75,
+} as const;

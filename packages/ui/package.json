@@ -23,7 +23,8 @@
     "./keyboard": "./src/keyboard/index.ts",
     "./media/expo-audio": "./src/media/expo-audio.ts",
     "./media/youtube": "./src/media/youtube/index.ts",
-    "./media/player": "./src/media/player.ts"
+    "./media/player": "./src/media/player.ts",
+    "./forms/native-date-picker": "./src/forms/nativeDatePicker.ts"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",
@@ -31,6 +32,7 @@
     "test": "jest"
   },
   "peerDependencies": {
+    "@react-native-community/datetimepicker": "9.2.1",
     "expo": "~58.1.0",
     "expo-audio": "~58.0.12",
     "expo-file-system": "~58.0.15",
@@ -42,6 +44,9 @@
     "react-native-webview": "14.0.1"
   },
   "peerDependenciesMeta": {
+    "@react-native-community/datetimepicker": {
+      "optional": true
+    },
     "expo-audio": {
       "optional": true
     },
@@ -56,6 +61,7 @@
     }
   },
   "devDependencies": {
+    "@react-native-community/datetimepicker": "9.2.1",
     "@types/jest": "^29.5.14",
     "@types/node": "^22.20.7",
     "@types/react": "~19.3.3",

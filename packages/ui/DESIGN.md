@@ -52,7 +52,10 @@ src/display    DisplaySwitch (separate entry: icons need react-native-svg)
 src/layout     Page, Section, Headline, Header + Breadcrumb + HeaderTitle + BackLink + HeaderAction + Brand, TabBar, TextTabBar, TopBar,
                Collapsible, KeepMounted, Sheet, ModalScreen, Toast, EmptyState, Loading
 src/keyboard   the iOS keyboard follower (Sheet and forms use it)
-src/forms      useForm, Field, FormScroll (keyboard), SubmitButton, FormError, SubmitError
+src/forms      useForm, Field, FormScroll (keyboard), SubmitButton, FormError, SubmitError; the Settings-like inputs
+               (FormSection, FormRow, SegmentedControl, SelectRow + ChoiceMenu, NumberField + UnitMenu, Stepper,
+               Switch / SwitchRow, DateRow / TimeRow / DateField / CalendarMonth, WeekdayPicker, ReorderableList)
+               and the pure date helpers (dates.ts)
 ```
 
 Imports: `@platform/ui` (everything), or a layer: `@platform/ui/theme`, `/atoms`, `/molecules`, `/layout`,
@@ -122,6 +125,17 @@ const form = useForm({
   `Sheet` uses the same follower, so a form in a sheet puts its fields straight in the sheet (no `FormScroll`).
 - Fields render through `TextField` (`form.text(name)` gives the bindings `Field` uses); a `Toggle` or an
   `Option` group binds with `form.values[name]` and `form.set(name, value)`. So a form's look is the atoms' look; label 13 muted above, help or error 13 under (error in `bad` with words).
+- Inputs other than text (README "Choosing an input"): one control per kind of choice, in rows like iOS
+  Settings: a `FormSection` (13 muted label over a hairline) of `FormRow`s (48pt, label left, value muted
+  right or a trailing control, hairline under). Each binds the same way:
+  `<SegmentedControl value={form.values.kind} onChange={(v) => form.set("kind", v)} ... />`, likewise
+  `SelectRow`, `Stepper`, `SwitchRow`, `WeekdayPicker`, `DateRow` / `TimeRow` (strings: `"YYYY-MM-DD"`,
+  `"HH:MM"`), `ReorderableList` (the array). A `NumberField` keeps a string (`form.values.amount` /
+  `(t) => form.set("amount", t)`), so a validator checks it like any text field; it clamps to `min` / `max` on
+  blur. Selected states are inverted (ink fill, paper text), boxes are 1px outlines, radius 0; the choice
+  menu is a raised box with a hairline over the scrim, no shadow. Dates are never typed: the browser's input
+  on web, the native picker on iOS when installed (`@platform/ui/forms/native-date-picker`), else the
+  library's calendar and steppers.
 
 ## 6. Phases
 
