@@ -8,11 +8,13 @@
  *   trackPlayback                      play / pause / completed from a clock
  *   VideoSurface source clock          the picture: HTML <video> on web, expo-video on native
  *   FakeMediaElement, FakeExpoPlayer   test doubles for the two real players
+ *   AudioEngine, createFakeEngine      one audio file at a time (the real one: `@platform/ui/media/expo-audio`)
  *
- * Optional peers: `expo-video` (VideoSurface on native).
+ * Optional peers: `expo-video` (VideoSurface on native), `expo-audio` (`@platform/ui/media/expo-audio`).
  */
 export { Gauge, ProgressBar, Scrubber } from "./progress";
 export * from "./clock";
 export { FakeExpoPlayer, FakeMediaElement } from "./fakeMedia";
 export { VideoSurface } from "./VideoSurface";
 export type { MediaSourceLike, VideoSurfaceProps } from "./types";
+export * from "./audio";
