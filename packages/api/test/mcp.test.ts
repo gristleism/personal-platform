@@ -1,15 +1,17 @@
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
 import { McpToolDescriptor, type McpCaller } from "@platform/contracts";
-import { createMcpEntrypoint, createToolRegistry, defineTool, enqueueJob, McpToolError, type PlatformBindings } from "../src";
+import { createEventLog, createMcpEntrypoint, createToolRegistry, defineTool, enqueueJob, McpToolError, type PlatformBindings } from "../src";
 import { sqliteD1 } from "./sqliteD1";
 
 const reader: McpCaller = { userId: "github-1", clientId: "https://claude.ai/oauth/mcp-oauth-client-metadata", scopes: ["mcp:read"] };
 const writer: McpCaller = { ...reader, scopes: ["mcp:read", "mcp:write"] };
 
-function setup(extra: Partial<PlatformBindings & { MCP_ENABLED: string }> = {}) {
+const events = createEventLog({ app: "demo" });
+
+function setup(extra: Partial<PlatformBindings & { MCP_ENABLED: string; MCP_WRITES: string }> = {}) {
   const { db, sql } = sqliteD1();
-  const env = { DB: db, ENVIRONMENT: "test", GIT_SHA: "abc123", ...extra } as PlatformBindings;
+  const env = { DB: db, ENVIRONMENT: "test", GIT_SHA: "abc123", MCP_WRITES: "1", ...extra } as PlatformBindings;
   const pending: Promise<unknown>[] = [];
   const ctx = { env, waitUntil: (p: Promise<unknown>) => void pending.push(p) };
   return { db, sql, env, ctx, pending };
@@ -56,7 +58,7 @@ describe("defineTool", () => {
 
 describe("createToolRegistry", () => {
   it("lists platform tools first, then the app's", () => {
-    const reg = createToolRegistry({ tools: [echo, note], platformTools: { telemetry: true, jobs: true } });
+    const reg = createToolRegistry({ tools: [echo, note], platformTools: { telemetry: true, jobs: true }, events });
     expect(reg.list().map((t) => t.name)).toEqual(["status", "errors", "telemetry_summary", "jobs", "job", "echo", "note_add"]);
     expect(() => createToolRegistry({ tools: [echo, echo] })).toThrow(/twice/);
   });
@@ -76,7 +78,7 @@ describe("createToolRegistry", () => {
 
   it("needs mcp:write for write tools and a valid caller for anything", async () => {
     const { ctx } = setup();
-    const reg = createToolRegistry({ tools: [note] });
+    const reg = createToolRegistry({ tools: [note], events });
     expect(await reg.call("note_add", { text: "x" }, reader, ctx)).toMatchObject({ ok: false, error: { code: "forbidden" } });
     expect(await reg.call("note_add", { text: "x" }, writer, ctx)).toMatchObject({ ok: true, data: { added: true } });
     expect(await reg.call("note_add", { text: "x" }, { userId: "x" }, ctx)).toMatchObject({ ok: false, error: { code: "forbidden" } });
