@@ -211,10 +211,10 @@ data worth reading.
   `inbox` lets a Claude session route it (a health link to `health_research_add`, a topic idea
   to `be_topic_create`). The gateway does not guess the app itself.
 
-## Phase 2: writes (proposal, waiting on Ian)
+## Phase 2: writes (approved)
 
 Ian, 2026-12-05: "I think I probably would want agents to be able to make changes". This is the
-plan for that, to confirm before anything is built.
+plan for that. Ian approved it as proposed on 2026-12-05 (Health stack writes stay optional, Florilegium `queue_remove` included).
 
 ### How a write works
 
@@ -308,7 +308,7 @@ One PR per app, each with tests that call the tools over RPC and check the `even
    against an in-memory MCP client; the gateway's OAuth flow end to end in workerd; each app's
    tools in its own vitest suite. Done when Ian connects claude.ai and Claude Code and asks "what
    is left today across my apps".
-2. **Writes**, behind `write` scope and the kill switch, one app per PR (proposal above).
+2. **Writes**, behind `write` scope and the kill switch, one app per PR (approved plan above).
 3. **Capture endpoint + Shortcut**, `inbox` tool.
 4. Maybe later: MCP resources and prompts (for example a "weekly review" prompt), widget data from
    the gateway, Florilegium's tools.
