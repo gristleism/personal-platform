@@ -78,6 +78,21 @@ Contracts (zod) are in `@platform/contracts`. No product code lives here.
   `createTokenAuth` kinds (`WORKER_TOKEN_KIND` / `WORKER_TOKEN_CODE`) and mints
   the worker's token with `POST /v1/auth/tokens {name, kind: "worker"}`. The
   worker itself is `@platform/worker`.
+  Job files: `createJobRoutes({files: {bucket, prefix?, of?}})` adds
+  `GET /v1/worker/jobs/:id/files/:fileId?workerId=` for the worker holding a
+  running job (409 otherwise), limited to the ids `of(job)` lists (default
+  `jobFileIds`: `input.files`; 404 for any other id).
+- Private files (R2): `createFileRoutes<B>({bucket: (env) => env.FILES,
+  prefix = "files/", maxBytes = 20 MB, contentTypes = PDF/JPEG/PNG/HEIC/WebP})`
+  returns a Hono app (mount at `/v1/files` after `requireAuth`): `POST /` (raw
+  body, `Content-Type` and `Content-Length` required, `?name=`; 201
+  `StoredFile`; 415 `unsupported_type` / `content_mismatch` when the first
+  bytes do not match the type, 413 `payload_too_large`, 411, 400
+  `empty_file`), `GET /:id` (bytes, `Cache-Control: private, max-age=31536000,
+  immutable`, ETag, 304), `GET /:id/info`, `DELETE /:id` (204). No bucket bound:
+  503 `files_unavailable`. The bucket is never public. Raise the app's body
+  limit for `POST /v1/files` to `maxBytes`. Helpers `putFile`, `getFileInfo`,
+  `deleteFiles`, `fileResponse`, `newFileId`, `sniffMatches`.
 - MCP tools for the personal gateway (`docs/mcp-gateway.md`): `defineTool({name,
   title, description, access: "read" | "write", input: zodObject, output?, annotations?, run, render?})`
   (input and output checked with zod, JSON Schema via `zod-to-json-schema`, `readOnlyHint` from

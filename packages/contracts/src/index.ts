@@ -13,6 +13,7 @@ export * from "./jobs";
 export * from "./time";
 export * from "./mcp";
 export * from "./events";
+export * from "./files";
 
 /** Client/server performance and behaviour events, used for introspection. */
 export const TelemetryEvent = z.object({
