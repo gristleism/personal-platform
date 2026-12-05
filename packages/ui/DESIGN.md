@@ -47,7 +47,7 @@ new platform without touching its imports, then move its imports when it likes.
 ```
 src/theme      tokens.ts (the only file with visual values), ThemeProvider, hooks, preference, lint rules
 src/atoms      Text (Body, Title, Meta, Excerpt), Button, IconButton, Icon, Chip, Badge, TextField, Toggle, Option, Row, Stack
-src/molecules  Card, Block family, BlockGrid, BlockStrip, ListRow / Rows, KeyValues (table), Stacked, Note, SectionLabel, SegmentBar, TileStrip, TextTabs
+src/molecules  Card, Block family, BlockGrid, BlockStrip, ListRow / Rows, KeyValues (table), Stacked, Note, SectionLabel, SegmentBar, TileStrip, TextTabs, Combobox
 src/display    DisplaySwitch (separate entry: icons need react-native-svg)
 src/layout     Page, Section, Headline, Header + Breadcrumb + HeaderTitle + BackLink + HeaderAction + Brand, TabBar, TextTabBar, TopBar,
                Collapsible, KeepMounted, Sheet, ModalScreen, Toast, EmptyState, Loading
