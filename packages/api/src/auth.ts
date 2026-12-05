@@ -1,4 +1,4 @@
-import { type Context, Hono, type MiddlewareHandler } from "hono";
+import { Hono, type MiddlewareHandler } from "hono";
 import type { EventActor } from "@platform/contracts";
 import { createMiddleware } from "hono/factory";
 import { HTTPException } from "hono/http-exception";
@@ -257,7 +257,7 @@ export function createTokenAuth<K extends string>(options: TokenAuthOptions<K>):
       const id = c.req.param("id");
       const revoke = c.env.DB.prepare("UPDATE api_tokens SET revoked_at = ? WHERE id = ? AND revoked_at IS NULL").bind(nowIso(), id);
       const res = await revoke.run();
-      if (res.meta.changes && events) await events.record(c as unknown as Context<PlatformEnv>, { type: "token.revoked", entity: { type: "token", id } });
+      if (res.meta.changes && events) await events.record(c, { type: "token.revoked", entity: { type: "token", id } });
       if (!res.meta.changes) {
         const exists = await c.env.DB.prepare("SELECT 1 FROM api_tokens WHERE id = ?").bind(id).first();
         if (!exists) return c.json({ error: "not_found" }, 404);

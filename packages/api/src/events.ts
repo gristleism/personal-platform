@@ -59,6 +59,10 @@ export const mcpActor = (caller: { clientId: string; clientName?: string }): Eve
   via: "mcp",
 });
 
+/** A Hono context of any app whose env extends `PlatformEnv` (its bindings and variables are read as the platform's). */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export type AnyContext = Context<any, any, any>;
+
 export interface EventLogOptions<E extends PlatformBindings = PlatformBindings> {
   /** The app's id, stored in every row: `health`, `better-everyday`. */
   app: string;
@@ -77,10 +81,10 @@ export interface EventLog<E extends PlatformBindings = PlatformBindings> {
   readonly app: string;
   /** An INSERT for one event, to put in the same `db.batch` as the change. A repeated `id` writes nothing. */
   statement(db: D1Database, env: E, actor: EventActor, input: EventInput, opts?: StatementOptions): D1PreparedStatement;
-  /** `statement` with the request's actor (from its token) and request id. */
-  forRequest(c: Context<PlatformEnv>, input: EventInput): D1PreparedStatement;
+  /** `statement` with the request's actor (from its token) and request id. Takes any app's Hono context. */
+  forRequest(c: AnyContext, input: EventInput): D1PreparedStatement;
   /** Writes one event now, for a change that has no batch. */
-  record(c: Context<PlatformEnv>, input: EventInput): Promise<void>;
+  record(c: AnyContext, input: EventInput): Promise<void>;
   /**
    * Deletes events (an explicit delete, e.g. a purged topic) and records an
    * `events.purged` row with the reason and the count, never the content.
@@ -140,8 +144,10 @@ export function createEventLog<E extends PlatformBindings = PlatformBindings>(op
       );
   };
 
-  const forRequest: EventLog<E>["forRequest"] = (c, input) =>
-    statement(c.env.DB, c.env as unknown as E, actorFromAuth(c.get("auth")), input, { correlation: c.get("requestId") });
+  const forRequest: EventLog<E>["forRequest"] = (anyC, input) => {
+    const c = anyC as Context<PlatformEnv>;
+    return statement(c.env.DB, c.env as unknown as E, actorFromAuth(c.get("auth")), input, { correlation: c.get("requestId") });
+  };
 
   return {
     app,
