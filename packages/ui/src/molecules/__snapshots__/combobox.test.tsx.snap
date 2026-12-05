@@ -1,0 +1,1939 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`looks: chosen pills, field, rows with a chosen one, show all: dark 1`] = `
+<>
+  <View
+    style={
+      {
+        "gap": 8,
+      }
+    }
+    testID="c"
+  >
+    <View
+      style={
+        {
+          "flexDirection": "row",
+          "flexWrap": "wrap",
+          "gap": 4,
+        }
+      }
+      testID="c-chosen"
+    >
+      <View
+        accessibilityLabel="Remove Max"
+        accessibilityRole="button"
+        accessibilityState={
+          {
+            "busy": undefined,
+            "checked": undefined,
+            "disabled": undefined,
+            "expanded": undefined,
+            "selected": undefined,
+          }
+        }
+        accessibilityValue={
+          {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          }
+        }
+        accessible={true}
+        collapsable={false}
+        focusable={true}
+        onBlur={[Function]}
+        onClick={[Function]}
+        onFocus={[Function]}
+        onResponderGrant={[Function]}
+        onResponderMove={[Function]}
+        onResponderRelease={[Function]}
+        onResponderTerminate={[Function]}
+        onResponderTerminationRequest={[Function]}
+        onStartShouldSetResponder={[Function]}
+        style={
+          [
+            {
+              "alignItems": "center",
+              "backgroundColor": "#E5E5E5",
+              "flexDirection": "row",
+              "gap": 8,
+              "minHeight": 44,
+              "paddingHorizontal": 12,
+            },
+            false,
+          ]
+        }
+        testID="c-chosen-max"
+      >
+        <Text
+          style={
+            {
+              "color": "#000000",
+              "fontFamily": "Helvetica Neue",
+              "fontSize": 13,
+              "fontWeight": "400",
+              "lineHeight": 17.55,
+            }
+          }
+        >
+          Max
+        </Text>
+        <Text
+          aria-hidden={true}
+          style={
+            {
+              "color": "#000000",
+              "fontFamily": "Helvetica Neue",
+              "fontSize": 13,
+              "fontWeight": "400",
+              "lineHeight": 17.55,
+            }
+          }
+        >
+          ×
+        </Text>
+      </View>
+      <View
+        accessibilityLabel="Remove Criterion Channel"
+        accessibilityRole="button"
+        accessibilityState={
+          {
+            "busy": undefined,
+            "checked": undefined,
+            "disabled": undefined,
+            "expanded": undefined,
+            "selected": undefined,
+          }
+        }
+        accessibilityValue={
+          {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          }
+        }
+        accessible={true}
+        collapsable={false}
+        focusable={true}
+        onBlur={[Function]}
+        onClick={[Function]}
+        onFocus={[Function]}
+        onResponderGrant={[Function]}
+        onResponderMove={[Function]}
+        onResponderRelease={[Function]}
+        onResponderTerminate={[Function]}
+        onResponderTerminationRequest={[Function]}
+        onStartShouldSetResponder={[Function]}
+        style={
+          [
+            {
+              "alignItems": "center",
+              "backgroundColor": "#E5E5E5",
+              "flexDirection": "row",
+              "gap": 8,
+              "minHeight": 44,
+              "paddingHorizontal": 12,
+            },
+            false,
+          ]
+        }
+        testID="c-chosen-criterion"
+      >
+        <Text
+          style={
+            {
+              "color": "#000000",
+              "fontFamily": "Helvetica Neue",
+              "fontSize": 13,
+              "fontWeight": "400",
+              "lineHeight": 17.55,
+            }
+          }
+        >
+          Criterion Channel
+        </Text>
+        <Text
+          aria-hidden={true}
+          style={
+            {
+              "color": "#000000",
+              "fontFamily": "Helvetica Neue",
+              "fontSize": 13,
+              "fontWeight": "400",
+              "lineHeight": 17.55,
+            }
+          }
+        >
+          ×
+        </Text>
+      </View>
+    </View>
+    <TextInput
+      accessibilityLabel="Filter services"
+      autoCapitalize="none"
+      autoCorrect={false}
+      blurOnSubmit={true}
+      onBlur={[Function]}
+      onChangeText={[Function]}
+      onFocus={[Function]}
+      placeholder="Filter"
+      placeholderTextColor="#B2B2B2"
+      returnKeyType="done"
+      style={
+        [
+          {
+            "backgroundColor": "#000000",
+            "borderColor": "#333333",
+            "borderRadius": 0,
+            "borderWidth": 1,
+            "color": "#E5E5E5",
+            "fontFamily": "Helvetica Neue",
+            "fontSize": 16,
+            "fontWeight": "400",
+            "paddingHorizontal": 16,
+          },
+          {
+            "height": 48,
+            "paddingVertical": 0,
+          },
+          false,
+        ]
+      }
+      testID="c-input"
+      value=""
+    />
+    <View
+      aria-label="Filter services"
+      role="group"
+      style={
+        {
+          "gap": 4,
+        }
+      }
+      testID="c-options"
+    >
+      <View
+        accessibilityLabel="Max"
+        accessibilityState={
+          {
+            "busy": undefined,
+            "checked": true,
+            "disabled": undefined,
+            "expanded": undefined,
+            "selected": undefined,
+          }
+        }
+        accessibilityValue={
+          {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          }
+        }
+        accessible={true}
+        collapsable={false}
+        focusable={true}
+        onBlur={[Function]}
+        onClick={[Function]}
+        onFocus={[Function]}
+        onResponderGrant={[Function]}
+        onResponderMove={[Function]}
+        onResponderRelease={[Function]}
+        onResponderTerminate={[Function]}
+        onResponderTerminationRequest={[Function]}
+        onStartShouldSetResponder={[Function]}
+        role="checkbox"
+        style={
+          [
+            {
+              "alignItems": "center",
+              "backgroundColor": "#1A1A1A",
+              "borderRadius": 0,
+              "flexDirection": "row",
+              "gap": 12,
+              "minHeight": 48,
+              "paddingHorizontal": 16,
+              "paddingVertical": 8,
+            },
+            {
+              "backgroundColor": "#E5E5E5",
+            },
+            false,
+          ]
+        }
+        testID="c-option-max"
+      >
+        <View
+          style={
+            {
+              "flex": 1,
+              "gap": 4,
+              "minWidth": 0,
+            }
+          }
+        >
+          <Text
+            style={
+              [
+                {
+                  "color": "#E5E5E5",
+                  "fontFamily": "Helvetica Neue",
+                  "fontSize": 16,
+                  "fontWeight": "400",
+                  "lineHeight": 24,
+                },
+                {
+                  "color": "#000000",
+                },
+              ]
+            }
+          >
+            Max
+          </Text>
+        </View>
+        <Text
+          style={
+            [
+              {
+                "color": "#B2B2B2",
+                "fontFamily": "Helvetica Neue",
+                "fontSize": 13,
+                "fontWeight": "400",
+                "lineHeight": 17.55,
+              },
+              {
+                "color": "#000000",
+              },
+            ]
+          }
+        >
+          Chosen
+        </Text>
+      </View>
+      <View
+        accessibilityLabel="Criterion Channel"
+        accessibilityState={
+          {
+            "busy": undefined,
+            "checked": true,
+            "disabled": undefined,
+            "expanded": undefined,
+            "selected": undefined,
+          }
+        }
+        accessibilityValue={
+          {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          }
+        }
+        accessible={true}
+        collapsable={false}
+        focusable={true}
+        onBlur={[Function]}
+        onClick={[Function]}
+        onFocus={[Function]}
+        onResponderGrant={[Function]}
+        onResponderMove={[Function]}
+        onResponderRelease={[Function]}
+        onResponderTerminate={[Function]}
+        onResponderTerminationRequest={[Function]}
+        onStartShouldSetResponder={[Function]}
+        role="checkbox"
+        style={
+          [
+            {
+              "alignItems": "center",
+              "backgroundColor": "#1A1A1A",
+              "borderRadius": 0,
+              "flexDirection": "row",
+              "gap": 12,
+              "minHeight": 48,
+              "paddingHorizontal": 16,
+              "paddingVertical": 8,
+            },
+            {
+              "backgroundColor": "#E5E5E5",
+            },
+            false,
+          ]
+        }
+        testID="c-option-criterion"
+      >
+        <View
+          style={
+            {
+              "flex": 1,
+              "gap": 4,
+              "minWidth": 0,
+            }
+          }
+        >
+          <Text
+            style={
+              [
+                {
+                  "color": "#E5E5E5",
+                  "fontFamily": "Helvetica Neue",
+                  "fontSize": 16,
+                  "fontWeight": "400",
+                  "lineHeight": 24,
+                },
+                {
+                  "color": "#000000",
+                },
+              ]
+            }
+          >
+            Criterion Channel
+          </Text>
+        </View>
+        <Text
+          style={
+            [
+              {
+                "color": "#B2B2B2",
+                "fontFamily": "Helvetica Neue",
+                "fontSize": 13,
+                "fontWeight": "400",
+                "lineHeight": 17.55,
+              },
+              {
+                "color": "#000000",
+              },
+            ]
+          }
+        >
+          Chosen
+        </Text>
+      </View>
+      <View
+        accessibilityLabel="Netflix"
+        accessibilityState={
+          {
+            "busy": undefined,
+            "checked": false,
+            "disabled": undefined,
+            "expanded": undefined,
+            "selected": undefined,
+          }
+        }
+        accessibilityValue={
+          {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          }
+        }
+        accessible={true}
+        collapsable={false}
+        focusable={true}
+        onBlur={[Function]}
+        onClick={[Function]}
+        onFocus={[Function]}
+        onResponderGrant={[Function]}
+        onResponderMove={[Function]}
+        onResponderRelease={[Function]}
+        onResponderTerminate={[Function]}
+        onResponderTerminationRequest={[Function]}
+        onStartShouldSetResponder={[Function]}
+        role="checkbox"
+        style={
+          [
+            {
+              "alignItems": "center",
+              "backgroundColor": "#1A1A1A",
+              "borderRadius": 0,
+              "flexDirection": "row",
+              "gap": 12,
+              "minHeight": 48,
+              "paddingHorizontal": 16,
+              "paddingVertical": 8,
+            },
+            false,
+            false,
+          ]
+        }
+        testID="c-option-netflix"
+      >
+        <View
+          style={
+            {
+              "flex": 1,
+              "gap": 4,
+              "minWidth": 0,
+            }
+          }
+        >
+          <Text
+            style={
+              [
+                {
+                  "color": "#E5E5E5",
+                  "fontFamily": "Helvetica Neue",
+                  "fontSize": 16,
+                  "fontWeight": "400",
+                  "lineHeight": 24,
+                },
+                false,
+              ]
+            }
+          >
+            Netflix
+          </Text>
+        </View>
+      </View>
+      <View
+        accessibilityLabel="Amazon Prime Video"
+        accessibilityState={
+          {
+            "busy": undefined,
+            "checked": false,
+            "disabled": undefined,
+            "expanded": undefined,
+            "selected": undefined,
+          }
+        }
+        accessibilityValue={
+          {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          }
+        }
+        accessible={true}
+        collapsable={false}
+        focusable={true}
+        onBlur={[Function]}
+        onClick={[Function]}
+        onFocus={[Function]}
+        onResponderGrant={[Function]}
+        onResponderMove={[Function]}
+        onResponderRelease={[Function]}
+        onResponderTerminate={[Function]}
+        onResponderTerminationRequest={[Function]}
+        onStartShouldSetResponder={[Function]}
+        role="checkbox"
+        style={
+          [
+            {
+              "alignItems": "center",
+              "backgroundColor": "#1A1A1A",
+              "borderRadius": 0,
+              "flexDirection": "row",
+              "gap": 12,
+              "minHeight": 48,
+              "paddingHorizontal": 16,
+              "paddingVertical": 8,
+            },
+            false,
+            false,
+          ]
+        }
+        testID="c-option-prime"
+      >
+        <View
+          style={
+            {
+              "flex": 1,
+              "gap": 4,
+              "minWidth": 0,
+            }
+          }
+        >
+          <Text
+            style={
+              [
+                {
+                  "color": "#E5E5E5",
+                  "fontFamily": "Helvetica Neue",
+                  "fontSize": 16,
+                  "fontWeight": "400",
+                  "lineHeight": 24,
+                },
+                false,
+              ]
+            }
+          >
+            Amazon Prime Video
+          </Text>
+        </View>
+      </View>
+    </View>
+    <View
+      accessibilityRole="button"
+      accessibilityState={
+        {
+          "busy": undefined,
+          "checked": undefined,
+          "disabled": undefined,
+          "expanded": undefined,
+          "selected": undefined,
+        }
+      }
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={true}
+      onBlur={[Function]}
+      onClick={[Function]}
+      onFocus={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        [
+          {
+            "alignItems": "center",
+            "borderRadius": 0,
+            "justifyContent": "center",
+            "minHeight": 44,
+          },
+          {
+            "alignItems": "flex-start",
+          },
+          undefined,
+          false,
+          false,
+          undefined,
+        ]
+      }
+      testID="c-more"
+    >
+      <Text
+        style={
+          [
+            {
+              "color": "#B2B2B2",
+              "fontFamily": "Helvetica Neue",
+              "fontSize": 13,
+              "fontWeight": "400",
+              "lineHeight": 17.55,
+              "textAlign": "left",
+              "textDecorationColor": "#B2B2B2",
+              "textDecorationLine": "underline",
+            },
+            false,
+            false,
+            false,
+            false,
+            undefined,
+          ]
+        }
+      >
+        Show all (6 more)
+      </Text>
+    </View>
+  </View>
+</>
+`;
+
+exports[`looks: chosen pills, field, rows with a chosen one, show all: light 1`] = `
+<>
+  <View
+    style={
+      {
+        "gap": 8,
+      }
+    }
+    testID="c"
+  >
+    <View
+      style={
+        {
+          "flexDirection": "row",
+          "flexWrap": "wrap",
+          "gap": 4,
+        }
+      }
+      testID="c-chosen"
+    >
+      <View
+        accessibilityLabel="Remove Max"
+        accessibilityRole="button"
+        accessibilityState={
+          {
+            "busy": undefined,
+            "checked": undefined,
+            "disabled": undefined,
+            "expanded": undefined,
+            "selected": undefined,
+          }
+        }
+        accessibilityValue={
+          {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          }
+        }
+        accessible={true}
+        collapsable={false}
+        focusable={true}
+        onBlur={[Function]}
+        onClick={[Function]}
+        onFocus={[Function]}
+        onResponderGrant={[Function]}
+        onResponderMove={[Function]}
+        onResponderRelease={[Function]}
+        onResponderTerminate={[Function]}
+        onResponderTerminationRequest={[Function]}
+        onStartShouldSetResponder={[Function]}
+        style={
+          [
+            {
+              "alignItems": "center",
+              "backgroundColor": "#333333",
+              "flexDirection": "row",
+              "gap": 8,
+              "minHeight": 44,
+              "paddingHorizontal": 12,
+            },
+            false,
+          ]
+        }
+        testID="c-chosen-max"
+      >
+        <Text
+          style={
+            {
+              "color": "#FFFFFF",
+              "fontFamily": "Helvetica Neue",
+              "fontSize": 13,
+              "fontWeight": "400",
+              "lineHeight": 17.55,
+            }
+          }
+        >
+          Max
+        </Text>
+        <Text
+          aria-hidden={true}
+          style={
+            {
+              "color": "#FFFFFF",
+              "fontFamily": "Helvetica Neue",
+              "fontSize": 13,
+              "fontWeight": "400",
+              "lineHeight": 17.55,
+            }
+          }
+        >
+          ×
+        </Text>
+      </View>
+      <View
+        accessibilityLabel="Remove Criterion Channel"
+        accessibilityRole="button"
+        accessibilityState={
+          {
+            "busy": undefined,
+            "checked": undefined,
+            "disabled": undefined,
+            "expanded": undefined,
+            "selected": undefined,
+          }
+        }
+        accessibilityValue={
+          {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          }
+        }
+        accessible={true}
+        collapsable={false}
+        focusable={true}
+        onBlur={[Function]}
+        onClick={[Function]}
+        onFocus={[Function]}
+        onResponderGrant={[Function]}
+        onResponderMove={[Function]}
+        onResponderRelease={[Function]}
+        onResponderTerminate={[Function]}
+        onResponderTerminationRequest={[Function]}
+        onStartShouldSetResponder={[Function]}
+        style={
+          [
+            {
+              "alignItems": "center",
+              "backgroundColor": "#333333",
+              "flexDirection": "row",
+              "gap": 8,
+              "minHeight": 44,
+              "paddingHorizontal": 12,
+            },
+            false,
+          ]
+        }
+        testID="c-chosen-criterion"
+      >
+        <Text
+          style={
+            {
+              "color": "#FFFFFF",
+              "fontFamily": "Helvetica Neue",
+              "fontSize": 13,
+              "fontWeight": "400",
+              "lineHeight": 17.55,
+            }
+          }
+        >
+          Criterion Channel
+        </Text>
+        <Text
+          aria-hidden={true}
+          style={
+            {
+              "color": "#FFFFFF",
+              "fontFamily": "Helvetica Neue",
+              "fontSize": 13,
+              "fontWeight": "400",
+              "lineHeight": 17.55,
+            }
+          }
+        >
+          ×
+        </Text>
+      </View>
+    </View>
+    <TextInput
+      accessibilityLabel="Filter services"
+      autoCapitalize="none"
+      autoCorrect={false}
+      blurOnSubmit={true}
+      onBlur={[Function]}
+      onChangeText={[Function]}
+      onFocus={[Function]}
+      placeholder="Filter"
+      placeholderTextColor="#696969"
+      returnKeyType="done"
+      style={
+        [
+          {
+            "backgroundColor": "#FFFFFF",
+            "borderColor": "#DEDEDE",
+            "borderRadius": 0,
+            "borderWidth": 1,
+            "color": "#333333",
+            "fontFamily": "Helvetica Neue",
+            "fontSize": 16,
+            "fontWeight": "400",
+            "paddingHorizontal": 16,
+          },
+          {
+            "height": 48,
+            "paddingVertical": 0,
+          },
+          false,
+        ]
+      }
+      testID="c-input"
+      value=""
+    />
+    <View
+      aria-label="Filter services"
+      role="group"
+      style={
+        {
+          "gap": 4,
+        }
+      }
+      testID="c-options"
+    >
+      <View
+        accessibilityLabel="Max"
+        accessibilityState={
+          {
+            "busy": undefined,
+            "checked": true,
+            "disabled": undefined,
+            "expanded": undefined,
+            "selected": undefined,
+          }
+        }
+        accessibilityValue={
+          {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          }
+        }
+        accessible={true}
+        collapsable={false}
+        focusable={true}
+        onBlur={[Function]}
+        onClick={[Function]}
+        onFocus={[Function]}
+        onResponderGrant={[Function]}
+        onResponderMove={[Function]}
+        onResponderRelease={[Function]}
+        onResponderTerminate={[Function]}
+        onResponderTerminationRequest={[Function]}
+        onStartShouldSetResponder={[Function]}
+        role="checkbox"
+        style={
+          [
+            {
+              "alignItems": "center",
+              "backgroundColor": "#F7F7F7",
+              "borderRadius": 0,
+              "flexDirection": "row",
+              "gap": 12,
+              "minHeight": 48,
+              "paddingHorizontal": 16,
+              "paddingVertical": 8,
+            },
+            {
+              "backgroundColor": "#333333",
+            },
+            false,
+          ]
+        }
+        testID="c-option-max"
+      >
+        <View
+          style={
+            {
+              "flex": 1,
+              "gap": 4,
+              "minWidth": 0,
+            }
+          }
+        >
+          <Text
+            style={
+              [
+                {
+                  "color": "#333333",
+                  "fontFamily": "Helvetica Neue",
+                  "fontSize": 16,
+                  "fontWeight": "400",
+                  "lineHeight": 24,
+                },
+                {
+                  "color": "#FFFFFF",
+                },
+              ]
+            }
+          >
+            Max
+          </Text>
+        </View>
+        <Text
+          style={
+            [
+              {
+                "color": "#696969",
+                "fontFamily": "Helvetica Neue",
+                "fontSize": 13,
+                "fontWeight": "400",
+                "lineHeight": 17.55,
+              },
+              {
+                "color": "#FFFFFF",
+              },
+            ]
+          }
+        >
+          Chosen
+        </Text>
+      </View>
+      <View
+        accessibilityLabel="Criterion Channel"
+        accessibilityState={
+          {
+            "busy": undefined,
+            "checked": true,
+            "disabled": undefined,
+            "expanded": undefined,
+            "selected": undefined,
+          }
+        }
+        accessibilityValue={
+          {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          }
+        }
+        accessible={true}
+        collapsable={false}
+        focusable={true}
+        onBlur={[Function]}
+        onClick={[Function]}
+        onFocus={[Function]}
+        onResponderGrant={[Function]}
+        onResponderMove={[Function]}
+        onResponderRelease={[Function]}
+        onResponderTerminate={[Function]}
+        onResponderTerminationRequest={[Function]}
+        onStartShouldSetResponder={[Function]}
+        role="checkbox"
+        style={
+          [
+            {
+              "alignItems": "center",
+              "backgroundColor": "#F7F7F7",
+              "borderRadius": 0,
+              "flexDirection": "row",
+              "gap": 12,
+              "minHeight": 48,
+              "paddingHorizontal": 16,
+              "paddingVertical": 8,
+            },
+            {
+              "backgroundColor": "#333333",
+            },
+            false,
+          ]
+        }
+        testID="c-option-criterion"
+      >
+        <View
+          style={
+            {
+              "flex": 1,
+              "gap": 4,
+              "minWidth": 0,
+            }
+          }
+        >
+          <Text
+            style={
+              [
+                {
+                  "color": "#333333",
+                  "fontFamily": "Helvetica Neue",
+                  "fontSize": 16,
+                  "fontWeight": "400",
+                  "lineHeight": 24,
+                },
+                {
+                  "color": "#FFFFFF",
+                },
+              ]
+            }
+          >
+            Criterion Channel
+          </Text>
+        </View>
+        <Text
+          style={
+            [
+              {
+                "color": "#696969",
+                "fontFamily": "Helvetica Neue",
+                "fontSize": 13,
+                "fontWeight": "400",
+                "lineHeight": 17.55,
+              },
+              {
+                "color": "#FFFFFF",
+              },
+            ]
+          }
+        >
+          Chosen
+        </Text>
+      </View>
+      <View
+        accessibilityLabel="Netflix"
+        accessibilityState={
+          {
+            "busy": undefined,
+            "checked": false,
+            "disabled": undefined,
+            "expanded": undefined,
+            "selected": undefined,
+          }
+        }
+        accessibilityValue={
+          {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          }
+        }
+        accessible={true}
+        collapsable={false}
+        focusable={true}
+        onBlur={[Function]}
+        onClick={[Function]}
+        onFocus={[Function]}
+        onResponderGrant={[Function]}
+        onResponderMove={[Function]}
+        onResponderRelease={[Function]}
+        onResponderTerminate={[Function]}
+        onResponderTerminationRequest={[Function]}
+        onStartShouldSetResponder={[Function]}
+        role="checkbox"
+        style={
+          [
+            {
+              "alignItems": "center",
+              "backgroundColor": "#F7F7F7",
+              "borderRadius": 0,
+              "flexDirection": "row",
+              "gap": 12,
+              "minHeight": 48,
+              "paddingHorizontal": 16,
+              "paddingVertical": 8,
+            },
+            false,
+            false,
+          ]
+        }
+        testID="c-option-netflix"
+      >
+        <View
+          style={
+            {
+              "flex": 1,
+              "gap": 4,
+              "minWidth": 0,
+            }
+          }
+        >
+          <Text
+            style={
+              [
+                {
+                  "color": "#333333",
+                  "fontFamily": "Helvetica Neue",
+                  "fontSize": 16,
+                  "fontWeight": "400",
+                  "lineHeight": 24,
+                },
+                false,
+              ]
+            }
+          >
+            Netflix
+          </Text>
+        </View>
+      </View>
+      <View
+        accessibilityLabel="Amazon Prime Video"
+        accessibilityState={
+          {
+            "busy": undefined,
+            "checked": false,
+            "disabled": undefined,
+            "expanded": undefined,
+            "selected": undefined,
+          }
+        }
+        accessibilityValue={
+          {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          }
+        }
+        accessible={true}
+        collapsable={false}
+        focusable={true}
+        onBlur={[Function]}
+        onClick={[Function]}
+        onFocus={[Function]}
+        onResponderGrant={[Function]}
+        onResponderMove={[Function]}
+        onResponderRelease={[Function]}
+        onResponderTerminate={[Function]}
+        onResponderTerminationRequest={[Function]}
+        onStartShouldSetResponder={[Function]}
+        role="checkbox"
+        style={
+          [
+            {
+              "alignItems": "center",
+              "backgroundColor": "#F7F7F7",
+              "borderRadius": 0,
+              "flexDirection": "row",
+              "gap": 12,
+              "minHeight": 48,
+              "paddingHorizontal": 16,
+              "paddingVertical": 8,
+            },
+            false,
+            false,
+          ]
+        }
+        testID="c-option-prime"
+      >
+        <View
+          style={
+            {
+              "flex": 1,
+              "gap": 4,
+              "minWidth": 0,
+            }
+          }
+        >
+          <Text
+            style={
+              [
+                {
+                  "color": "#333333",
+                  "fontFamily": "Helvetica Neue",
+                  "fontSize": 16,
+                  "fontWeight": "400",
+                  "lineHeight": 24,
+                },
+                false,
+              ]
+            }
+          >
+            Amazon Prime Video
+          </Text>
+        </View>
+      </View>
+    </View>
+    <View
+      accessibilityRole="button"
+      accessibilityState={
+        {
+          "busy": undefined,
+          "checked": undefined,
+          "disabled": undefined,
+          "expanded": undefined,
+          "selected": undefined,
+        }
+      }
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={true}
+      onBlur={[Function]}
+      onClick={[Function]}
+      onFocus={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        [
+          {
+            "alignItems": "center",
+            "borderRadius": 0,
+            "justifyContent": "center",
+            "minHeight": 44,
+          },
+          {
+            "alignItems": "flex-start",
+          },
+          undefined,
+          false,
+          false,
+          undefined,
+        ]
+      }
+      testID="c-more"
+    >
+      <Text
+        style={
+          [
+            {
+              "color": "#696969",
+              "fontFamily": "Helvetica Neue",
+              "fontSize": 13,
+              "fontWeight": "400",
+              "lineHeight": 17.55,
+              "textAlign": "left",
+              "textDecorationColor": "#696969",
+              "textDecorationLine": "underline",
+            },
+            false,
+            false,
+            false,
+            false,
+            undefined,
+          ]
+        }
+      >
+        Show all (6 more)
+      </Text>
+    </View>
+  </View>
+</>
+`;
+
+exports[`looks: chosen pills, field, rows with a chosen one, show all: turn (light) 1`] = `
+<>
+  <View
+    style={
+      {
+        "gap": 8,
+      }
+    }
+    testID="c"
+  >
+    <View
+      style={
+        {
+          "flexDirection": "row",
+          "flexWrap": "wrap",
+          "gap": 4,
+        }
+      }
+      testID="c-chosen"
+    >
+      <View
+        accessibilityLabel="Remove Max"
+        accessibilityRole="button"
+        accessibilityState={
+          {
+            "busy": undefined,
+            "checked": undefined,
+            "disabled": undefined,
+            "expanded": undefined,
+            "selected": undefined,
+          }
+        }
+        accessibilityValue={
+          {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          }
+        }
+        accessible={true}
+        collapsable={false}
+        focusable={true}
+        onBlur={[Function]}
+        onClick={[Function]}
+        onFocus={[Function]}
+        onResponderGrant={[Function]}
+        onResponderMove={[Function]}
+        onResponderRelease={[Function]}
+        onResponderTerminate={[Function]}
+        onResponderTerminationRequest={[Function]}
+        onStartShouldSetResponder={[Function]}
+        style={
+          [
+            {
+              "alignItems": "center",
+              "backgroundColor": "#E5E5E5",
+              "flexDirection": "row",
+              "gap": 8,
+              "minHeight": 44,
+              "paddingHorizontal": 12,
+            },
+            false,
+          ]
+        }
+        testID="c-chosen-max"
+      >
+        <Text
+          style={
+            {
+              "color": "#1A1A1A",
+              "fontFamily": "Helvetica Neue",
+              "fontSize": 13,
+              "fontWeight": "400",
+              "lineHeight": 17.55,
+            }
+          }
+        >
+          Max
+        </Text>
+        <Text
+          aria-hidden={true}
+          style={
+            {
+              "color": "#1A1A1A",
+              "fontFamily": "Helvetica Neue",
+              "fontSize": 13,
+              "fontWeight": "400",
+              "lineHeight": 17.55,
+            }
+          }
+        >
+          ×
+        </Text>
+      </View>
+      <View
+        accessibilityLabel="Remove Criterion Channel"
+        accessibilityRole="button"
+        accessibilityState={
+          {
+            "busy": undefined,
+            "checked": undefined,
+            "disabled": undefined,
+            "expanded": undefined,
+            "selected": undefined,
+          }
+        }
+        accessibilityValue={
+          {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          }
+        }
+        accessible={true}
+        collapsable={false}
+        focusable={true}
+        onBlur={[Function]}
+        onClick={[Function]}
+        onFocus={[Function]}
+        onResponderGrant={[Function]}
+        onResponderMove={[Function]}
+        onResponderRelease={[Function]}
+        onResponderTerminate={[Function]}
+        onResponderTerminationRequest={[Function]}
+        onStartShouldSetResponder={[Function]}
+        style={
+          [
+            {
+              "alignItems": "center",
+              "backgroundColor": "#E5E5E5",
+              "flexDirection": "row",
+              "gap": 8,
+              "minHeight": 44,
+              "paddingHorizontal": 12,
+            },
+            false,
+          ]
+        }
+        testID="c-chosen-criterion"
+      >
+        <Text
+          style={
+            {
+              "color": "#1A1A1A",
+              "fontFamily": "Helvetica Neue",
+              "fontSize": 13,
+              "fontWeight": "400",
+              "lineHeight": 17.55,
+            }
+          }
+        >
+          Criterion Channel
+        </Text>
+        <Text
+          aria-hidden={true}
+          style={
+            {
+              "color": "#1A1A1A",
+              "fontFamily": "Helvetica Neue",
+              "fontSize": 13,
+              "fontWeight": "400",
+              "lineHeight": 17.55,
+            }
+          }
+        >
+          ×
+        </Text>
+      </View>
+    </View>
+    <TextInput
+      accessibilityLabel="Filter services"
+      autoCapitalize="none"
+      autoCorrect={false}
+      blurOnSubmit={true}
+      onBlur={[Function]}
+      onChangeText={[Function]}
+      onFocus={[Function]}
+      placeholder="Filter"
+      placeholderTextColor="#B2B2B2"
+      returnKeyType="done"
+      style={
+        [
+          {
+            "backgroundColor": "#1A1A1A",
+            "borderColor": "#3A3A3A",
+            "borderRadius": 0,
+            "borderWidth": 1,
+            "color": "#E5E5E5",
+            "fontFamily": "Helvetica Neue",
+            "fontSize": 16,
+            "fontWeight": "400",
+            "paddingHorizontal": 16,
+          },
+          {
+            "height": 48,
+            "paddingVertical": 0,
+          },
+          false,
+        ]
+      }
+      testID="c-input"
+      value=""
+    />
+    <View
+      aria-label="Filter services"
+      role="group"
+      style={
+        {
+          "gap": 4,
+        }
+      }
+      testID="c-options"
+    >
+      <View
+        accessibilityLabel="Max"
+        accessibilityState={
+          {
+            "busy": undefined,
+            "checked": true,
+            "disabled": undefined,
+            "expanded": undefined,
+            "selected": undefined,
+          }
+        }
+        accessibilityValue={
+          {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          }
+        }
+        accessible={true}
+        collapsable={false}
+        focusable={true}
+        onBlur={[Function]}
+        onClick={[Function]}
+        onFocus={[Function]}
+        onResponderGrant={[Function]}
+        onResponderMove={[Function]}
+        onResponderRelease={[Function]}
+        onResponderTerminate={[Function]}
+        onResponderTerminationRequest={[Function]}
+        onStartShouldSetResponder={[Function]}
+        role="checkbox"
+        style={
+          [
+            {
+              "alignItems": "center",
+              "backgroundColor": "#2B2B2B",
+              "borderRadius": 0,
+              "flexDirection": "row",
+              "gap": 12,
+              "minHeight": 48,
+              "paddingHorizontal": 16,
+              "paddingVertical": 8,
+            },
+            {
+              "backgroundColor": "#E5E5E5",
+            },
+            false,
+          ]
+        }
+        testID="c-option-max"
+      >
+        <View
+          style={
+            {
+              "flex": 1,
+              "gap": 4,
+              "minWidth": 0,
+            }
+          }
+        >
+          <Text
+            style={
+              [
+                {
+                  "color": "#E5E5E5",
+                  "fontFamily": "Helvetica Neue",
+                  "fontSize": 16,
+                  "fontWeight": "400",
+                  "lineHeight": 24,
+                },
+                {
+                  "color": "#1A1A1A",
+                },
+              ]
+            }
+          >
+            Max
+          </Text>
+        </View>
+        <Text
+          style={
+            [
+              {
+                "color": "#B2B2B2",
+                "fontFamily": "Helvetica Neue",
+                "fontSize": 13,
+                "fontWeight": "400",
+                "lineHeight": 17.55,
+              },
+              {
+                "color": "#1A1A1A",
+              },
+            ]
+          }
+        >
+          Chosen
+        </Text>
+      </View>
+      <View
+        accessibilityLabel="Criterion Channel"
+        accessibilityState={
+          {
+            "busy": undefined,
+            "checked": true,
+            "disabled": undefined,
+            "expanded": undefined,
+            "selected": undefined,
+          }
+        }
+        accessibilityValue={
+          {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          }
+        }
+        accessible={true}
+        collapsable={false}
+        focusable={true}
+        onBlur={[Function]}
+        onClick={[Function]}
+        onFocus={[Function]}
+        onResponderGrant={[Function]}
+        onResponderMove={[Function]}
+        onResponderRelease={[Function]}
+        onResponderTerminate={[Function]}
+        onResponderTerminationRequest={[Function]}
+        onStartShouldSetResponder={[Function]}
+        role="checkbox"
+        style={
+          [
+            {
+              "alignItems": "center",
+              "backgroundColor": "#2B2B2B",
+              "borderRadius": 0,
+              "flexDirection": "row",
+              "gap": 12,
+              "minHeight": 48,
+              "paddingHorizontal": 16,
+              "paddingVertical": 8,
+            },
+            {
+              "backgroundColor": "#E5E5E5",
+            },
+            false,
+          ]
+        }
+        testID="c-option-criterion"
+      >
+        <View
+          style={
+            {
+              "flex": 1,
+              "gap": 4,
+              "minWidth": 0,
+            }
+          }
+        >
+          <Text
+            style={
+              [
+                {
+                  "color": "#E5E5E5",
+                  "fontFamily": "Helvetica Neue",
+                  "fontSize": 16,
+                  "fontWeight": "400",
+                  "lineHeight": 24,
+                },
+                {
+                  "color": "#1A1A1A",
+                },
+              ]
+            }
+          >
+            Criterion Channel
+          </Text>
+        </View>
+        <Text
+          style={
+            [
+              {
+                "color": "#B2B2B2",
+                "fontFamily": "Helvetica Neue",
+                "fontSize": 13,
+                "fontWeight": "400",
+                "lineHeight": 17.55,
+              },
+              {
+                "color": "#1A1A1A",
+              },
+            ]
+          }
+        >
+          Chosen
+        </Text>
+      </View>
+      <View
+        accessibilityLabel="Netflix"
+        accessibilityState={
+          {
+            "busy": undefined,
+            "checked": false,
+            "disabled": undefined,
+            "expanded": undefined,
+            "selected": undefined,
+          }
+        }
+        accessibilityValue={
+          {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          }
+        }
+        accessible={true}
+        collapsable={false}
+        focusable={true}
+        onBlur={[Function]}
+        onClick={[Function]}
+        onFocus={[Function]}
+        onResponderGrant={[Function]}
+        onResponderMove={[Function]}
+        onResponderRelease={[Function]}
+        onResponderTerminate={[Function]}
+        onResponderTerminationRequest={[Function]}
+        onStartShouldSetResponder={[Function]}
+        role="checkbox"
+        style={
+          [
+            {
+              "alignItems": "center",
+              "backgroundColor": "#2B2B2B",
+              "borderRadius": 0,
+              "flexDirection": "row",
+              "gap": 12,
+              "minHeight": 48,
+              "paddingHorizontal": 16,
+              "paddingVertical": 8,
+            },
+            false,
+            false,
+          ]
+        }
+        testID="c-option-netflix"
+      >
+        <View
+          style={
+            {
+              "flex": 1,
+              "gap": 4,
+              "minWidth": 0,
+            }
+          }
+        >
+          <Text
+            style={
+              [
+                {
+                  "color": "#E5E5E5",
+                  "fontFamily": "Helvetica Neue",
+                  "fontSize": 16,
+                  "fontWeight": "400",
+                  "lineHeight": 24,
+                },
+                false,
+              ]
+            }
+          >
+            Netflix
+          </Text>
+        </View>
+      </View>
+      <View
+        accessibilityLabel="Amazon Prime Video"
+        accessibilityState={
+          {
+            "busy": undefined,
+            "checked": false,
+            "disabled": undefined,
+            "expanded": undefined,
+            "selected": undefined,
+          }
+        }
+        accessibilityValue={
+          {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          }
+        }
+        accessible={true}
+        collapsable={false}
+        focusable={true}
+        onBlur={[Function]}
+        onClick={[Function]}
+        onFocus={[Function]}
+        onResponderGrant={[Function]}
+        onResponderMove={[Function]}
+        onResponderRelease={[Function]}
+        onResponderTerminate={[Function]}
+        onResponderTerminationRequest={[Function]}
+        onStartShouldSetResponder={[Function]}
+        role="checkbox"
+        style={
+          [
+            {
+              "alignItems": "center",
+              "backgroundColor": "#2B2B2B",
+              "borderRadius": 0,
+              "flexDirection": "row",
+              "gap": 12,
+              "minHeight": 48,
+              "paddingHorizontal": 16,
+              "paddingVertical": 8,
+            },
+            false,
+            false,
+          ]
+        }
+        testID="c-option-prime"
+      >
+        <View
+          style={
+            {
+              "flex": 1,
+              "gap": 4,
+              "minWidth": 0,
+            }
+          }
+        >
+          <Text
+            style={
+              [
+                {
+                  "color": "#E5E5E5",
+                  "fontFamily": "Helvetica Neue",
+                  "fontSize": 16,
+                  "fontWeight": "400",
+                  "lineHeight": 24,
+                },
+                false,
+              ]
+            }
+          >
+            Amazon Prime Video
+          </Text>
+        </View>
+      </View>
+    </View>
+    <View
+      accessibilityRole="button"
+      accessibilityState={
+        {
+          "busy": undefined,
+          "checked": undefined,
+          "disabled": undefined,
+          "expanded": undefined,
+          "selected": undefined,
+        }
+      }
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={true}
+      onBlur={[Function]}
+      onClick={[Function]}
+      onFocus={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        [
+          {
+            "alignItems": "center",
+            "borderRadius": 0,
+            "justifyContent": "center",
+            "minHeight": 44,
+          },
+          {
+            "alignItems": "flex-start",
+          },
+          undefined,
+          false,
+          false,
+          undefined,
+        ]
+      }
+      testID="c-more"
+    >
+      <Text
+        style={
+          [
+            {
+              "color": "#B2B2B2",
+              "fontFamily": "Helvetica Neue",
+              "fontSize": 13,
+              "fontWeight": "400",
+              "lineHeight": 17.55,
+              "textAlign": "left",
+              "textDecorationColor": "#B2B2B2",
+              "textDecorationLine": "underline",
+            },
+            false,
+            false,
+            false,
+            false,
+            undefined,
+          ]
+        }
+      >
+        Show all (6 more)
+      </Text>
+    </View>
+  </View>
+</>
+`;

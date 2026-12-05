@@ -15,6 +15,8 @@
  *   Stacked     title meta                       a fixed two-line entry
  *   Note        children                         a quiet line (empty list, note under a table)
  *   TextTabs    tabs=[{id,label,count?}] current onChange   text tabs that switch a page (tap style 2)
+ *   Combobox    options=[{value,label,detail?,keywords?}] selected onChange label single? limit?
+ *               a filterable choice from a long list: chosen pills, filter field, option rows
  *
  * The display switch (List / Spacious / Dense) is `@platform/ui/display` (needs react-native-svg).
  */
@@ -22,3 +24,5 @@ export { Card, SectionLabel, SegmentBar, Tile, TileStrip, type Segment, type Til
 export { Block, BlockCaption, BlockGauge, BlockGrid, BlockStrip, PictureBlock, TextTile, type GridDensity, type StripItem } from "./blockGrid";
 export { KeyValues, ListRow, Note, Rows, Stacked } from "./rows";
 export { TextTabs, type TextTab } from "./textTabs";
+export { Combobox, type ComboboxProps } from "./combobox";
+export { fold, matchOptions, visibleOptions, type ComboboxOption } from "./comboboxModel";
