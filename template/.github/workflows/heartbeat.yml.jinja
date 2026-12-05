@@ -1,7 +1,8 @@
 {% raw %}name: Heartbeat
 
 # Two-hourly health check of main and staging (scripts/heartbeat.sh). Builds
-# nothing, so it costs about a minute every two hours. A problem opens (or updates) one
+# nothing. Runs on the self-hosted runners like every workflow here: a minute
+# every two hours on a GitHub-hosted runner was about 360 billed minutes a month. A problem opens (or updates) one
 # issue labelled "heartbeat"; the next clean run closes it. Threads look for an
 # open issue with that label to learn that something is broken.
 
@@ -23,7 +24,7 @@ permissions:
 jobs:
   heartbeat:
     name: Heartbeat
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON('["self-hosted","{% endraw %}{{ runner_label }}{% raw %}"]') }}
     timeout-minutes: 5
     env:
       GH_TOKEN: ${{ github.token }}
