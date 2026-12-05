@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Animated, View, type LayoutChangeEvent } from "react-native";
 import { useStyles } from "../theme";
 import { useReduceMotion } from "./motion";
@@ -22,9 +22,17 @@ export function Collapsible({ shown, children, testID }: { shown: boolean; child
   const s = useStyles(makeStyles);
   const reduce = useReduceMotion();
   const [height, setHeight] = useState(0);
-  const [anim] = useState(() => new Animated.Value(1));
+  // Starts where it is (no animation on mount); later changes of `shown` animate. Stopped on unmount.
+  const [anim] = useState(() => new Animated.Value(shown ? 1 : 0));
+  const mounted = useRef(false);
   useEffect(() => {
-    Animated.timing(anim, { toValue: shown ? 1 : 0, duration: reduce ? 0 : COLLAPSE_MS, useNativeDriver: false }).start();
+    if (!mounted.current) {
+      mounted.current = true;
+      return;
+    }
+    const a = Animated.timing(anim, { toValue: shown ? 1 : 0, duration: reduce ? 0 : COLLAPSE_MS, useNativeDriver: false });
+    a.start();
+    return () => a.stop();
   }, [shown, reduce, anim]);
   const onLayout = (e: LayoutChangeEvent) => {
     const h = e.nativeEvent.layout.height;
