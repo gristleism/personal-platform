@@ -1,20 +1,33 @@
 import { expect, test } from "@playwright/test";
 
-// Smoke test of the fixture web build: the home screen, the theme switch, and the sign-in screen.
+// Smoke test of the fixture web build: the frame and its tabs, the example form, the theme switch, and the sign-in screen.
 
 test("home screen in fixture mode", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/");
   await expect(page.getByTestId("home-screen")).toBeVisible();
-  await expect(page.getByRole("heading")).toBeVisible();
+  await expect(page.getByTestId("header-title")).toHaveText("Home");
   await expect(page.getByTestId("home-status")).toHaveText(/Fixture mode/);
+  await page.getByTestId("tab-settings").click();
+  await expect(page.getByTestId("header-title")).toHaveText("Settings");
   await expect(page.getByTestId("home-sign-out")).toHaveCount(0);
   expect(errors).toEqual([]);
 });
 
+test("the example form refuses an empty name and saves a name", async ({ page }) => {
+  await page.goto("/");
+  await page.getByTestId("home-save").click();
+  await expect(page.getByTestId("field-name-error")).toHaveText("Write a name");
+  await page.getByTestId("field-name").fill("Ada");
+  await page.getByTestId("home-save").click();
+  await expect(page.getByTestId("toast")).toHaveText("Saved Ada");
+  await expect(page.getByTestId("field-name")).toHaveValue("");
+});
+
 test("light or dark follows the choice", async ({ page }) => {
   await page.goto("/");
+  await page.getByTestId("tab-settings").click();
   await page.getByTestId("home-theme-dark").click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await page.getByTestId("home-theme-light").click();
