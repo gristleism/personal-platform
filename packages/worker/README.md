@@ -87,7 +87,7 @@ native binary, about 400 MB), so apps without a worker never install it.
     runs the `op` CLI with only `OP_SERVICE_ACCOUNT_TOKEN`, `PATH`, `HOME`,
     `TMPDIR`; the token is `OP_SERVICE_ACCOUNT_TOKEN` or, on macOS, the login
     Keychain item `keychainService`. Values read are redacted from logs.
-    Also `opToken`, `opVaults`, `readKeychain(service)`, `isSecretRef`,
+    Also `opToken`, `opVaults`, `opDescribeRef` (names only, for a doctor), `readKeychain(service)`, `isSecretRef`,
     `OpError`, and `withoutSecrets(env, names)` (an env without `OP_*` and
     the named variables, for Claude's `env`).
   - Self-update: `createWorker({selfUpdate: {repoDir, branch?, watch?,
@@ -107,6 +107,8 @@ native binary, about 400 MB), so apps without a worker never install it.
   and stderr in `--log-dir` (default `~/Library/Logs/<label>`) as
   `worker.log` / `worker.err.log`, then prints the `launchctl` commands.
   `--print` prints the plist instead; `--help` lists the options.
+
+Subpath imports `@platform/worker/log`, `/storage`, `/secrets`, `/selfUpdate` give the upkeep alone (e.g. to a worker that bundles and has its own job loop).
 
 ## An app's worker (`apps/worker`)
 
