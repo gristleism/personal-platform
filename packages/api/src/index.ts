@@ -20,3 +20,4 @@ export * from "./jobs";
 export * from "./schemas";
 export * from "./mcp";
 export * from "./events";
+export * from "./files";

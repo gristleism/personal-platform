@@ -1,3 +1,5 @@
+import { mkdir, writeFile } from "node:fs/promises";
+import path from "node:path";
 import type { ClaimResponse, Job, JobProgress } from "@platform/contracts";
 import { addSecret, jsonLogger, type Logger } from "./log";
 import { runSelfUpdate, type SelfUpdateOptions, type SelfUpdateResult } from "./selfUpdate";
@@ -15,6 +17,11 @@ export interface JobContext {
   signal: AbortSignal;
   /** Records progress and sends it with a heartbeat right away. */
   progress(step: string, pct?: number, etaSeconds?: number): void;
+  /**
+   * Saves one of the job's files (`input.files`, served by `createJobRoutes({files})`) to `dest`
+   * (folders are created). Returns its path, type and size; an HttpError when the API refuses.
+   */
+  download(fileId: string, dest: string): Promise<{ path: string; contentType: string; size: number }>;
   log: Logger;
 }
 
@@ -262,6 +269,24 @@ export function createWorker(options: WorkerOptions): Worker {
         if (pct !== undefined) latest.pct = Math.max(0, Math.min(100, pct));
         if (etaSeconds !== undefined) latest.etaSeconds = Math.max(0, Math.round(etaSeconds));
         void beat();
+      },
+      async download(fileId, dest) {
+        const p = `/${job.id}/files/${encodeURIComponent(fileId)}?workerId=${encodeURIComponent(workerId)}`;
+        const res = await doFetch(`${base}/v1/worker/jobs${p}`, { headers: { Authorization: `Bearer ${token}` }, signal: ac.signal });
+        if (!res.ok) {
+          const text = await res.text();
+          let body: unknown = text;
+          try {
+            body = JSON.parse(text);
+          } catch {
+            // keep the text
+          }
+          throw new HttpError(res.status, body, p);
+        }
+        const bytes = new Uint8Array(await res.arrayBuffer());
+        await mkdir(path.dirname(dest), { recursive: true });
+        await writeFile(dest, bytes);
+        return { path: dest, contentType: res.headers.get("content-type") ?? "application/octet-stream", size: bytes.byteLength };
       },
     };
 
