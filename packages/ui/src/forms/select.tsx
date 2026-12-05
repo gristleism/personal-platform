@@ -144,7 +144,6 @@ export function ChoiceMenu<T extends string | number>({
                     onClose();
                   }}
                   accessibilityRole="menuitem"
-                  accessibilityLabel={o.hint ? `${o.label}, ${o.hint}` : o.label}
                   accessibilityState={{ selected: on }}
                   style={({ pressed }) => [s.option, i === 0 && s.optionFirst, pressed && s.pressed]}
                 >
@@ -153,7 +152,7 @@ export function ChoiceMenu<T extends string | number>({
                     {o.hint ? <Text style={s.optionHint}>{o.hint}</Text> : null}
                   </View>
                   {on ? (
-                    <Text style={s.check} accessibilityElementsHidden importantForAccessibility="no">
+                    <Text style={s.check} accessibilityElementsHidden importantForAccessibility="no" aria-hidden>
                       ✓
                     </Text>
                   ) : null}
@@ -290,7 +289,7 @@ export function UnitMenu<T extends string | number>({
         style={({ pressed }) => [s.trigger, pressed && s.pressed]}
       >
         <Text style={s.triggerText}>{current?.label ?? String(value)}</Text>
-        <Text style={s.triggerMark} accessibilityElementsHidden importantForAccessibility="no">
+        <Text style={s.triggerMark} accessibilityElementsHidden importantForAccessibility="no" aria-hidden>
           ▾
         </Text>
       </Pressable>

@@ -18,3 +18,4 @@ v0.14.0  @platform/app outbox: createOutbox, an offline-safe send queue
 v0.15.0  small moves: @platform/app data hooks, local reminders, RootErrorBoundary; tooling typegen-check
 v0.16.0  MCP: @platform/api tools kit (defineTool, createToolRegistry, createMcpEntrypoint), @platform/gateway, template McpEntrypoint
 v0.17.0  tooling platform-mobile-release + template Mobile release workflow: every green merge goes to the phone (EAS Update, or a TestFlight build when native code changed)
+v0.18.0  @platform/ui/forms: Settings-like form inputs (segmented, select menus, number + unit, stepper, switch, date/time rows, native date picker), web accessibility
