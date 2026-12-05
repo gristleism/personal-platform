@@ -19,6 +19,7 @@
     "./lifecycle": "./src/lifecycle.ts",
     "./testHooks": "./src/testHooks.ts",
     "./widget": "./src/widget/index.ts",
+    "./widget/reload": "./src/widget/reload.ts",
     "./eslint": "./eslint/theme.js",
     "./package.json": "./package.json"
   },

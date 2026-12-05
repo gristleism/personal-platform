@@ -11,3 +11,4 @@ v0.8.0  @platform/ui phase 5c: player transport and dock, YouTube player
 v0.9.0  @platform/ui phase 6: new apps start from the library
 v0.9.1  Collapsible: no animation on mount, stopped on unmount
 v0.10.0  @platform/ui Combobox: a filterable choice from a long list
+v0.11.0  @platform/app widget: startWidget, widget/reload, the Today widget's Swift source
