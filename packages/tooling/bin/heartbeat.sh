@@ -43,8 +43,12 @@ if [[ -z "$main_sha" ]]; then
   bad "could not read the head of main from GitHub"
 else
   runs="$(gh api "repos/$REPO/commits/$main_sha/check-runs?per_page=100" 2>/dev/null)" || runs='{"check_runs":[]}'
-  failed="$(jq -r --arg self "$PC_HEARTBEAT_CHECK_NAME" '[.check_runs[] | select(.name != $self) | select(.status == "completed" and (.conclusion | IN("success","skipped","neutral") | not)) | "\(.name) \(.conclusion)"] | join("; ")' <<<"$runs")"
-  pending="$(jq --arg self "$PC_HEARTBEAT_CHECK_NAME" '[.check_runs[] | select(.name != $self) | select(.status != "completed")] | length' <<<"$runs")"
+  # Same rule as merge-when-green: only the newest run of each check counts, and a
+  # cancelled run is ignored when another run of that check exists (a re-run on
+  # GitHub after the Mac runner stalled leaves the cancelled one behind).
+  latest="$(jq --arg self "$PC_HEARTBEAT_CHECK_NAME" '[.check_runs | map(select(.name != $self)) | group_by(.name)[] | (map(select(.conclusion != "cancelled")) as $live | if ($live | length) > 0 then $live else . end) | max_by(.started_at // "")]' <<<"$runs")"
+  failed="$(jq -r '[.[] | select(.status == "completed" and (.conclusion | IN("success","skipped","neutral") | not)) | "\(.name) \(.conclusion)"] | join("; ")' <<<"$latest")"
+  pending="$(jq '[.[] | select(.status != "completed")] | length' <<<"$latest")"
   if [[ -n "$failed" ]]; then bad "main is red at ${main_sha:0:7}: $failed"
   elif [[ "$pending" != "0" ]]; then ok "CI still running on main ${main_sha:0:7}"
   else ok "CI green on main ${main_sha:0:7}"; fi
