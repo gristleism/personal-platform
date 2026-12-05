@@ -14,7 +14,8 @@ peer dependencies). No product code. Subpath exports:
 | `@platform/app/telemetry` | `mark`, `flush` (`POST /v1/telemetry`) |
 | `@platform/app/lifecycle` | `onForeground` |
 | `@platform/app/testHooks` | web-only hooks: `?theme=dark\|light`, `?signin=1`, `?apple=1`, `webQueryParam` |
-| `@platform/app/widget` | the unified iOS home-screen widget's sources: `registerWidgetSource({appId, name, baseUrl, scheme?, mintToken, accessGroup})` (iOS only: when no usable item exists, mints a `widget` token and stores the `WidgetSource` JSON in the shared keychain group), `readWidgetSource`, `clearWidgetSource(appId, accessGroup)` (sign-out), `setWidgetReloader(fn)` + `reloadWidgets()` (WidgetKit reload, at most once per 30 s, trailing call kept) |
+| `@platform/app/widget` | the unified iOS home-screen widget's sources: `registerWidgetSource({appId, name, baseUrl, scheme?, mintToken, accessGroup})` (iOS only: when no usable item exists, mints a `widget` token and stores the `WidgetSource` JSON in the shared keychain group), `readWidgetSource`, `clearWidgetSource(appId, accessGroup)` (sign-out), `setWidgetReloader(fn)` + `reloadWidgets()` (WidgetKit reload, at most once per 30 s, trailing call kept); `startWidget({appId, name, scheme?, accessGroup, tokenName?, reloader?})` wires all of it into the session (see below), `mintWidgetToken`, `widgetActive` |
+| `@platform/app/widget/reload` | `reloadWidgetTimelines()`: WidgetKit reload through `@bacons/apple-targets` (lazy `require`); only for the app hosting the extension, which installs that package |
 
 ## Home-screen widget
 
@@ -25,6 +26,45 @@ app's shared access group (`<TEAMID>.<group>`, which must be in the app's and th
 `keychain-access-groups` entitlement). On sign-out it calls `clearWidgetSource` (and may revoke the token).
 After a change the widget should show, it calls `reloadWidgets()`; the app plugs WidgetKit's
 `reloadAllTimelines` in with `setWidgetReloader` (no reloader = no-op). Web and Android: every call is a no-op.
+
+Most apps need one call, at module load next to their other session hooks:
+
+```ts
+import { startWidget } from "@platform/app/widget";
+import { reloadWidgetTimelines } from "@platform/app/widget/reload"; // only in the app hosting the extension
+
+startWidget({
+  appId: "demo-app",               // also TodaySummary.app.id
+  name: "Demo App",
+  scheme: "demoapp://",
+  accessGroup: "TEAMID.net.example.shared",
+  reloader: () => void reloadWidgetTimelines(), // hosting app only: WidgetKit reloads the caller's own widgets
+});
+```
+
+It registers an `onSignedIn` hook (store the source, minting a token when none is stored for this base
+url) and an `onTokenChange` hook (remove the source once the token is gone). iOS only, nothing in fixture
+mode. The app's own `app.json` lists its own keychain group first and the shared group second
+(`ios.entitlements["keychain-access-groups"]`), so items saved without a group (the API token) stay out of
+the shared one.
+
+### The widget extension (`ios-widget/`)
+
+The Swift source of the "Today" widget is `ios-widget/` here (`TodayData.swift`: sources, fetch, cache,
+merge; `TodayViews.swift`: every visual value; `TodayWidget.swift`: provider and bundle). One app hosts it
+with `@bacons/apple-targets`: its `apps/mobile/targets/widget/` holds its own `expo-target.config.js`
+(bundle id, `keychain-access-groups` = the shared group) and `Info.plist`, and the three Swift files as
+relative symlinks into its vendored copy (`../../../../platform/packages/app/ios-widget/<file>`), so a
+`platform:update` brings widget changes. The `Info.plist` names the hosting app:
+
+| key | value |
+| --- | --- |
+| `PlatformWidgetAccessGroup` | the shared group, `<TEAMID>.<group>` (required: without it no source is read) |
+| `PlatformWidgetFirstAppId` | the source listed first (usually the host's app id) |
+| `PlatformWidgetHostName` | the host's name in "Open <name> to set up" |
+| `PlatformWidgetHostLink` | URL that opens the host when no source has a link |
+
+Swift cannot be compiled on Linux: build it in Xcode or EAS after changing it.
 
 ### Reading widget sources from Swift
 
