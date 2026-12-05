@@ -50,6 +50,8 @@ app.notFound(notFoundHandler);
 app.onError(errorHandler);
 
 export { app };
+// The MCP gateway's way in (service binding with entrypoint "McpEntrypoint").
+export { McpEntrypoint } from "./mcp";
 
 export default {
   fetch: app.fetch,

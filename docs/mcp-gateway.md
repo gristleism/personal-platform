@@ -1,8 +1,9 @@
 # MCP gateway: one door into every app (design, not built)
 
-Status: proposal for Ian's review, 2026-12-05. Nothing here is built yet. It opens personal data
-(learning history, health stack, training) to outside clients, so it waits for a yes on the open
-questions at the end.
+Status: agreed with Ian on 2026-12-05 (answers at the end); phase 1 is being built. The kit is
+`@platform/api` (`defineTool`, `createToolRegistry`, `createMcpEntrypoint`) and
+`@platform/gateway` (the Worker); the deployed gateway is the private repo
+`gristleism/personal-gateway`.
 
 ## Goal
 
@@ -97,7 +98,7 @@ The gateway never forwards the caller's token to an app. It calls the app's entr
 caller record:
 
 ```ts
-type McpCaller = { via: "gateway"; clientId: string; clientName: string; grantId: string; scopes: ("read" | "write")[] };
+type McpCaller = { userId: string; clientId: string; clientName?: string; scopes: string[] }; // userId: github-<id>
 ```
 
 The app trusts it because only the gateway holds the binding. Apps can log it and refuse a tool
@@ -124,9 +125,9 @@ All in `@platform/contracts` and `@platform/api`, so the apps get it with their 
     `status` (environment, git sha, deployed at), `errors` (recent `error_log` + cron heartbeats),
     `telemetry_summary`, `jobs` / `job` (the platform job queue, where the app uses it), `today`
     (the app's `TodaySummary`).
-  - Gateway side, also in `@platform/api`: `createGateway({apps: [{id, prefix, binding}], ...})`,
-    the OAuth wiring, the stateless MCP handler (`createMcpHandler` from `agents/mcp/server` over
-    `@modelcontextprotocol/server` v2), tool federation, the audit log.
+  - Gateway side, in its own package `@platform/gateway`: `createGateway({apps: [{id, prefix,
+    title, binding}], ...})`, the OAuth wiring, the stateless MCP handler (`createMcpHandler` from
+    `@modelcontextprotocol/server` v2, no Agents SDK), tool federation, the audit log.
 - The app adds a few lines: `export { McpEntrypoint } from "./mcp"` in its Worker entry, and its
   tools in `apps/api/src/mcp/*.ts`. Tools call the app's own query and store functions, not its
   HTTP routes, and re-use its zod contracts from `packages/shared`.
@@ -134,9 +135,9 @@ All in `@platform/contracts` and `@platform/api`, so the apps get it with their 
   and a line in `CLAUDE.md`. The gateway gets one binding per app (`{"binding": "APP_FLORI",
   "service": "florilegium-api-staging", "entrypoint": "McpEntrypoint"}`).
 
-Where the gateway lives (decided, Ian, 2026-12-05): **its own small private repo** (`gristleism/gateway`).
+Where the gateway lives (decided, Ian, 2026-12-05): **its own small private repo** (`gristleism/personal-gateway`).
 The gateway's logic (`createGateway`, OAuth wiring, federation, audit) is written and tested here in
-`@platform/api`; the gateway repo vendors the platform like an app does and holds only its
+`@platform/gateway`; the gateway repo vendors the platform like an app does and holds only its
 `wrangler.jsonc` (the app bindings), the audit-log migration, its deploy workflow and its Cloudflare
 secrets. This repo stays a library: it never deploys and holds no credentials.
 
@@ -232,8 +233,8 @@ data worth reading.
 
 ## Things to check in the build
 
-- `createMcpHandler` (Agents SDK) with `@modelcontextprotocol/server` v2 versus the SDK's own
-  web-standard transport: pick the smaller bundle that passes the MCP conformance checks.
+- ~~MCP server library~~: `@modelcontextprotocol/server` v2's own `createMcpHandler` (stateless,
+  2025 and 2026 eras), without the Agents SDK.
 - `workers-oauth-provider`'s CIMD support end to end with Claude (DCR as the fallback).
 - RPC to a named entrypoint across environments (`staging` env bindings point at `*-staging`
   services) and in local `wrangler dev` (bindings to locally running Workers).

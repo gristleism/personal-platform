@@ -55,6 +55,7 @@ iOS: TestFlight builds run from the Expo connector (`build_run`, profile `testfl
 - Worker logs are structured JSON (Workers Logs); `pnpm --filter @app/api tail`. D1 can be queried through the Cloudflare connector.
 - Heartbeat: `scripts/heartbeat.sh` checks that CI is green on `main`, staging serves `main`'s head, signed-in requests work, the `*/5` cron is alive and no server errors were logged in the last 2 hours. The `Heartbeat` workflow runs it every two hours and keeps one issue labelled `heartbeat` open while something is wrong: an open one means fix that first.
 - `node scripts/deploy-status.mjs [--json]` prints main's head, the latest CI and Deploy runs, the sha staging serves and a verdict; the `Deploy result` workflow reports a failed CI push run or Deploy run to staging's `POST /v1/errors` (needs the `SMOKE_API_TOKEN` secret).
+- MCP: `apps/api/src/mcp.ts` exports `McpEntrypoint`, the app's tools for the personal gateway (platform `docs/mcp-gateway.md`), which reaches it over a service binding (never the internet) and shows them to Claude as `<prefix>_<tool>`. The platform's read tools (`status`, `errors`, `telemetry_summary`, `jobs`, `job`) are there from the start; add the app's own with `defineTool` from `@platform/api` (zod input and output, `access: "read"` unless it changes data; no deletes). `MCP_ENABLED=0` turns it off. Tested over RPC in `test/mcp.test.ts`.
 
 ## Auth
 
