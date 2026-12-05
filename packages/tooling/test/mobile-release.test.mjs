@@ -1,11 +1,10 @@
 // node --test (part of the root `pnpm test`).
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { decide, localDay, profileChannel, profileEnv, touchesApp } from "../src/mobile-release.mjs";
+import { decide, profileChannel, profileEnv, touchesApp } from "../src/mobile-release.mjs";
 
 const appPaths = ["apps/mobile/", "packages/shared/", "pnpm-lock\\.yaml$"];
-const now = new Date("2026-12-05T15:00:00Z"); // 10:00 in New York
-const base = { appPaths, runtimeVersion: "abc", runtimeBuilds: [], profileBuilds: [], now, timeZone: "America/New_York", maxBuildsPerDay: 3 };
+const base = { appPaths, runtimeVersion: "abc", runtimeBuilds: [] };
 const build = (createdAt, status = "FINISHED") => ({ id: createdAt, appBuildVersion: "9", status, createdAt });
 
 test("touchesApp anchors each fragment at the start of the path", () => {
@@ -16,22 +15,22 @@ test("touchesApp anchors each fragment at the start of the path", () => {
 
 test("skip when nothing the app is made from changed; unknown changes count", () => {
   assert.equal(decide({ ...base, changed: ["apps/api/src/index.ts"] }).action, "skip");
-  assert.equal(decide({ ...base, changed: null }).action, "build");
+  assert.equal(decide({ ...base, changed: null }).action, "awaiting-approval");
 });
 
 test("update when a live build has the runtime version", () => {
   assert.equal(decide({ ...base, changed: null, runtimeBuilds: [build("2026-12-01T00:00:00Z")] }).action, "update");
   assert.equal(decide({ ...base, changed: null, runtimeBuilds: [build("2026-12-05T14:00:00Z", "IN_PROGRESS")] }).action, "update");
-  assert.equal(decide({ ...base, changed: null, runtimeBuilds: [build("2026-12-05T14:00:00Z", "ERRORED")] }).action, "build");
+  assert.equal(decide({ ...base, changed: null, runtimeBuilds: [build("2026-12-05T14:00:00Z", "ERRORED")] }).action, "awaiting-approval");
 });
 
-test("the daily cap counts today's live builds in the configured time zone", () => {
-  const today = ["2026-12-05T06:00:00Z", "2026-12-05T12:00:00Z", "2026-12-05T14:00:00Z"].map((t) => build(t));
-  assert.equal(decide({ ...base, changed: null, profileBuilds: today }).action, "capped");
-  // 04:00Z is still Dec 4 in New York; a cancelled one does not count.
-  const mixed = [build("2026-12-05T04:00:00Z"), build("2026-12-05T12:00:00Z"), build("2026-12-05T13:00:00Z", "CANCELED")];
-  assert.equal(decide({ ...base, changed: null, profileBuilds: mixed }).action, "build");
-  assert.equal(localDay(new Date("2026-12-05T04:00:00Z"), "America/New_York"), "2026-12-04");
+test("a native change never builds by itself: it waits for approval, then builds", () => {
+  const waiting = decide({ ...base, changed: ["apps/mobile/app.json"] });
+  assert.equal(waiting.action, "awaiting-approval");
+  assert.match(waiting.why, /build=true/);
+  assert.equal(decide({ ...base, changed: null, approved: true }).action, "build");
+  // Approval does not force a build when one already has the runtime: the update goes out instead.
+  assert.equal(decide({ ...base, changed: null, approved: true, runtimeBuilds: [build("2026-12-01T00:00:00Z")] }).action, "update");
 });
 
 test("profile env and channel follow extends", () => {

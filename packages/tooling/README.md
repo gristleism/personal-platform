@@ -29,7 +29,7 @@ purpose: `ci-plan`, `heartbeat` and `deploy-status` run before (or without)
 | `platform-staging-check` | generic checks (health, telemetry round trip, `/v1/errors`) plus the app's hook |
 | `platform-bootstrap-cloudflare prod\|staging` | creates the D1 database, R2 bucket and queue named in `cloudflare` |
 | `platform-build-ios-asc [--check]` | EAS iOS build with the App Store Connect key from 1Password |
-| `platform-mobile-release [--since SHA] [--dry-run]` | after a merge to main: nothing (no `ci.appPaths` change since SHA), an EAS Update on the channel when a store build has the current runtime version, else a store build with auto-submit (daily cap); needs `EXPO_TOKEN` |
+| `platform-mobile-release [--since SHA] [--build] [--dry-run]` | after a merge to main: nothing (no `ci.appPaths` change since SHA), an EAS Update on the channel when a store build has the current runtime version, else a warning that a store build waits for approval; `--build` (the workflow's `build=true`) starts that store build with auto-submit; needs `EXPO_TOKEN` |
 | `platform-config env\|get\|check` | the config itself |
 | `platform-vendor update [--ref R] [--from SRC]` | replaces the app's `platform/` with the platform repo at a ref (see below) |
 | `platform-vendor check\|status` | fails when `platform/` differs from `MANIFEST.sha256` / prints the vendored version |
@@ -77,7 +77,7 @@ cloudflare                  {apiDir*, wranglerConfig*, pnpmFilter*, d1*, r2?, qu
 ios                         {mobileDir*, easProfile="testflight", opItem*, opItemEnv="ASC_OP_ITEM",
                              keychainService*, appleTeamId*, appleTeamType="COMPANY_OR_ORGANIZATION",
                              release={channel? (default: the profile's eas.json channel, else easProfile),
-                                      environment="production", maxBuildsPerDay=3, timeZone="UTC"}}?
+                                      environment="production"}}?   (maxBuildsPerDay, timeZone: ignored, still accepted)
 ```
 
 Other env vars the scripts read: `GITHUB_REPOSITORY`, `STAGING_URL`, `API_URL`

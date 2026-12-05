@@ -20,3 +20,4 @@ v0.16.0  MCP: @platform/api tools kit (defineTool, createToolRegistry, createMcp
 v0.17.0  tooling platform-mobile-release + template Mobile release workflow: every green merge goes to the phone (EAS Update, or a TestFlight build when native code changed)
 v0.18.0  @platform/ui/forms: Settings-like form inputs (segmented, select menus, number + unit, stepper, switch, date/time rows, native date picker), web accessibility
 v0.19.0  Event log: migration 0007_events.sql, @platform/api createEventLog (+ token, job and MCP write events), MCP tools events_recent/events_sql/sql_schema, gateway_events_sql/gateway_events_recent, template wiring
+v0.20.0  Mobile release: no daily build cap; a native change waits for the owner's approval (workflow input build=true / --build), over-the-air updates stay automatic

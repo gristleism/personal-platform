@@ -134,8 +134,9 @@ export const SCHEMA = obj({
       release: obj({
         channel: opt(str()), // EAS Update channel; default = easProfile (set it as the profile's "channel" in eas.json)
         environment: str("production"), // EAS environment for `eas update --environment` (SDK 55+ requires one)
-        maxBuildsPerDay: num(3), // store builds of easProfile per local day, counting manual ones
-        timeZone: str("UTC"), // where the day starts for maxBuildsPerDay
+        // Ignored since store builds wait for approval (--build); kept so older configs still load.
+        maxBuildsPerDay: opt(num()),
+        timeZone: opt(str()),
       }),
     },
     { optional: true },

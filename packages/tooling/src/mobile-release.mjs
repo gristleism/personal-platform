@@ -4,31 +4,30 @@
 //   - an EAS Update (over the air) on the channel, when a store build already
 //     exists for the app's current runtime version (with the "fingerprint"
 //     runtime policy that means: no native code or config changed);
-//   - otherwise a store build of ios.easProfile with --auto-submit (TestFlight),
-//     at most ios.release.maxBuildsPerDay per local day (manual builds count).
+//   - otherwise (native code or config changed) nothing until the owner
+//     approves: the run says a store build is waiting. Run it again with
+//     --build (the workflow's build=true input) to start a store build of
+//     ios.easProfile with --auto-submit (TestFlight). Store builds are batched
+//     at larger steps, so a merge never starts one by itself.
 //
-//   platform-mobile-release [--since <sha>] [--dry-run] [--message <text>]
+//   platform-mobile-release [--since <sha>] [--build] [--dry-run] [--message <text>]
 //
 // --since: the commit main was at before (CI's github.event.before); without
-// it the change always counts. --dry-run prints the decision and starts
-// nothing. Needs EXPO_TOKEN (an Expo access token) unless --dry-run; without
+// it the change always counts. --build: the owner approved a store build; it
+// ignores --since (an approved run re-releases the same commit). --dry-run
+// prints the decision and starts nothing. Needs EXPO_TOKEN (an Expo access token) unless --dry-run; without
 // one it skips with a notice, like the Deploy workflow without Cloudflare
 // secrets. Runs from anywhere in the repo after `pnpm install` (the runtime
 // version is resolved with the app's own expo-updates). The Expo CLI is
 // `npx --yes eas-cli@latest` unless EAS_CLI names another command.
 //
-// Exit: 0 released or nothing to do, 1 a step failed or the daily build cap
-// was reached (so the run shows red), 2 bad config or arguments.
+// Exit: 0 released, nothing to do or a build waiting for approval, 1 a step
+// failed, 2 bad config or arguments.
 import { execFileSync } from "node:child_process";
 import { appendFileSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const LIVE = (b) => !["errored", "canceled", "cancelled"].includes(String(b.status ?? "").toLowerCase());
-
-/** YYYY-MM-DD of `date` in `timeZone`. */
-export function localDay(date, timeZone) {
-  return new Intl.DateTimeFormat("en-CA", { timeZone, year: "numeric", month: "2-digit", day: "2-digit" }).format(date);
-}
 
 /** True when a changed file matches one of the ERE fragments of ci.appPaths (joined like ci-plan does). */
 export function touchesApp(files, appPaths) {
@@ -39,10 +38,10 @@ export function touchesApp(files, appPaths) {
 /**
  * Pure decision. `changed`: list of changed files, or null when unknown (counts
  * as changed). `runtimeBuilds`: builds of the profile for the current runtime
- * version. `profileBuilds`: recent builds of the profile (for the daily cap).
- * Returns {action: "skip" | "update" | "build" | "capped", why}.
+ * version. `approved`: the owner asked for a store build (--build).
+ * Returns {action: "skip" | "update" | "build" | "awaiting-approval", why}.
  */
-export function decide({ changed, appPaths, runtimeVersion, runtimeBuilds, profileBuilds, now, timeZone, maxBuildsPerDay }) {
+export function decide({ changed, appPaths, runtimeVersion, runtimeBuilds, approved = false }) {
   if (changed && !touchesApp(changed, appPaths)) {
     return { action: "skip", why: "no app, shared or lockfile change since the last release" };
   }
@@ -51,15 +50,13 @@ export function decide({ changed, appPaths, runtimeVersion, runtimeBuilds, profi
     const b = existing[0];
     return { action: "update", why: `build ${b.appBuildVersion ?? b.id} (${String(b.status).toLowerCase()}) already has runtime ${runtimeVersion}` };
   }
-  const today = localDay(now, timeZone);
-  const todays = profileBuilds.filter((b) => LIVE(b) && b.createdAt && localDay(new Date(b.createdAt), timeZone) === today);
-  if (todays.length >= maxBuildsPerDay) {
+  if (!approved) {
     return {
-      action: "capped",
-      why: `native change (runtime ${runtimeVersion} has no build) but ${todays.length} builds already started today (${timeZone}); the cap is ${maxBuildsPerDay}`,
+      action: "awaiting-approval",
+      why: `native change: no build has runtime ${runtimeVersion}; a TestFlight build waits for approval (run Mobile release with build=true)`,
     };
   }
-  return { action: "build", why: `native change: no build has runtime ${runtimeVersion} (${todays.length} of ${maxBuildsPerDay} builds used today)` };
+  return { action: "build", why: `native change, build approved: no build has runtime ${runtimeVersion}` };
 }
 
 /** The env of an eas.json build profile, following "extends". */
@@ -85,10 +82,11 @@ export function profileChannel(easJson, profile) {
 }
 
 function parseArgs(argv) {
-  const out = { since: null, dryRun: false, message: null };
+  const out = { since: null, dryRun: false, build: false, message: null };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--dry-run") out.dryRun = true;
+    else if (a === "--build") out.build = true;
     else if (a === "--since") out.since = argv[++i] || null;
     else if (a === "--message") out.message = argv[++i] || null;
     else throw new Error(`unknown argument ${a}`);
@@ -151,7 +149,7 @@ export function main(config, root, argv = process.argv.slice(2)) {
     return 0;
   }
 
-  const changed = changedFiles(root, args.since);
+  const changed = args.build ? null : changedFiles(root, args.since);
   if (changed && !touchesApp(changed, config.ci.appPaths)) {
     summary(`Nothing to send: no app, shared or lockfile change since ${args.since.slice(0, 7)}.`);
     return 0;
@@ -171,10 +169,9 @@ export function main(config, root, argv = process.argv.slice(2)) {
   }
 
   const list = (extra) => lastJson(run(["build:list", "-p", "ios", "-e", easProfile, "--json", "--non-interactive", ...extra]));
-  let runtimeBuilds, profileBuilds;
+  let runtimeBuilds;
   try {
     runtimeBuilds = list(["--runtime-version", runtimeVersion, "--limit", "10"]);
-    profileBuilds = list(["--limit", "50"]);
   } catch (e) {
     console.error(`mobile-release: could not list builds: ${e.message}`);
     return 1;
@@ -185,16 +182,13 @@ export function main(config, root, argv = process.argv.slice(2)) {
     appPaths: config.ci.appPaths,
     runtimeVersion,
     runtimeBuilds,
-    profileBuilds,
-    now: new Date(),
-    timeZone: release.timeZone,
-    maxBuildsPerDay: release.maxBuildsPerDay,
+    approved: args.build,
   });
   summary(`Decision: ${d.action} (${d.why}).`);
   if (args.dryRun || d.action === "skip") return 0;
-  if (d.action === "capped") {
-    if (process.env.GITHUB_ACTIONS) console.log(`::error title=Daily build cap reached::${d.why}`);
-    return 1;
+  if (d.action === "awaiting-approval") {
+    if (process.env.GITHUB_ACTIONS) console.log(`::warning title=TestFlight build waiting for approval::${d.why}`);
+    return 0;
   }
 
   const sha = (process.env.RELEASE_SHA ?? process.env.GITHUB_SHA ?? "").slice(0, 7);
