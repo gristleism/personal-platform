@@ -1,4 +1,8 @@
 import {
+  EventActorKind,
+  EventsSqlInput,
+  EventsSqlResult,
+  type EventActor,
   ErrorSource,
   MCP_RESULT_MAX_CHARS,
   MCP_TOOL_NAME,
@@ -14,6 +18,7 @@ import { z } from "zod";
 import { zodToJsonSchema } from "zod-to-json-schema";
 import type { PlatformBindings } from "./env";
 import { errorStatement } from "./errors";
+import { mcpActor, recentEvents, runReadOnlySql, SqlRefused, sqlSchema, type EventLog } from "./events";
 import { jobFromRow } from "./jobs";
 
 /**
@@ -28,6 +33,10 @@ import { jobFromRow } from "./jobs";
 export interface McpToolContext<E extends PlatformBindings = PlatformBindings> {
   env: E;
   caller: McpCaller;
+  /** The caller as an event-log actor (`agent`, `mcp:<client>`), for the events a write tool records. */
+  actor: EventActor;
+  /** The app's event log, when the registry was given one. */
+  events?: EventLog<E>;
   waitUntil(promise: Promise<unknown>): void;
 }
 
@@ -125,7 +134,14 @@ export interface ToolRegistryOptions<E extends PlatformBindings> {
    * `telemetry_summary` when `telemetry` is set, `jobs` / `job` when `jobs`
    * is set (only for apps on the platform job queue, `createJobRoutes`).
    */
-  platformTools?: { telemetry?: boolean; jobs?: boolean };
+  platformTools?: { telemetry?: boolean; jobs?: boolean; events?: boolean };
+  /**
+   * The app's event log. Each successful `write` tool call is recorded as
+   * `mcp.tool_called` (tool name and a cut summary of the arguments), and tools
+   * get it as `ctx.events` for their own events. Reads are not recorded here
+   * (the gateway's audit log has them).
+   */
+  events?: EventLog<E>;
   /** Kill switch, read on every call; default: the env var `MCP_ENABLED` is not "0" or "false". */
   enabled?(env: E): boolean;
 }
@@ -159,8 +175,16 @@ export function createToolRegistry<E extends PlatformBindings>(options: ToolRegi
       if (tool.descriptor.access === "write" && !caller.data.scopes.includes(MCP_WRITE_SCOPE)) {
         return fail("forbidden", `${name} changes data and needs the ${MCP_WRITE_SCOPE} scope.`);
       }
+      const actor = mcpActor(caller.data);
       try {
-        return await tool.invoke({ env, caller: caller.data, waitUntil }, args);
+        const result = await tool.invoke({ env, caller: caller.data, actor, events: options.events, waitUntil }, args);
+        if (result.ok && tool.descriptor.access === "write" && options.events) {
+          await options.events
+            .statement(env.DB, env, actor, { type: "mcp.tool_called", payload: { tool: name, args: summarizeArgs(args) } })
+            .run()
+            .catch((e: unknown) => console.error(JSON.stringify({ msg: "mcp_event_failed", tool: name, error: e instanceof Error ? e.message : String(e) })));
+        }
+        return result;
       } catch (e) {
         if (e instanceof McpToolError) return fail(e.code, e.message);
         const err = e instanceof Error ? e : new Error(String(e));
@@ -212,7 +236,16 @@ export function createMcpEntrypoint<E extends PlatformBindings, B extends Entryp
 // ---- platform tools ---------------------------------------------------------
 
 
-function platformTools<E extends PlatformBindings>(opts: { telemetry?: boolean; jobs?: boolean }): McpTool<E>[] {
+/** Arguments with long strings cut and deep values flattened, for the `mcp.tool_called` event. */
+function summarizeArgs(args: unknown, depth = 0): unknown {
+  if (typeof args === "string") return args.length > 200 ? `${args.slice(0, 200)}…` : args;
+  if (args === null || typeof args !== "object") return args;
+  if (depth >= 2) return Array.isArray(args) ? `[${args.length} items]` : "{…}";
+  if (Array.isArray(args)) return args.slice(0, 20).map((a) => summarizeArgs(a, depth + 1));
+  return Object.fromEntries(Object.entries(args).slice(0, 30).map(([k, v]) => [k, summarizeArgs(v, depth + 1)]));
+}
+
+function platformTools<E extends PlatformBindings>(opts: { telemetry?: boolean; jobs?: boolean; events?: boolean }): McpTool<E>[] {
   const list: McpTool<E>[] = [
     defineTool({
       name: "status",
@@ -316,7 +349,63 @@ function platformTools<E extends PlatformBindings>(opts: { telemetry?: boolean; 
       }) as McpTool<E>,
     );
   }
+  if (opts.events) list.push(...(eventTools() as McpTool<E>[]));
   return list;
+}
+
+/** The event log's read tools (platform docs/event-log.md). */
+function eventTools(): McpTool[] {
+  return [
+    defineTool({
+      name: "events_recent",
+      title: "Event log",
+      description:
+        "The app's event log: what happened, who did it (human = Ian, agent = the worker, Claude or a service token, system = crons), to which entity, when. " +
+        "Newest first; with afterSeq, oldest first from that point (to read everything new since a previous call). Use events_sql for anything these filters cannot say.",
+      access: "read",
+      input: z.object({
+        type: z.string().max(64).optional().describe("An event type (item.paused), or a prefix ending in .* (job.*)."),
+        entityType: z.string().max(64).optional(),
+        entityId: z.string().max(200).optional(),
+        actorKind: EventActorKind.optional(),
+        since: z.string().datetime({ offset: true }).optional().describe("Only events at or after this time (ISO 8601)."),
+        until: z.string().datetime({ offset: true }).optional().describe("Only events before this time (ISO 8601)."),
+        afterSeq: z.number().int().min(0).optional().describe("Return events after this seq, oldest first; pass the last call's nextSeq."),
+        limit: z.number().int().min(1).max(200).default(50),
+      }),
+      run: ({ env }, q) => recentEvents(env.DB, q),
+    }),
+    defineTool({
+      name: "events_sql",
+      title: "Query the app's data with SQL",
+      description:
+        "Runs one read-only SQLite query (SELECT or WITH) on the app's database: the append-only `events` table (seq, id, app, type, actor_kind, actor_id, via, " +
+        "entity_type, entity_id, payload JSON, occurred_at, recorded_at, local_date, correlation, caused_by, v) and every other table except those holding secrets. " +
+        "Call sql_schema first to see the tables and event types. Use json_extract(payload, '$.x') for payload fields and ? placeholders with params.",
+      access: "read",
+      input: EventsSqlInput,
+      output: EventsSqlResult,
+      run: async ({ env }, q) => {
+        try {
+          return await runReadOnlySql(env.DB, q);
+        } catch (e) {
+          if (e instanceof SqlRefused) throw new McpToolError("invalid_input", e.message);
+          const message = e instanceof Error ? e.message : String(e);
+          // SQLite errors (syntax, unknown column) are the query's fault, not the app's.
+          if (/SQLITE|syntax|no such|D1_/i.test(message)) throw new McpToolError("invalid_input", message);
+          throw e;
+        }
+      },
+    }),
+    defineTool({
+      name: "sql_schema",
+      title: "Database schema",
+      description: "The app's tables and columns (secret tables left out) and the event types in its event log with counts, for writing events_sql queries.",
+      access: "read",
+      input: z.object({}),
+      run: ({ env }) => sqlSchema(env.DB),
+    }),
+  ];
 }
 
 const jobSummary = (j: ReturnType<typeof jobFromRow>) => {

@@ -20,6 +20,8 @@ export interface PlatformBindings {
 export interface AuthContext<K extends string = string> {
   /** null when the caller authenticated with OWNER_SETUP_TOKEN. */
   tokenId: string | null;
+  /** The token's name (`api_tokens.name`); the event log names agents by it. */
+  tokenName?: string;
   kind: K | "setup";
 }
 

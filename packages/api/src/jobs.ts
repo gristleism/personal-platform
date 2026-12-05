@@ -1,4 +1,4 @@
-import { Hono, type MiddlewareHandler } from "hono";
+import { type Context, Hono, type MiddlewareHandler } from "hono";
 import { HTTPException } from "hono/http-exception";
 import {
   CLAIM_WAIT_MAX_SECONDS,
@@ -16,6 +16,7 @@ import {
 } from "@platform/contracts";
 import { forbidden, restrictTokenKind } from "./auth";
 import type { PlatformEnv } from "./env";
+import { actorFromAuth, type EventLog } from "./events";
 import { truncate } from "./errors";
 import { nowIso, parse, readJson } from "./lib";
 
@@ -49,6 +50,12 @@ export interface JobRoutesOptions<K extends string = string> {
   validateOutput?: JobValidator<K>;
   /** Re-check interval of a long-polling claim. Default 1000 ms. */
   pollIntervalMs?: number;
+  /**
+   * The app's event log: enqueue, claim, complete, fail and cancel are
+   * recorded (`job.enqueued`, `job.claimed`, ...) right after the change, with
+   * the worker as the actor. A failed event write is logged, never an error.
+   */
+  events?: EventLog;
 }
 
 type JobRow = {
@@ -201,7 +208,21 @@ export function createJobRoutes<K extends string = string>(options: JobRoutesOpt
     validateInput,
     validateOutput,
     pollIntervalMs = 1000,
+    events,
   } = options;
+
+  type Ctx = Context<PlatformEnv>;
+  const note = async (c: Ctx, job: Job, type: string, payload: Record<string, unknown>, workerId?: string) => {
+    if (!events) return;
+    const actor = workerId ? { kind: "agent" as const, id: `worker:${workerId}`, via: "worker" as const } : actorFromAuth(c.get("auth"));
+    try {
+      await events
+        .statement(c.env.DB, c.env, actor, { type, entity: { type: "job", id: job.id }, payload: { jobType: job.type, ...payload } }, { correlation: c.get("requestId") })
+        .run();
+    } catch (e) {
+      console.error(JSON.stringify({ msg: "job_event_failed", type, jobId: job.id, error: e instanceof Error ? e.message : String(e) }));
+    }
+  };
   const known = jobTypes ? new Set<string>(jobTypes) : null;
 
   const assertType = (type: string) => {
@@ -221,6 +242,7 @@ export function createJobRoutes<K extends string = string>(options: JobRoutesOpt
         if (v.data !== undefined) input = v.data;
       }
       const { job, created } = await enqueueJob(c.env.DB, { ...body, input });
+      if (created) await note(c, job, "job.enqueued", { priority: job.priority });
       return c.json(job, created ? 201 : 200);
     })
     .get("/", async (c) => {
@@ -254,7 +276,11 @@ export function createJobRoutes<K extends string = string>(options: JobRoutesOpt
       )
         .bind(nowIso(), id)
         .first<JobRow>();
-      if (row) return c.json(jobFromRow(row));
+      if (row) {
+        const cancelled = jobFromRow(row);
+        await note(c, cancelled, "job.cancelled", {});
+        return c.json(cancelled);
+      }
       const job = await getJob(c.env.DB, id);
       if (!job) throw notFound();
       if (job.status === "cancelled") return c.json(job);
@@ -297,6 +323,7 @@ export function createJobRoutes<K extends string = string>(options: JobRoutesOpt
       const deadline = Date.now() + Math.min(body.waitSeconds ?? 0, CLAIM_WAIT_MAX_SECONDS) * 1000;
       for (;;) {
         const job = await claimJob(c.env.DB, { types, workerId: body.workerId, leaseSeconds });
+        if (job) await note(c, job, "job.claimed", { attempt: job.attempts }, body.workerId);
         if (job || Date.now() + pollIntervalMs > deadline) return c.json({ job });
         await sleep(pollIntervalMs);
       }
@@ -317,12 +344,12 @@ export function createJobRoutes<K extends string = string>(options: JobRoutesOpt
         if (!v.success) throw jsonError(422, { error: "invalid_output", issues: validationIssues(v.error) });
         if (v.data !== undefined) output = v.data;
       }
-      return c.json(
-        await guardedUpdate(c.env.DB, job, "status = 'done', output = ?, finished_at = ?, lease_until = NULL", [
-          JSON.stringify(output),
-          nowIso(),
-        ]),
-      );
+      const done = await guardedUpdate(c.env.DB, job, "status = 'done', output = ?, finished_at = ?, lease_until = NULL", [
+        JSON.stringify(output),
+        nowIso(),
+      ]);
+      await note(c, done, "job.completed", { attempt: done.attempts }, body.workerId ?? job.workerId ?? undefined);
+      return c.json(done);
     })
     .post("/:id/fail", async (c) => {
       const body = parse(FailRequest, await readJson(c.req));
@@ -332,6 +359,7 @@ export function createJobRoutes<K extends string = string>(options: JobRoutesOpt
       const updated = retry
         ? await guardedUpdate(c.env.DB, job, "status = 'queued', error = ?, worker_id = NULL, lease_until = NULL, progress = NULL", [error])
         : await guardedUpdate(c.env.DB, job, "status = 'failed', error = ?, finished_at = ?, lease_until = NULL", [error, nowIso()]);
+      await note(c, updated, "job.failed", { attempt: job.attempts, retry, error: truncate(body.error, 500) }, body.workerId ?? job.workerId ?? undefined);
       return c.json(updated);
     });
 

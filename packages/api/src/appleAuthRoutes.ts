@@ -56,7 +56,12 @@ export const createAppleAuthRoutes = (tokens: DeviceTokenMinter) =>
     if (subject !== verified.sub) return fail("not_owner", 403);
 
     const ownerBound = (inserted?.meta.changes ?? 0) > 0;
-    const minted = await tokens.mintApiToken(db, body.deviceName, "device");
+    const minted = await tokens.mintApiToken(db, body.deviceName, "device", {
+      env: c.env,
+      actor: { kind: "human", id: "owner", via: "app" },
+      method: "apple",
+      correlation: c.get("requestId"),
+    });
     log(c.get("requestId"), ownerBound ? "owner_bound" : "ok");
     return c.json({ token: minted.token, tokenId: minted.id, ownerBound } satisfies AppleSignInResponse);
   });
