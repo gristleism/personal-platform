@@ -182,3 +182,28 @@ export const displayIcon = 20;
 /** The app's bottom tab bar (TabBar): its height and the thick bar along the foot of the current tab. */
 export const tabBarHeight = 52;
 export const tabMark = 4;
+/**
+ * Players (@platform/ui/media: progress parts, the audio transport and dock, video). A thin progress line is
+ * `progressLine` high. The players' own language (Marginalia, 2026-12-04): a thicker track with a visible
+ * unplayed part (`trackOpacity` of the text colour), a round playhead (the one round thing: it grows while
+ * dragged), the upright scrub thumb of the thin bar, drawn icons at three sizes, the play button square, and
+ * square artwork in the dock and on the player sheet. `glyph` / `pauseBarWidth`: a drawn play triangle and
+ * pause bars without an icon font.
+ */
+export const progressLine = 2;
+export const player = {
+  thumbWidth: 4,
+  thumbHeight: 20,
+  glyph: 14,
+  pauseBarWidth: 4,
+  trackHeight: 3,
+  trackOpacity: 0.25,
+  head: 12,
+  headActive: 20,
+  headRadius: 10,
+  icon: { sm: 24, md: 30, lg: 44 },
+  dockArt: 40,
+  sheetArt: 56,
+  playButton: 56,
+  playButtonCompact: 48,
+} as const;

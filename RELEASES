@@ -4,3 +4,5 @@
 v0.2.0 84b7a9dd79e793619d9a6629b9e5fedf6038d4bf  @platform/ui phase 1: package, theme, atoms
 v0.3.0 70a4e1d600faf1ae4c9391196863453a64e76809  @platform/ui phase 2: molecules, display switch, job kit
 v0.4.0 2397481396c161f6b6b63af958ef41b93f748f78  @platform/ui phase 3: global layout
+v0.5.0 9f8a1e69933a2a6d1dba79627df27a703c969fac  @platform/ui phase 4: forms
+v0.6.0  @platform/ui phase 5a: media basics
