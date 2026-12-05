@@ -203,7 +203,7 @@ built on top of it and never edits it:
   last `seq` with `events_recent {afterSeq}`, and writes derived memories: facts ("Ian takes
   magnesium at bedtime since 2026-11-20"), summaries of a week, patterns ("skips Wednesday
   workouts"). Each memory cites the event ids it came from, so it can be checked and rebuilt.
-- Where memories live is a later design (likely the gateway's D1 or a small `memory` app with its
+- Where memories live: see `docs/memory.md` (proposal: the gateway's D1). Originally: a later design (likely the gateway's D1 or a small `memory` app with its
   own MCP tools); the log does not need to change for it.
 - Agents can add to the log too, through a phase 2 gateway write tool (`log_note {app?, text,
   entity?}` -> `agent.noted`), so an agent's own observations become history the next one reads.
