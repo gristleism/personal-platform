@@ -1,8 +1,10 @@
-import { Hono, type MiddlewareHandler } from "hono";
+import { type Context, Hono, type MiddlewareHandler } from "hono";
+import type { EventActor } from "@platform/contracts";
 import { createMiddleware } from "hono/factory";
 import { HTTPException } from "hono/http-exception";
 import { z } from "zod";
-import type { PlatformEnv } from "./env";
+import type { PlatformBindings, PlatformEnv } from "./env";
+import { actorFromAuth, type EventLog } from "./events";
 import { base64url, nowIso, parse, readJson, sha256Hex, timingSafeEqualStr } from "./lib";
 
 /**
@@ -33,8 +35,17 @@ export function requireKind<K extends string>(kind: string, kinds: readonly K[])
 export type MintedToken<K extends string = string> = { id: string; name: string; kind: K; createdAt: string; token: string };
 
 /** What Sign in with Apple and pairing need from the token kit: minting a device token. */
+/** What a mint is recorded as in the event log (when the token auth has one): who asked, and how. */
+export interface MintEvent {
+  env: PlatformBindings;
+  actor: EventActor;
+  /** `apple`, `pairing`, `api`, ... */
+  method: string;
+  correlation?: string;
+}
+
 export interface DeviceTokenMinter {
-  mintApiToken(db: D1Database, name: string, kind: "device"): Promise<MintedToken>;
+  mintApiToken(db: D1Database, name: string, kind: "device", event?: MintEvent): Promise<MintedToken>;
 }
 
 export interface TokenAuthOptions<K extends string> {
@@ -55,6 +66,8 @@ export interface TokenAuthOptions<K extends string> {
   extraToken?: (req: Request) => string | null;
   /** The only route the setup token is accepted on (POST). Default `/v1/auth/tokens`. */
   setupPath?: string;
+  /** The app's event log: mints (`token.minted`) and revokes (`token.revoked`) are recorded in it. Never the token. */
+  events?: EventLog;
 }
 
 export interface TokenAuth<K extends string> {
@@ -78,8 +91,14 @@ export interface TokenAuth<K extends string> {
   requireAuth: MiddlewareHandler<PlatformEnv<K>>;
   /** POST/GET /tokens, DELETE /tokens/:id; mount at the parent of `setupPath` (`/v1/auth`). */
   routes: Hono<PlatformEnv<K>>;
-  /** Insert an api_tokens row (hash only) and return the plaintext token, which exists nowhere else. */
-  mintApiToken(db: D1Database, name: string, kind: K): Promise<MintedToken<K>>;
+  /**
+   * Insert an api_tokens row (hash only) and return the plaintext token, which
+   * exists nowhere else. With `event` and an event log, a `token.minted` event
+   * is written in the same batch.
+   */
+  mintApiToken(db: D1Database, name: string, kind: K, event?: MintEvent): Promise<MintedToken<K>>;
+  /** The event log given in the options, if any. */
+  events?: EventLog;
 }
 
 /** Token management is limited to the setup token (mint only) and device tokens. */
@@ -90,7 +109,7 @@ function assertCanManage(kind: string, op: "mint" | "manage") {
 }
 
 export function createTokenAuth<K extends string>(options: TokenAuthOptions<K>): TokenAuth<K> {
-  const { prefix, kinds, extraToken, setupPath: setupRoute = "/v1/auth/tokens" } = options;
+  const { prefix, kinds, extraToken, setupPath: setupRoute = "/v1/auth/tokens", events } = options;
   const kindList = Object.keys(kinds) as K[];
   if (!kindList.includes("device" as K)) throw new Error("createTokenAuth: kinds must include device");
 
@@ -129,7 +148,16 @@ export function createTokenAuth<K extends string>(options: TokenAuthOptions<K>):
       revokedAt: r.revoked_at,
     });
 
-  async function insertToken(db: D1Database, name: string, kind: K, guarded: boolean): Promise<MintedToken<K> | null> {
+  const mintedEvent = (db: D1Database, id: string, name: string, kind: K, event: MintEvent) =>
+    events!.statement(
+      db,
+      event.env,
+      event.actor,
+      { type: "token.minted", entity: { type: "token", id }, payload: { kind, name, method: event.method } },
+      { correlation: event.correlation },
+    );
+
+  async function insertToken(db: D1Database, name: string, kind: K, guarded: boolean, event?: MintEvent): Promise<MintedToken<K> | null> {
     const code = kinds[kind];
     const token = `${prefix}_${code}_${base64url(crypto.getRandomValues(new Uint8Array(32)))}`;
     const id = crypto.randomUUID();
@@ -137,12 +165,21 @@ export function createTokenAuth<K extends string>(options: TokenAuthOptions<K>):
     const sql = guarded
       ? `INSERT INTO api_tokens (id, name, kind, token_hash, created_at) SELECT ?, ?, ?, ?, ? WHERE NOT EXISTS (${ACTIVE_DEVICE_SQL})`
       : "INSERT INTO api_tokens (id, name, kind, token_hash, created_at) VALUES (?, ?, ?, ?, ?)";
-    const res = await db.prepare(sql).bind(id, name, kind, await sha256Hex(token), createdAt).run();
-    return res.meta.changes ? { id, name, kind, createdAt, token } : null;
+    const insert = db.prepare(sql).bind(id, name, kind, await sha256Hex(token), createdAt);
+    let changes: number;
+    if (events && event && !guarded) {
+      const [res] = await db.batch([insert, mintedEvent(db, id, name, kind, event)]);
+      changes = res?.meta.changes ?? 0;
+    } else {
+      changes = (await insert.run()).meta.changes;
+      // The guarded insert may write nothing (already bootstrapped): record only a real mint.
+      if (changes && events && event) await mintedEvent(db, id, name, kind, event).run();
+    }
+    return changes ? { id, name, kind, createdAt, token } : null;
   }
 
-  async function mintApiToken(db: D1Database, name: string, kind: K): Promise<MintedToken<K>> {
-    const minted = await insertToken(db, name, kind, false);
+  async function mintApiToken(db: D1Database, name: string, kind: K, event?: MintEvent): Promise<MintedToken<K>> {
+    const minted = await insertToken(db, name, kind, false, event);
     if (!minted) throw new Error("api token insert wrote no row");
     return minted;
   }
@@ -151,7 +188,7 @@ export function createTokenAuth<K extends string>(options: TokenAuthOptions<K>):
    * Setup-token mint: inserts only while no un-revoked device token exists (null
    * otherwise), so concurrent setup mints cannot both pass the requireAuth check.
    */
-  const mintBootstrapToken = (db: D1Database, name: string, kind: K) => insertToken(db, name, kind, true);
+  const mintBootstrapToken = (db: D1Database, name: string, kind: K, event?: MintEvent) => insertToken(db, name, kind, true, event);
 
   const requireAuth = createMiddleware<PlatformEnv<K>>(async (c, next) => {
     const header = c.req.header("Authorization") ?? "";
@@ -169,17 +206,17 @@ export function createTokenAuth<K extends string>(options: TokenAuthOptions<K>):
 
     const hash = await sha256Hex(presented);
     const row = await c.env.DB.prepare(
-      "SELECT id, kind, last_used_at FROM api_tokens WHERE token_hash = ? AND revoked_at IS NULL",
+      "SELECT id, name, kind, last_used_at FROM api_tokens WHERE token_hash = ? AND revoked_at IS NULL",
     )
       .bind(hash)
-      .first<{ id: string; kind: K; last_used_at: string | null }>();
+      .first<{ id: string; name: string; kind: K; last_used_at: string | null }>();
     if (!row) {
       // A wrong token on the setup path (neither the setup token nor a live api token). Never log the token.
       if (setupPath) console.warn(JSON.stringify({ msg: "setup_token_rejected", requestId: c.get("requestId") }));
       throw unauthorized();
     }
 
-    c.set("auth", { tokenId: row.id, kind: row.kind });
+    c.set("auth", { tokenId: row.id, tokenName: row.name, kind: row.kind });
     const now = Date.now();
     if (!row.last_used_at || now - Date.parse(row.last_used_at) > LAST_USED_RESOLUTION_MS) {
       const touch = c.env.DB.prepare("UPDATE api_tokens SET last_used_at = ? WHERE id = ?")
@@ -199,10 +236,11 @@ export function createTokenAuth<K extends string>(options: TokenAuthOptions<K>):
       assertCanManage(c.get("auth").kind, "mint");
       const body = parse(CreateTokenRequest, await readJson(c.req));
       const auth = c.get("auth");
+      const event: MintEvent = { env: c.env, actor: actorFromAuth(auth), method: auth.kind === "setup" ? "setup_token" : "api", correlation: c.get("requestId") };
       const minted =
         auth.kind === "setup"
-          ? await mintBootstrapToken(c.env.DB, body.name, body.kind)
-          : await mintApiToken(c.env.DB, body.name, body.kind);
+          ? await mintBootstrapToken(c.env.DB, body.name, body.kind, event)
+          : await mintApiToken(c.env.DB, body.name, body.kind, event);
       if (!minted) throw alreadyBootstrapped();
       // The plaintext token is returned exactly once and never stored.
       return c.json(minted, 201);
@@ -217,11 +255,9 @@ export function createTokenAuth<K extends string>(options: TokenAuthOptions<K>):
     .delete("/tokens/:id", async (c) => {
       assertCanManage(c.get("auth").kind, "manage");
       const id = c.req.param("id");
-      const res = await c.env.DB.prepare(
-        "UPDATE api_tokens SET revoked_at = ? WHERE id = ? AND revoked_at IS NULL",
-      )
-        .bind(nowIso(), id)
-        .run();
+      const revoke = c.env.DB.prepare("UPDATE api_tokens SET revoked_at = ? WHERE id = ? AND revoked_at IS NULL").bind(nowIso(), id);
+      const res = await revoke.run();
+      if (res.meta.changes && events) await events.record(c as unknown as Context<PlatformEnv>, { type: "token.revoked", entity: { type: "token", id } });
       if (!res.meta.changes) {
         const exists = await c.env.DB.prepare("SELECT 1 FROM api_tokens WHERE id = ?").bind(id).first();
         if (!exists) return c.json({ error: "not_found" }, 404);
@@ -229,7 +265,7 @@ export function createTokenAuth<K extends string>(options: TokenAuthOptions<K>):
       return c.json({ id, revoked: true });
     });
 
-  return { TokenKind, CreateTokenRequest, ApiTokenInfo, requireAuth, routes, mintApiToken };
+  return { TokenKind, CreateTokenRequest, ApiTokenInfo, requireAuth, routes, mintApiToken, events };
 }
 
 export interface KindAllowListOptions {

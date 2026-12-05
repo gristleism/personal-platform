@@ -161,6 +161,8 @@ describe("MCP endpoint", () => {
     expect(tools.map((t) => t.name)).toEqual([
       "gateway_apps_status",
       "gateway_today_all",
+      "gateway_events_sql",
+      "gateway_events_recent",
       "gateway_audit_recent",
       "be_status",
       "be_nav",
@@ -168,7 +170,7 @@ describe("MCP endpoint", () => {
       "health_status",
       "health_stack",
     ]);
-    expect(tools[4]!.annotations).toEqual({ title: "Better Everyday: nav", readOnlyHint: true });
+    expect(tools[6]!.annotations).toEqual({ title: "Better Everyday: nav", readOnlyHint: true });
   });
 
   it("calls an app tool, returns structured content and writes the audit log", async () => {
@@ -217,6 +219,71 @@ describe("MCP endpoint", () => {
     const rows = JSON.parse((audit.result!.content as { text: string }[])[0]!.text) as { tool: string; ok: boolean }[];
     expect(rows.map((x) => x.tool).sort()).toEqual(["gateway_apps_status", "gateway_today_all"]);
     expect(rows.every((x) => x.ok)).toBe(true);
+  });
+});
+
+describe("gateway_events_sql and gateway_events_recent", () => {
+  function eventApps() {
+    const be = fakeApp([tool("status"), tool("events_sql"), tool("events_recent")], (name, args) => {
+      if (name === "events_recent") return ok({ events: [{ seq: 1, type: "quiz.answered", occurredAt: "2026-12-05T10:00:00.000Z" }], nextSeq: 1 });
+      const sql = (args as { sql: string }).sql;
+      return ok({
+        columns: ["type", "occurred_at"],
+        rows: [
+          { type: "quiz.answered", occurred_at: "2026-12-05T10:00:00.000Z" },
+          { type: "batch.ready", occurred_at: "2026-12-05T07:00:00.000Z" },
+        ],
+        truncated: sql.includes("LIMIT"),
+        rowsRead: 2,
+      });
+    });
+    const health = fakeApp([tool("status"), tool("events_sql"), tool("events_recent")], (name) =>
+      name === "events_recent"
+        ? ok({ events: [{ seq: 4, type: "item.paused", occurredAt: "2026-12-05T11:00:00.000Z" }], nextSeq: 4 })
+        : ok({ columns: ["type", "occurred_at"], rows: [{ type: "item.paused", occurred_at: "2026-12-05T08:00:00.000Z" }], truncated: false, rowsRead: 1 }),
+    );
+    const broken = fakeApp([tool("events_sql")], () => ({ ok: false, error: { code: "invalid_input", message: "no such table: items" } }));
+    const noLog = fakeApp([tool("status")], () => ok({}));
+    const apps: GatewayApp[] = [
+      { id: "better-everyday", prefix: "be", title: "Better Everyday", entrypoint: be.entrypoint },
+      { id: "health", prefix: "health", title: "Health", entrypoint: health.entrypoint },
+      { id: "florilegium", prefix: "flori", title: "Florilegium", entrypoint: broken.entrypoint },
+      { id: "other", prefix: "other", title: "Other", entrypoint: noLog.entrypoint },
+    ];
+    const { db } = sqliteD1();
+    const o = { federation: createFederation(apps), caller: reader, db, waitUntil: () => undefined };
+    return { o, be, health };
+  }
+  const data = (r: Awaited<ReturnType<typeof rpc>>) => JSON.parse((r.result!.content as { text: string }[])[0]!.text);
+
+  it("runs the query in every app with an event log and merges the rows newest first", async () => {
+    const { o, be } = eventApps();
+    const r = data(await rpc(o, "tools/call", { name: "gateway_events_sql", arguments: { sql: "SELECT type, occurred_at FROM events", limit: 5 } }));
+    expect(r.apps).toEqual(["better-everyday", "health", "florilegium"]);
+    expect(r.rows.map((x: { app: string; type: string }) => `${x.app}:${x.type}`)).toEqual([
+      "better-everyday:quiz.answered",
+      "health:item.paused",
+      "better-everyday:batch.ready",
+    ]);
+    expect(r.errors).toEqual([{ app: "florilegium", code: "invalid_input", message: "no such table: items" }]);
+    expect(be.calls[0]!.args).toEqual({ sql: "SELECT type, occurred_at FROM events", limit: 5 });
+  });
+
+  it("asks only the apps named, by id or prefix", async () => {
+    const { o } = eventApps();
+    const r = data(await rpc(o, "tools/call", { name: "gateway_events_sql", arguments: { sql: "SELECT 1 LIMIT 1", apps: ["health", "be"] } }));
+    expect(r.apps).toEqual(["better-everyday", "health"]);
+    expect(r.truncated).toEqual(["better-everyday"]);
+  });
+
+  it("merges recent events across apps", async () => {
+    const { o, health } = eventApps();
+    const r = data(await rpc(o, "tools/call", { name: "gateway_events_recent", arguments: { actorKind: "human", apps: ["be", "health"] } }));
+    expect(r.events.map((x: { app: string; seq: number }) => [x.app, x.seq])).toEqual([
+      ["health", 4],
+      ["better-everyday", 1],
+    ]);
+    expect(health.calls[0]!.args).toEqual({ actorKind: "human" });
   });
 });
 

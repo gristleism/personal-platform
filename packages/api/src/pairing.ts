@@ -103,7 +103,12 @@ export function createPairingRoutes(tokens: DeviceTokenMinter) {
         .bind(nowIso(), row.id)
         .first<{ id: string }>();
       if (!won) return notFound();
-      const minted = await tokens.mintApiToken(db, row.device_name, "device");
+      const minted = await tokens.mintApiToken(db, row.device_name, "device", {
+        env: c.env,
+        actor: { kind: "human", id: "owner", via: "app" },
+        method: "pairing",
+        correlation: c.get("requestId"),
+      });
       return c.json({ status: "approved", token: minted.token, tokenId: minted.id } satisfies PairingClaimResponse);
     });
 

@@ -19,3 +19,4 @@ v0.15.0  small moves: @platform/app data hooks, local reminders, RootErrorBounda
 v0.16.0  MCP: @platform/api tools kit (defineTool, createToolRegistry, createMcpEntrypoint), @platform/gateway, template McpEntrypoint
 v0.17.0  tooling platform-mobile-release + template Mobile release workflow: every green merge goes to the phone (EAS Update, or a TestFlight build when native code changed)
 v0.18.0  @platform/ui/forms: Settings-like form inputs (segmented, select menus, number + unit, stepper, switch, date/time rows, native date picker), web accessibility
+v0.19.0  Event log: migration 0007_events.sql, @platform/api createEventLog (+ token, job and MCP write events), MCP tools events_recent/events_sql/sql_schema, gateway_events_sql/gateway_events_recent, template wiring

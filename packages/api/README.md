@@ -84,11 +84,26 @@ Contracts (zod) are in `@platform/contracts`. No product code lives here.
   `access`, results over `MCP_RESULT_MAX_CHARS` refused as `too_large`; throw `McpToolError(code,
   message)` for an expected failure, anything else is `internal` plus an `error_log` row with
   method `MCP` and route `mcp/<tool>`), `createToolRegistry({tools, platformTools?: {telemetry?,
-  jobs?}, enabled?})` (the platform's read tools `status` and `errors` always, `telemetry_summary`
-  and `jobs`/`job` on request; a `write` tool needs the caller's `mcp:write`; off while
+  jobs?, events?}, events?, enabled?})` (the platform's read tools `status` and `errors` always,
+  `telemetry_summary`, `jobs`/`job` and the event log's `events_recent`/`events_sql`/`sql_schema`
+  on request; with `events`, each successful write tool is recorded as `mcp.tool_called` and tools
+  get `ctx.events` and `ctx.actor`; a `write` tool needs the caller's `mcp:write`; off while
   `MCP_ENABLED` is `0`/`false`), and `createMcpEntrypoint(WorkerEntrypoint, registry)`, the base of
   the app's `export class McpEntrypoint extends ... {}` (`listTools()`, `callTool(name, args,
   caller)` over RPC; the base class is passed in so the kit never imports `cloudflare:workers`).
+- Event log (`docs/event-log.md`, migration `0007_events.sql`): `createEventLog({app, timeZone?})`
+  -> `statement(db, env, actor, input)` (an INSERT for the change's `db.batch`; a repeated `id`
+  writes nothing; future times capped at 5 min; payloads over 16 KB replaced by a marker;
+  `local_date` in `timeZone`, else the `TIME_ZONE` var, else UTC), `forRequest(c, input)` (actor
+  from the token via `actorFromAuth`: device/setup = human `owner`, worker = agent `worker:<name>`,
+  others = agent `<kind>:<name>`; correlation = request id), `record(c, input)`, `purge(db, env,
+  actor, where, reason)` (deletes + an `events.purged` row with the count). Pass the log as
+  `events` to `createTokenAuth` (`token.minted`/`token.revoked`, never the token; Apple and pairing
+  sign-ins mint as the owner), `createJobRoutes` (`job.enqueued|claimed|completed|failed|cancelled`
+  right after the change, worker as actor) and `createToolRegistry`. Reading: `recentEvents`,
+  `checkReadOnlySql` / `runReadOnlySql` (one SELECT/WITH, no `;` but at the end, secret tables
+  `api_tokens`, `device_pairings`, `owner_identities`, `sqlite_*`, `_cf_*` refused, run as
+  `SELECT * FROM (<sql>) LIMIT ?` so a write cannot run), `sqlSchema`, `ulid`.
 - Telemetry: `telemetryRoutes` (`/v1/telemetry`), `TelemetryBatch`,
   `TelemetrySummaryQuery`, `TelemetrySummary`.
 - Helpers: `parse` (zod -> 400 `invalid_request`), `readJson` (400
@@ -103,7 +118,8 @@ Contracts (zod) are in `@platform/contracts`. No product code lives here.
 `owner_identities`, and `0006_jobs.sql`: `jobs` (claim index on `(status,
 priority DESC, created_at)`, a unique index on `dedupe_key` while queued or
 running) plus a rebuild of `api_tokens` whose CHECK adds `worker` to `device`,
-`service` and `widget`. `scripts/new-app.sh` copies them all into the app's
+`service` and `widget`, and `0007_events.sql`: the append-only `events` log
+(an update trigger refuses changes). `scripts/new-app.sh` copies them all into the app's
 `apps/api/migrations` as its first files (the app's own tables follow); the app
 owns its copies from then on.
 

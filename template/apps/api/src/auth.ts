@@ -1,6 +1,7 @@
 import { createTokenAuth, widgetTokenRestriction } from "@platform/api";
 import { WIDGET_TOKEN_CODE, WIDGET_TOKEN_KIND } from "@app/shared";
 import { TOKEN_PREFIX } from "./appInfo";
+import { events } from "./events";
 import type { TokenKind } from "./env";
 
 /**
@@ -10,7 +11,7 @@ import type { TokenKind } from "./env";
  */
 export const TOKEN_KINDS: Record<TokenKind, string> = { device: "dev", service: "svc", [WIDGET_TOKEN_KIND]: WIDGET_TOKEN_CODE };
 
-export const tokenAuth = createTokenAuth<TokenKind>({ prefix: TOKEN_PREFIX, kinds: TOKEN_KINDS });
+export const tokenAuth = createTokenAuth<TokenKind>({ prefix: TOKEN_PREFIX, kinds: TOKEN_KINDS, events });
 
 /** Bearer auth for /v1/*. */
 export const requireAuth = tokenAuth.requireAuth;

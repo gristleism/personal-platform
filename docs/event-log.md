@@ -139,9 +139,12 @@ purgeEvents(db, where, reason): D1PreparedStatement[]   // the deletes + the eve
   Better Everyday's `LearnerEvent`).
 - Platform code emits its own events, so every app gets them for free: the job routes
   (`job.enqueued`, `job.claimed`, `job.completed`, `job.failed`, `job.cancelled`, with the
-  worker as actor), token management (`token.minted`, `token.revoked`, never the token), sign-in
-  (`auth.signed_in` with the method), and `createMcpEntrypoint` for write tools (`mcp.tool_called`
-  with the tool name and argument summary; reads stay only in the gateway's `mcp_calls`).
+  worker as actor; written right after the job's own update, since those routes are single
+  statements guarded by the lease), token management (`token.minted` in the same batch as the
+  insert, with `method` apple / pairing / api / setup_token, so it doubles as the sign-in record;
+  `token.revoked`; never the token), and the tool registry for write tools (`mcp.tool_called` with
+  the tool name and argument summary; reads stay only in the gateway's `mcp_calls`). Each is opt-in:
+  `createTokenAuth`, `createJobRoutes` and `createToolRegistry` take `events`.
 - The phone does not need a new path: apps emit on the server when a write route runs. An action
   that changes nothing on the server (opened a screen) is out of scope until an app needs it;
   Better Everyday already sends those as learner events.
@@ -168,11 +171,11 @@ Two platform tools every app gets (in `createToolRegistry`'s `platformTools`, ga
 - `events_recent {type?, entity?, actorKind?, since?, until?, afterSeq?, limit?}`: no SQL, newest
   first, for the common questions. Returns rows plus `nextSeq`.
 - `events_sql {sql, params?, limit?}`: read-only SQL against the app's D1, for anything else.
-- Gateway `events_sql {sql, params?, apps?, limit?}`: runs the same query in each app (or the ones
+- Gateway `gateway_events_sql {sql, params?, apps?, limit?}` and `gateway_events_recent`: runs the same query in each app (or the ones
   named) and returns the rows merged and sorted by `occurred_at` when the query selects it, each
   with `app`. A failing app is reported beside the others' rows, not as a failure of the call.
-- Schema discovery: `events_sql` with `sql: "schema"` returns the `events` columns, the list of
-  `type`s with counts, and the app's other table names and columns, so Claude can write joins.
+- `sql_schema {}`: the app's tables and columns (secret ones left out) and the event `type`s with
+  counts and last time, so Claude can write joins.
 
 How `events_sql` stays read-only (D1 has no read-only connection):
 
@@ -182,8 +185,9 @@ How `events_sql` stays read-only (D1 has no read-only connection):
    error, not a write. (Checked on D1: a `WITH` query wrapped this way runs.)
 3. Tables holding secrets are refused by name: `api_tokens`, `device_pairings`,
    `owner_identities`, `sqlite_*`, `_cf_*`.
-4. Limits: 500 rows (default 100), result cut at the gateway's 100 KB, a `rows_read` budget
-   (refuse past 1,000,000 by checking `meta.rows_read` and say so), 60 calls a minute.
+4. Limits: 500 rows (default 100, `truncated` says when there were more), results over the MCP
+   result cap refused as `too_large`, D1's own query time limit; `rowsRead` is returned so a costly
+   query shows.
 5. Every call is in `mcp_calls` already; the app adds nothing to `events` for reads.
 
 The gateway design says "no raw SQL without a separate decision". This is that decision, limited

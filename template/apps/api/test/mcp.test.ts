@@ -8,7 +8,16 @@ const caller: McpCaller = { userId: "github-1", clientId: "test", scopes: ["mcp:
 
 describe("McpEntrypoint", () => {
   it("lists the platform tools", async () => {
-    expect((await mcp.listTools()).map((t) => t.name)).toEqual(["status", "errors", "telemetry_summary", "jobs", "job"]);
+    expect((await mcp.listTools()).map((t) => t.name)).toEqual([
+      "status",
+      "errors",
+      "telemetry_summary",
+      "jobs",
+      "job",
+      "events_recent",
+      "events_sql",
+      "sql_schema",
+    ]);
   });
 
   it("answers status over RPC", async () => {
