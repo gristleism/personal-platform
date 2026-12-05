@@ -1,4 +1,4 @@
-# MCP gateway: one door into every app (design, not built)
+# MCP gateway: one door into every app (design; phase 1 built, phase 2 being built)
 
 Status: agreed with Ian on 2026-12-05 (answers at the end); phase 1 is being built. The kit is
 `@platform/api` (`defineTool`, `createToolRegistry`, `createMcpEntrypoint`) and

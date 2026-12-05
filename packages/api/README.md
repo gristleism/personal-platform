@@ -88,9 +88,20 @@ Contracts (zod) are in `@platform/contracts`. No product code lives here.
   `telemetry_summary`, `jobs`/`job` and the event log's `events_recent`/`events_sql`/`sql_schema`
   on request; with `events`, each successful write tool is recorded as `mcp.tool_called` and tools
   get `ctx.events` and `ctx.actor`; a `write` tool needs the caller's `mcp:write`; off while
-  `MCP_ENABLED` is `0`/`false`), and `createMcpEntrypoint(WorkerEntrypoint, registry)`, the base of
+  `MCP_ENABLED` is `0`/`false`; write tools need `events`, are off unless the app's `MCP_WRITES`
+  is `1` (`writes.enabled` overrides) and are capped at `writes.perHour` (default
+  `MCP_WRITES_PER_HOUR`, 30) confirmed writes an hour, counted from `mcp.tool_called`), a write
+  tool's `confirm: {preview}` (adds a `confirm` argument; without `confirm: true` the call answers
+  `{done: false, preview, next}` and changes nothing), and `createMcpEntrypoint(WorkerEntrypoint, registry)`, the base of
   the app's `export class McpEntrypoint extends ... {}` (`listTools()`, `callTool(name, args,
   caller)` over RPC; the base class is passed in so the kit never imports `cloudflare:workers`).
+- `createRouteCaller({mount, writes, kind?})`: the app's own routes run in process for its MCP
+  tools. `read(ctx, path, query?)` (any GET), `write(ctx, method, path, body?, query?)` only for a
+  `[method, "/v1/x/:id"]` pair in `writes` (else `forbidden`, and the route is never reached).
+  Requests are a `service` token whose `auth.actor` is the MCP caller, so `actorFromAuth` and
+  every event a route records name the model (agent `mcp:<client>`, via `mcp`); the request id is
+  `mcp-<ulid>`. Answers: 404 `not_found`, 403 `forbidden`, 400/409/412/413/415/422
+  `invalid_input`, 429/503/507 `unavailable`, other errors `internal` (the route logged it).
 - Event log (`docs/event-log.md`, migration `0007_events.sql`): `createEventLog({app, timeZone?})`
   -> `statement(db, env, actor, input)` (an INSERT for the change's `db.batch`; a repeated `id`
   writes nothing; future times capped at 5 min; payloads over 16 KB replaced by a marker;
