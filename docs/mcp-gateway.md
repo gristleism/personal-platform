@@ -225,8 +225,8 @@ data worth reading.
 
 1. ~~Sign-in at the authorize step~~: decided, GitHub (2026-12-05).
 2. Gateway home: `gateway/` in this repo (recommended) or its own repo?
-3. Phase 1 read-only on staging, writes later app by app: OK?
-4. Anything that must never be reachable from Claude (for example parts of Health)?
+3. ~~Phase 1 read-only on staging, writes later app by app~~: agreed (2026-12-05).
+4. ~~Anything that must never be reachable from Claude~~: nothing is off-limits (2026-12-05); the safety rules above still apply.
 
 ## Things to check in the build
 
