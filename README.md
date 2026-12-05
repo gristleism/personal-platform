@@ -14,6 +14,7 @@ packages/ui          @platform/ui         theme + component library (atoms, mole
 packages/app         @platform/app        Expo / React Native kit: auth, http, errors, telemetry, widget (README)
 packages/tooling     @platform/tooling    scripts as bins, platform.config.json, vendoring (README)
 packages/worker      @platform/worker     an app's job worker: claim loop, runClaude, LaunchAgent (README)
+packages/gateway     @platform/gateway    the MCP gateway Worker: OAuth, /mcp over every app (README; docs/mcp-gateway.md)
 tsconfig.base.json, eslint.config.base.mjs  shared configs the packages (and apps) extend
 template/ + copier.yml                      Copier template of a new app
 scripts/new-app.sh                          make a new app (copier copy + vendor + install)
@@ -25,6 +26,7 @@ scripts/new-app.sh                          make a new app (copier copy + vendor
 - [packages/app/README.md](packages/app/README.md)
 - [packages/tooling/README.md](packages/tooling/README.md)
 - [packages/worker/README.md](packages/worker/README.md)
+- [packages/gateway/README.md](packages/gateway/README.md) and [docs/mcp-gateway.md](docs/mcp-gateway.md)
 
 ## How apps use it
 
@@ -66,7 +68,7 @@ secrets `CLOUDFLARE_API_TOKEN`/`CLOUDFLARE_ACCOUNT_ID`, `OWNER_SETUP_TOKEN`) and
 
 ## Checks
 
-`pnpm install && pnpm typecheck && pnpm lint && pnpm test` (all six packages). CI
+`pnpm install && pnpm typecheck && pnpm lint && pnpm test` (all seven packages). CI
 (`.github/workflows/ci.yml`, GitHub-hosted) runs those, then generates an app with
 `scripts/new-app.sh` and runs its typecheck, lint, API and mobile unit tests and web e2e smoke.
 

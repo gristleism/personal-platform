@@ -78,6 +78,17 @@ Contracts (zod) are in `@platform/contracts`. No product code lives here.
   `createTokenAuth` kinds (`WORKER_TOKEN_KIND` / `WORKER_TOKEN_CODE`) and mints
   the worker's token with `POST /v1/auth/tokens {name, kind: "worker"}`. The
   worker itself is `@platform/worker`.
+- MCP tools for the personal gateway (`docs/mcp-gateway.md`): `defineTool({name,
+  title, description, access: "read" | "write", input: zodObject, output?, annotations?, run, render?})`
+  (input and output checked with zod, JSON Schema via `zod-to-json-schema`, `readOnlyHint` from
+  `access`, results over `MCP_RESULT_MAX_CHARS` refused as `too_large`; throw `McpToolError(code,
+  message)` for an expected failure, anything else is `internal` plus an `error_log` row with
+  method `MCP` and route `mcp/<tool>`), `createToolRegistry({tools, platformTools?: {telemetry?,
+  jobs?}, enabled?})` (the platform's read tools `status` and `errors` always, `telemetry_summary`
+  and `jobs`/`job` on request; a `write` tool needs the caller's `mcp:write`; off while
+  `MCP_ENABLED` is `0`/`false`), and `createMcpEntrypoint(WorkerEntrypoint, registry)`, the base of
+  the app's `export class McpEntrypoint extends ... {}` (`listTools()`, `callTool(name, args,
+  caller)` over RPC; the base class is passed in so the kit never imports `cloudflare:workers`).
 - Telemetry: `telemetryRoutes` (`/v1/telemetry`), `TelemetryBatch`,
   `TelemetrySummaryQuery`, `TelemetrySummary`.
 - Helpers: `parse` (zod -> 400 `invalid_request`), `readJson` (400

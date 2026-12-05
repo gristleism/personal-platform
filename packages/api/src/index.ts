@@ -19,3 +19,4 @@ export * from "./telemetryRoutes";
 export * from "./today";
 export * from "./jobs";
 export * from "./schemas";
+export * from "./mcp";
