@@ -1,4 +1,4 @@
-import type { McpCaller, McpToolResult } from "@platform/contracts";
+import { redactArgs, type McpAuditArgs, type McpCaller, type McpToolResult } from "@platform/contracts";
 
 /** The gateway's audit log (`mcp_calls`, migrations/0001_mcp_calls.sql). Never throws. */
 
@@ -6,9 +6,14 @@ export const AUDIT_RETENTION_DAYS = 90;
 const STRING_MAX = 200;
 const ARGS_MAX = 2000;
 
-/** Arguments with long strings cut, so the log never keeps a pasted document. */
-export function summariseArgs(args: unknown): string | null {
+/**
+ * Arguments with long strings cut, so the log never keeps a pasted document.
+ * Under `keys` (the tool's descriptor says so) only keys, numbers, booleans and
+ * id fields are kept (`redactArgs`).
+ */
+export function summariseArgs(args: unknown, audit: McpAuditArgs = "full"): string | null {
   if (args === undefined || args === null) return null;
+  if (audit === "keys") args = redactArgs(args);
   const cut = (v: unknown, depth: number): unknown => {
     if (typeof v === "string") return v.length > STRING_MAX ? `${v.slice(0, STRING_MAX)}…(${v.length})` : v;
     if (depth > 4) return "…";
@@ -31,6 +36,8 @@ export interface AuditEntry {
   app: string | null;
   access: "read" | "write" | null;
   args: unknown;
+  /** The tool's audit mode; absent = `full`. */
+  audit?: McpAuditArgs;
   result: McpToolResult;
   ms: number;
   at?: string;
@@ -51,7 +58,7 @@ export async function recordCall(db: D1Database, e: AuditEntry): Promise<void> {
         e.tool,
         e.app,
         e.access,
-        summariseArgs(e.args),
+        summariseArgs(e.args, e.audit),
         e.result.ok ? 1 : 0,
         e.result.ok ? null : e.result.error.code,
         Math.round(e.ms),

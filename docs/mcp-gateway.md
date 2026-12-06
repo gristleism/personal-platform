@@ -160,6 +160,9 @@ instructions. So:
   static tokens.
 - **Audit:** every call is a row in the gateway's D1 (`mcp_calls`: time, client, grant, tool,
   argument summary with long strings cut, outcome, ms; 90-day pruning) and a request log line.
+  A tool whose descriptor says `audit: "keys"` (an app's private text, such as a note about a
+  person) is logged with only its argument keys, numbers, booleans and id fields; the app's own
+  `mcp.tool_called` event does the same (`redactArgs`, v0.25.0).
   A tool `audit_recent` lets Claude show what it did.
 - **Limits:** per-grant rate limit (60 calls/min), result size cap (100 KB, longer results are
   paged with cursors), timeouts per tool.

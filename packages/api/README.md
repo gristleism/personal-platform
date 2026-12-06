@@ -99,9 +99,13 @@ Contracts (zod) are in `@platform/contracts`. No product code lives here.
   `access`, results over `MCP_RESULT_MAX_CHARS` refused as `too_large`; throw `McpToolError(code,
   message)` for an expected failure, anything else is `internal` plus an `error_log` row with
   method `MCP` and route `mcp/<tool>`), `createToolRegistry({tools, platformTools?: {telemetry?,
-  jobs?, events?}, events?, enabled?})` (the platform's read tools `status` and `errors` always,
+  jobs?, events?, eventsSql?}, events?, enabled?, audit?})` (the platform's read tools `status` and `errors` always,
   `telemetry_summary`, `jobs`/`job` and the event log's `events_recent`/`events_sql`/`sql_schema`
-  on request; with `events`, each successful write tool is recorded as `mcp.tool_called` and tools
+  on request, `eventsSql: false` leaving out `events_sql` and `sql_schema` for an app whose tables
+  hold other people's details; `audit: "keys"` (or `defineTool({audit: "keys"})` per tool) puts
+  `audit` on the descriptors, so the app's `mcp.tool_called` event and the gateway's `mcp_calls`
+  row keep only argument keys, numbers, booleans and id fields (`redactArgs` in
+  `@platform/contracts`); with `events`, each successful write tool is recorded as `mcp.tool_called` and tools
   get `ctx.events` and `ctx.actor`; a `write` tool needs the caller's `mcp:write`; off while
   `MCP_ENABLED` is `0`/`false`; write tools need `events`, are off unless the app's `MCP_WRITES`
   is `1` (`writes.enabled` overrides) and are capped at `writes.perHour` (default

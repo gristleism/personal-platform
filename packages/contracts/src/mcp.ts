@@ -27,6 +27,35 @@ export const McpToolAnnotations = z.object({
 });
 export type McpToolAnnotations = z.infer<typeof McpToolAnnotations>;
 
+/**
+ * How much of a tool's arguments audit logs keep (the gateway's `mcp_calls`
+ * and the app's `mcp.tool_called` event). `full` (the default) keeps them with
+ * long strings cut; `keys` keeps the keys, numbers, booleans and the values of
+ * id fields (`id`, `ids`, `*Id`, `*Ids`), and replaces every other string with
+ * its length, for tools whose arguments are private text (a note about a
+ * person).
+ */
+export const McpAuditArgs = z.enum(["full", "keys"]);
+export type McpAuditArgs = z.infer<typeof McpAuditArgs>;
+
+const ID_KEY = /^(id|ids|[a-z][A-Za-z0-9]*Ids?)$/;
+
+/**
+ * Arguments as an audit log keeps them under `audit: "keys"`: the same shape,
+ * with every string that is not under an id key replaced by `"<redacted N chars>"`.
+ * Pure; never throws.
+ */
+export function redactArgs(args: unknown): unknown {
+  const walk = (v: unknown, keepStrings: boolean, depth: number): unknown => {
+    if (typeof v === "string") return keepStrings ? (v.length > 200 ? `${v.slice(0, 200)}…` : v) : `<redacted ${v.length} chars>`;
+    if (v === null || typeof v !== "object") return v;
+    if (depth > 4) return "…";
+    if (Array.isArray(v)) return v.slice(0, 20).map((x) => walk(x, keepStrings, depth + 1));
+    return Object.fromEntries(Object.entries(v).slice(0, 30).map(([k, x]) => [k, walk(x, ID_KEY.test(k), depth + 1)]));
+  };
+  return walk(args, false, 0);
+}
+
 /** One tool as an app describes it. Schemas are JSON Schema objects (from zod). */
 export const McpToolDescriptor = z.object({
   name: z.string().regex(MCP_TOOL_NAME),
@@ -36,6 +65,8 @@ export const McpToolDescriptor = z.object({
   inputSchema: z.record(z.unknown()),
   outputSchema: z.record(z.unknown()).optional(),
   annotations: McpToolAnnotations,
+  /** Absent = `full`. */
+  audit: McpAuditArgs.optional(),
 });
 export type McpToolDescriptor = z.infer<typeof McpToolDescriptor>;
 

@@ -8,7 +8,9 @@ import {
   MCP_TOOL_NAME,
   MCP_WRITE_SCOPE,
   McpCaller,
+  redactArgs,
   type McpAccess,
+  type McpAuditArgs,
   type McpErrorCode,
   type McpToolAnnotations,
   type McpToolDescriptor,
@@ -73,6 +75,12 @@ export interface ToolDefinition<I extends z.ZodTypeAny, O extends z.ZodTypeAny, 
   confirm?: { preview(ctx: McpToolContext<E>, input: z.output<I>): Promise<unknown> | unknown };
   /** Rendering for the model; default pretty JSON. */
   render?(output: z.output<O>): string;
+  /**
+   * `keys`: audit logs (the gateway's `mcp_calls`, this app's `mcp.tool_called`
+   * event) keep only the argument keys, numbers, booleans and id fields, never
+   * the text (`redactArgs`). Default: the registry's `audit`, else `full`.
+   */
+  audit?: McpAuditArgs;
 }
 
 export interface McpTool<E extends PlatformBindings = PlatformBindings> {
@@ -125,6 +133,7 @@ export function defineTool<I extends z.ZodTypeAny, O extends z.ZodTypeAny = z.Zo
       ...def.annotations,
       readOnlyHint: def.access === "read",
     },
+    ...(def.audit ? { audit: def.audit } : {}),
   };
   return {
     descriptor,
@@ -160,7 +169,12 @@ export interface ToolRegistryOptions<E extends PlatformBindings> {
    * `telemetry_summary` when `telemetry` is set, `jobs` / `job` when `jobs`
    * is set (only for apps on the platform job queue, `createJobRoutes`).
    */
-  platformTools?: { telemetry?: boolean; jobs?: boolean; events?: boolean };
+  platformTools?: { telemetry?: boolean; jobs?: boolean; events?: boolean; eventsSql?: boolean };
+  /**
+   * Default audit mode for this app's tools that set none (`ToolDefinition.audit`).
+   * `keys` keeps their argument text out of every audit log.
+   */
+  audit?: McpAuditArgs;
   /**
    * The app's event log. Each successful `write` tool call is recorded as
    * `mcp.tool_called` (tool name and a cut summary of the arguments), and tools
@@ -196,7 +210,12 @@ const defaultEnabled = (env: PlatformBindings) => {
 };
 
 export function createToolRegistry<E extends PlatformBindings>(options: ToolRegistryOptions<E>): ToolRegistry<E> {
-  const tools = [...platformTools<E>(options.platformTools ?? {}), ...options.tools];
+  const audit = options.audit;
+  const appTools =
+    audit && audit !== "full"
+      ? options.tools.map((t) => (t.descriptor.audit ? t : { ...t, descriptor: { ...t.descriptor, audit } }))
+      : options.tools;
+  const tools = [...platformTools<E>(options.platformTools ?? {}), ...appTools];
   const byName = new Map<string, McpTool<E>>();
   for (const t of tools) {
     if (byName.has(t.descriptor.name)) throw new Error(`MCP tool ${t.descriptor.name} is defined twice`);
@@ -234,7 +253,7 @@ export function createToolRegistry<E extends PlatformBindings>(options: ToolRegi
         const result = await tool.invoke({ env, caller: caller.data, actor, events: options.events, waitUntil }, args);
         if (result.ok && changes && options.events) {
           await options.events
-            .statement(env.DB, env, actor, { type: "mcp.tool_called", payload: { tool: name, args: summarizeArgs(args) } })
+            .statement(env.DB, env, actor, { type: "mcp.tool_called", payload: { tool: name, args: tool.descriptor.audit === "keys" ? redactArgs(args) : summarizeArgs(args) } })
             .run()
             .catch((e: unknown) => console.error(JSON.stringify({ msg: "mcp_event_failed", tool: name, error: e instanceof Error ? e.message : String(e) })));
         }
@@ -299,7 +318,7 @@ function summarizeArgs(args: unknown, depth = 0): unknown {
   return Object.fromEntries(Object.entries(args).slice(0, 30).map(([k, v]) => [k, summarizeArgs(v, depth + 1)]));
 }
 
-function platformTools<E extends PlatformBindings>(opts: { telemetry?: boolean; jobs?: boolean; events?: boolean }): McpTool<E>[] {
+function platformTools<E extends PlatformBindings>(opts: { telemetry?: boolean; jobs?: boolean; events?: boolean; eventsSql?: boolean }): McpTool<E>[] {
   const list: McpTool<E>[] = [
     defineTool({
       name: "status",
@@ -403,7 +422,11 @@ function platformTools<E extends PlatformBindings>(opts: { telemetry?: boolean; 
       }) as McpTool<E>,
     );
   }
-  if (opts.events) list.push(...(eventTools() as McpTool<E>[]));
+  if (opts.events) {
+    // eventsSql: false leaves out events_sql and sql_schema, for an app whose tables hold other people's details.
+    const sql = opts.eventsSql !== false;
+    list.push(...(eventTools() as McpTool<E>[]).filter((t) => sql || t.descriptor.name === "events_recent"));
+  }
   return list;
 }
 
