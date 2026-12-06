@@ -1,8 +1,8 @@
 # Memory: what agents know about Ian's history, with sources (design, not built)
 
-Status: proposal for Ian's review (2026-12-05). Builds on the event log (`docs/event-log.md`,
-v0.19.0) and the MCP gateway (`docs/mcp-gateway.md`, phase 2 writes in PR 33). Open questions at
-the end.
+Status: agreed with Ian on 2026-12-05 (decisions at the end). Builds on the event log
+(`docs/event-log.md`, v0.19.0) and the MCP gateway (`docs/mcp-gateway.md`, phase 2 writes since
+v0.21.0).
 
 ## Goal
 
@@ -111,28 +111,41 @@ the rest of the system uses (and in `gateway_events_sql`).
 
 Three producers, all writing through the same gateway tools, so they can be swapped:
 
-1. **Nightly memory agent** (the main one). A scheduled Claude Code trigger in the cloud, at
-   4 AM in Ian's time zone, with the gateway connector. Prompt in
-   `packages/gateway/prompts/memory.nightly.md`. Each run:
-   - `memory_runs_start` gets the per-app cursors and the open conflicts;
-   - reads each app's new events with `gateway_events_recent {afterSeq}` (and `<app>_events_sql`
-     or app read tools when it needs context: what item `itm_12` is);
-   - reads the active memories about the same subjects (`memory_search {subject}`);
-   - writes: new facts and preferences; `ended` on facts the events end (dose changed: end the old
-     fact, write the new one); a day summary per app with activity; a week summary on Mondays;
-     patterns only from at least 3 weeks of events; conflicts when the log disagrees with a
-     `stated` memory;
-   - `memory_runs_finish` moves the cursors to the last seq it read. A failed run leaves them,
-     so the next run reads the same events again (writes are idempotent per source event + kind).
-   Why a cloud trigger first: no new queue or token, it uses the same tools any session uses, and
-   it runs whether or not the Mac is up. Later it can move to the Mac worker (subscription instead
-   of cloud usage, local files) as a `memory.nightly` job, with no change to the tools.
+1. **Nightly memory job on the Mac(s)** (the main one; Ian, 2026-12-05). The gateway gets the
+   platform job queue (`0006_jobs.sql` as its `0003_jobs.sql`, `createJobRoutes` at
+   `/v1/worker/jobs`, `gw_wkr_` worker tokens) and a cron that enqueues one `memory.nightly`
+   job per local date at 4 AM (dedupe `memory.nightly:<date>`). Any Mac running the memory
+   worker can claim it; the lease makes sure only one does, so a second Mac is a spare, not a
+   duplicate. The worker is generic platform code (`@platform/gateway/memoryWorker`, on
+   `@platform/worker`'s `createWorker` + `runClaude`, the Claude subscription, no API key);
+   personal-gateway holds a small `worker/` package that installs the Agent SDK, its `.env` and
+   the LaunchAgent. Each run:
+   - the worker (not Claude) asks the gateway for the run context
+     (`GET /v1/memory/context`: per-app cursors, open conflicts, Ian's `stated` memories and the
+     "do not remember" notes) and each app's new events (`GET /v1/memory/events?app=&afterSeq=`,
+     read over the bindings, 2,000 at most per app per run, oldest first), plus the active
+     memories about the subjects those events touch, and writes them as files in the job folder;
+   - Claude (Read and Write only: no web, no MCP, no shell; the worker token never reaches it)
+     reads the files and writes `out/memories.json`: new memories with their sources, `end`s on
+     facts the events end (dose changed: end the old fact, write the new one), a day summary per
+     app with activity, a week summary on Mondays, patterns only from at least 3 weeks of events,
+     and conflicts when the log disagrees with a `stated` memory; prompt in
+     `packages/gateway/prompts/memory.nightly.md`;
+   - the worker checks the file against the contract and posts it to
+     `POST /v1/memory/apply {jobId, ops, cursors}`; the gateway checks every source (each cited
+     event must be among the events served for that job or already cited), applies the ops in one
+     D1 batch with the cursor moves, idempotent per job (a retried job re-applies nothing), and
+     the job completes. A failed run moves no cursor, so the next one reads the same events.
+   Why the Mac: it is the subscription, it already runs Ian's jobs, and Claude there works only on
+   files the worker prepared. The cost is that memory waits when no Mac is up; the job stays
+   queued and the next night's run catches up from the cursor.
 2. **Any session, on demand.** When Ian says "remember that ..." or corrects something, the
    session calls `memory_note` / `memory_correct` with his words as the source. Claude should
    offer it ("Shall I remember that?") rather than save silently.
 3. **App agents** (later). The Mac worker's jobs may read memory as context (for example Health's
    research agent knowing why an item was paused) and may write `observed` facts about their own
-   work, through the gateway with a `gw_svc_` token.
+   work, through the gateway with a `gw_svc_` token. The memory worker itself never calls the
+   MCP tools; it uses the gateway's HTTP routes with its worker token.
 
 ## How agents use and correct them (gateway tools)
 
@@ -148,7 +161,9 @@ Read (scope `read`):
   and its chain of supersessions.
 - `memory_sql {sql}`: read-only SQL over the memory tables, same guard as `events_sql`.
 
-Write (scope `memory`, see question 3):
+Write (scope `mcp:memory`, Ian 2026-12-05: its own grant, offered by default on the consent
+page as "Save memories, with their sources", so a connection without `mcp:write` can still save
+a note; `mcp:write` implies it):
 
 - `memory_write {kind, text, apps, subject?, validFrom, validTo?, confidence, sources}` (agents).
 - `memory_note {text, apps?, subject?, said}` (Ian's words; confidence `stated`, author `owner`).
@@ -176,27 +191,27 @@ Write (scope `memory`, see question 3):
 
 ## Phase 1 (small)
 
-1. Platform (`@platform/gateway`, one release): migration `0002_memory.sql` plus the platform's
-   events table, the `memory/` module with the read tools and `memory_write`, `memory_note`,
-   `memory_correct`, `memory_end`, `memory_retract`, run cursors, conflicts; the source check over
-   the app bindings; tests in workerd (source check, Ian-outranks-agent, supersession chain,
-   `asOf`, idempotent rewrite, read-only `memory_sql`).
-2. personal-gateway: `platform:update`, apply the migration, `MEMORY_ENABLED=1` on staging.
-3. The nightly prompt and the trigger: only `fact` and day `summary` at first, Better Everyday and
-   Health, from seq 0 (about 500 events today).
+1. Platform (`@platform/gateway`, one release): migrations `0002_memory.sql`, `0003_jobs.sql`
+   and `0004_events.sql` (the platform's tables); the `memory/` module: the read tools, the
+   write tools, the `mcp:memory` scope, the source check over the app bindings, the worker routes
+   (`/v1/memory/context`, `/events`, `/apply`), the 4 AM cron; `memoryWorker` and the prompt.
+   Tests in workerd (source check, Ian-outranks-agent, supersession chain, `asOf`, idempotent
+   apply, cursors only move on success, read-only `memory_sql`) and the worker against a fake
+   gateway and a stand-in `query`.
+2. personal-gateway: `platform:update`, apply the migrations on staging, `MEMORY_ENABLED=1`, a
+   `worker/` package; Ian mints a `gw_wkr_` token and installs the LaunchAgent on the Mac (once,
+   like Health's worker).
+3. First runs: only `fact` and day `summary`, Better Everyday and Health, from seq 0.
 4. After a week Ian reads the store (`memory_sql`), corrects what is off, and we decide on
-   `pattern`, `preference`, week summaries and moving the run to the Mac.
+   `pattern`, `preference` and week summaries.
 
 Done when a fresh Claude session, asked "what changed in my stack and my learning this week and
 why", answers from `memory_brief` with sources, and a correction Ian makes survives the next
 nightly run.
 
-## Open questions for Ian
+## Decisions (Ian, 2026-12-05)
 
-1. **Where**: the gateway's D1 (recommended) or per app?
-2. **Who makes them**: a nightly cloud trigger first (recommended), or a Mac worker job from the
-   start?
-3. **Writes on a read-only connection**: a separate `memory` scope so any connected Claude can
-   save a note without the app-write grant of PR 33 (recommended), or memory writes behind `write`?
-4. **Health**: in memory from the first run (recommended, left out of the brief unless asked), or
-   later?
+1. Memories live in the gateway's D1.
+2. The Mac(s) make them: a nightly job on the gateway's own queue, claimed by a memory worker.
+3. Saving a memory is its own scope (`mcp:memory`), separate from app writes.
+4. Health is in memory from the first run; `memory_brief` leaves it out unless asked.
