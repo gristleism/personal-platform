@@ -19,4 +19,6 @@ export * from "./today";
 export * from "./jobs";
 export * from "./schemas";
 export * from "./mcp";
+export * from "./mcpRoutes";
 export * from "./events";
+export * from "./files";

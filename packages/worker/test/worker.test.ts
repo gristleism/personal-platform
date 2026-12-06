@@ -212,3 +212,34 @@ describe("createWorker", () => {
     expect(() => worker(fakeApi([]), { types: ["other"] })).toThrow(/no handler for job type other/);
   });
 });
+
+describe("job files", () => {
+  it("downloads a job's file into the job folder", async () => {
+    const { mkdtemp, readFile } = await import("node:fs/promises");
+    const os = await import("node:os");
+    const path = await import("node:path");
+    const dir = await mkdtemp(path.join(os.tmpdir(), "wk-"));
+    const api = fakeApi([job({ input: { files: ["file_aaaaaaaaaaaaaaaaaaaaaa"] } })], (c) =>
+      c.path.startsWith("/j1/files/file_aaaaaaaaaaaaaaaaaaaaaa?workerId=w1")
+        ? new Response("%PDF-1.7", { headers: { "content-type": "application/pdf" } })
+        : c.path.startsWith("/j1/files/")
+          ? Response.json({ error: "not_found" }, { status: 404 })
+          : null,
+    );
+    let saved: unknown;
+    let refused: unknown;
+    const w = worker(api, {
+      handlers: {
+        summarise: async (_j, ctx) => {
+          saved = await ctx.download("file_aaaaaaaaaaaaaaaaaaaaaa", path.join(dir, "in", "report.pdf"));
+          refused = await ctx.download("file_bbbbbbbbbbbbbbbbbbbbbb", path.join(dir, "in", "x.pdf")).catch((e: Error) => e.message);
+          return { ok: true };
+        },
+      },
+    });
+    expect(await w.runOnce()).toBe(true);
+    expect(saved).toEqual({ path: path.join(dir, "in", "report.pdf"), contentType: "application/pdf", size: 8 });
+    expect(await readFile(path.join(dir, "in", "report.pdf"), "utf8")).toBe("%PDF-1.7");
+    expect(String(refused)).toMatch(/HTTP 404/);
+  });
+});

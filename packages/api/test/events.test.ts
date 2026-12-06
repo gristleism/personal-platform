@@ -322,7 +322,7 @@ describe("MCP event tools", () => {
     });
     const reg = createToolRegistry({ tools: [add], platformTools: { events: true }, events });
     expect(reg.list().map((t) => t.name)).toEqual(["status", "errors", "events_recent", "events_sql", "sql_schema", "note_add"]);
-    const ctx = { env, waitUntil: () => undefined };
+    const ctx = { env: { ...env, MCP_WRITES: "1" } as PlatformBindings, waitUntil: () => undefined };
 
     const wrote = await reg.call("note_add", { text: "x".repeat(300) }, writer, ctx);
     expect(wrote.ok).toBe(true);

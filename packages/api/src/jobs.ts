@@ -18,6 +18,7 @@ import { forbidden, restrictTokenKind } from "./auth";
 import type { PlatformEnv } from "./env";
 import { actorFromAuth, type EventLog } from "./events";
 import { truncate } from "./errors";
+import { fileResponse } from "./files";
 import { nowIso, parse, readJson } from "./lib";
 
 /**
@@ -56,6 +57,24 @@ export interface JobRoutesOptions<K extends string = string> {
    * the worker as the actor. A failed event write is logged, never an error.
    */
   events?: EventLog;
+  /**
+   * A job's files: the worker holding a running job may read the files it
+   * names with `GET /v1/worker/jobs/:id/files/:fileId` (`?workerId=`), nothing
+   * else. `of` lists a job's file ids; default `input.files` when it is an
+   * array of strings (`JobFilesInput`). Unset: that route answers 404.
+   */
+  files?: {
+    bucket: (env: PlatformEnv["Bindings"]) => R2Bucket | undefined;
+    /** Key prefix, as in `createFileRoutes`. Default `files/`. */
+    prefix?: string;
+    of?: (job: Job) => readonly string[];
+  };
+}
+
+/** `input.files` when it is an array of strings, else none. */
+export function jobFileIds(job: Job): string[] {
+  const files = (job.input as { files?: unknown } | null)?.files;
+  return Array.isArray(files) ? files.filter((f): f is string => typeof f === "string") : [];
 }
 
 type JobRow = {
@@ -327,6 +346,15 @@ export function createJobRoutes<K extends string = string>(options: JobRoutesOpt
         if (job || Date.now() + pollIntervalMs > deadline) return c.json({ job });
         await sleep(pollIntervalMs);
       }
+    })
+    .get("/:id/files/:fileId", async (c) => {
+      const files = options.files;
+      const bucket = files?.bucket(c.env);
+      if (!files || !bucket) throw notFound();
+      const job = await heldJob(c.env.DB, c.req.param("id"), c.req.query("workerId") || undefined, true);
+      const fileId = c.req.param("fileId");
+      if (!(files.of ?? jobFileIds)(job).includes(fileId)) throw notFound();
+      return fileResponse(bucket, fileId, undefined, files.prefix);
     })
     .post("/:id/heartbeat", async (c) => {
       const body = parse(HeartbeatRequest, await readJson(c.req));

@@ -42,7 +42,7 @@ native binary, about 400 MB), so apps without a worker never install it.
     throw `new JobError(message)` to fail it for good (`{retry: true}` to
     retry). complete/fail are retried 5 times on network errors and 5xx.
   - `runOnce()`: one claim without long poll; true when it ran a job.
-- `JobContext` `{signal, progress, log}`, `JobHandler`, `OutputSchema`,
+- `JobContext` `{signal, progress, download, log}` (`ctx.download(fileId, dest)` saves one of the job's `input.files` from `createJobRoutes({files})`), `JobHandler`, `OutputSchema`,
   `JobError`, `HttpError`, `Logger`, `jsonLogger` (one JSON line per event),
   `stopSignal(signals?)`, `sleep(ms, signal?)`, `describeIssues`,
   `errorMessage`.

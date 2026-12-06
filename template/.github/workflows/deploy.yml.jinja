@@ -40,7 +40,7 @@ permissions:
 jobs:
   plan:
     name: Plan
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON('["self-hosted","{% endraw %}{{ runner_label }}{% raw %}"]') }}
     outputs:
       enabled: ${{ steps.plan.outputs.enabled }}
       target: ${{ steps.plan.outputs.target }}
@@ -69,7 +69,7 @@ jobs:
     name: Deploy API (${{ needs.plan.outputs.target }})
     needs: plan
     if: needs.plan.outputs.enabled == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON('["self-hosted","{% endraw %}{{ runner_label }}{% raw %}"]') }}
     timeout-minutes: 15
     environment:
       name: ${{ needs.plan.outputs.target }}
@@ -84,8 +84,16 @@ jobs:
       - uses: actions/checkout@v5
         with:
           ref: ${{ inputs.sha || inputs.ref || needs.plan.outputs.sha }}
+      # The self-hosted runners already have Node and pnpm. The Mac mini's home
+      # links pnpm's store to the external drive, which macOS blocks for the
+      # runner: keep it under the runner's own folder.
+      - name: Caches on the internal disk
+        if: runner.environment != 'github-hosted'
+        run: echo "npm_config_store_dir=$RUNNER_WORKSPACE/../_pnpm-store" >> "$GITHUB_ENV"
       - uses: pnpm/action-setup@v4
+        if: runner.environment == 'github-hosted'
       - uses: actions/setup-node@v5
+        if: runner.environment == 'github-hosted'
         with:
           node-version: 22
           cache: pnpm
