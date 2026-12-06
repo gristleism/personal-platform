@@ -221,7 +221,10 @@ nightly run.
   migrations `0002_memory.sql`, `0003_jobs.sql`, `0004_events.sql`.
 - Off unless the gateway's `MEMORY_ENABLED=1`. With it: the `mcp:memory` scope is offered (ticked
   by default), the tools are listed, `/v1/*` answers, and the cron queues the nightly run. An app
-  binding with `privateMemory: true` stays out of `memory_brief` unless asked.
+  binding with `privateMemory: true` stays out of `memory_brief` unless asked. An app binding with
+  `memory: "none"` (an app holding other people's details, such as a CRM) is left out of memory
+  entirely: the memory worker never reads its events (no cursor, not in `/v1/memory/context`),
+  its events cannot be sources, and a memory naming it in `apps` or `subject` is refused.
 - The ops a run may send: `create`, `end`, `supersede` (agents' own memories only), `conflict`,
   `resolve_conflict` (after Ian answered with `memory_conflict_answer`). Refused ops are listed in
   the result and skipped; the rest apply.

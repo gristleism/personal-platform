@@ -37,7 +37,10 @@ export interface MemoryToolsContext {
   db: D1Database;
   federation: Federation;
   caller: McpCaller;
+  /** The apps that keep memories (not those bound with `memory: "none"`). */
   apps: (GatewayAppConfig & { privateMemory?: boolean })[];
+  /** Apps bound with `memory: "none"`: memories naming them are refused. */
+  noMemoryApps?: string[];
   events: EventLog;
   /** The gateway's env, for the event log's time zone. */
   env: Record<string, unknown>;
@@ -100,6 +103,7 @@ export function memoryTools(o: MemoryToolsContext): OwnTool[] {
     db: o.db,
     who: { ...who, client },
     checkEvents: federationEventChecker(o.federation, o.apps, o.caller),
+    noMemoryApps: o.noMemoryApps ?? [],
     event: (input) => o.events.statement(o.db, o.env as never, mcpActor(o.caller), input),
   });
   const owner = () => writer({ author: "owner", mayQuoteOwner: true });

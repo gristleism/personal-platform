@@ -65,6 +65,12 @@ export interface GatewayAppBinding extends GatewayAppConfig {
   binding: string;
   /** Its memories stay out of `memory_brief` unless asked for (Health). */
   privateMemory?: boolean;
+  /**
+   * `"none"`: agent memory never touches this app. The memory worker does not read its events,
+   * it has no cursor, its events cannot be a memory's source, and no memory may name it in
+   * `apps` or `subject` (for an app holding other people's details, such as a CRM). Default `"on"`.
+   */
+  memory?: "on" | "none";
 }
 
 export interface GatewayOptions {
@@ -100,8 +106,11 @@ export function createGateway<E extends GatewayEnv>(options: GatewayOptions) {
   };
 
   const events = createEventLog<never>({ app: "gateway", timeZone: (env) => timeZoneOf(env as GatewayEnv) });
+  const memoryApps = options.apps.filter((a) => a.memory !== "none");
+  const noMemoryApps = options.apps.filter((a) => a.memory === "none").map((a) => a.id);
   const memoryRoutes = createMemoryRoutes({
-    apps: options.apps,
+    apps: memoryApps,
+    noMemoryApps,
     events: events as never,
     federation: (env) => federationFor(env as E),
     timeZone: (env) => timeZoneOf(env as GatewayEnv),
@@ -129,7 +138,7 @@ export function createGateway<E extends GatewayEnv>(options: GatewayOptions) {
         waitUntil: (p) => ctx.waitUntil(p),
         serverInfo: options.serverInfo,
         instructions: options.instructions,
-        ...(memoryOn(env) ? { memory: { apps: options.apps, events: events as never, env: env as unknown as Record<string, unknown> } } : {}),
+        ...(memoryOn(env) ? { memory: { apps: memoryApps, noMemoryApps, events: events as never, env: env as unknown as Record<string, unknown> } } : {}),
       });
     },
   };
