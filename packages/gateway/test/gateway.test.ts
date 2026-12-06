@@ -52,7 +52,7 @@ function twoApps() {
   const be = fakeApp([tool("status"), tool("nav"), tool("today"), tool("topic_pause", "write")], (name) =>
     name === "status" ? ok({ environment: "staging", gitSha: "be1" }) : name === "today" ? ok({ status: "6 min left" }) : ok({ tool: name }),
   );
-  const health = fakeApp([tool("status"), tool("stack")], (name) => (name === "status" ? ok({ environment: "staging", gitSha: "h1" }) : ok({ items: 3 })));
+  const health = fakeApp([tool("status"), { ...tool("stack"), audit: "keys" }], (name) => (name === "status" ? ok({ environment: "staging", gitSha: "h1" }) : ok({ items: 3 })));
   const apps: GatewayApp[] = [
     { id: "better-everyday", prefix: "be", title: "Better Everyday", entrypoint: be.entrypoint },
     { id: "health", prefix: "health", title: "Health", entrypoint: health.entrypoint },
@@ -195,6 +195,13 @@ describe("MCP endpoint", () => {
     ]);
   });
 
+  it("keeps only keys and ids in the audit log for a tool that asks for it", async () => {
+    const { o, sql, settle } = endpoint();
+    await rpc(o, "tools/call", { name: "health_stack", arguments: { itemId: "i_1", note: "private words" } });
+    await settle();
+    expect(sql.prepare("SELECT args FROM mcp_calls").get()).toEqual({ args: JSON.stringify({ itemId: "i_1", note: "<redacted 13 chars>" }) });
+  });
+
   it("answers a refused or unknown tool as a tool error", async () => {
     const { o } = endpoint();
     expect((await rpc(o, "tools/call", { name: "be_topic_pause", arguments: {} })).result).toEqual({
@@ -292,6 +299,11 @@ describe("audit", () => {
     expect(summariseArgs(undefined)).toBeNull();
     expect(summariseArgs({ a: "y".repeat(300) })).toBe(JSON.stringify({ a: `${"y".repeat(200)}…(300)` }));
     expect(JSON.parse(summariseArgs({ list: Array.from({ length: 50 }, (_, i) => i) })!).list).toHaveLength(20);
+  });
+
+  it("keeps only keys and ids for a tool whose descriptor says audit: keys", () => {
+    expect(JSON.parse(summariseArgs({ personId: "p_1", body: "Sam got the job" }, "keys")!)).toEqual({ personId: "p_1", body: "<redacted 15 chars>" });
+    expect(JSON.parse(summariseArgs({ body: "Sam got the job" }, "full")!)).toEqual({ body: "Sam got the job" });
   });
 
   it("prunes rows older than 90 days", async () => {

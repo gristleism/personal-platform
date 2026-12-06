@@ -199,3 +199,45 @@ describe("confirm", () => {
     ).toThrow(/only write tools/);
   });
 });
+
+describe("audit: keys", () => {
+  it("keeps argument text out of the mcp.tool_called event and marks the descriptors", async () => {
+    const { tools, ctx, sql } = setup();
+    const reg = createToolRegistry({ tools, events, audit: "keys" });
+    expect(reg.list().find((t) => t.name === "note_add")).toMatchObject({ audit: "keys" });
+    expect(await reg.call("note_add", { id: "n1", text: "lunch with Sam, moving to Lisbon" }, writer, ctx)).toMatchObject({ ok: true });
+    const payload = JSON.parse((sql.prepare("SELECT payload FROM events WHERE type = 'mcp.tool_called'").get() as { payload: string }).payload);
+    expect(payload).toEqual({ tool: "note_add", args: { id: "n1", text: "<redacted 32 chars>" } });
+  });
+
+  it("is per tool and defaults to full", async () => {
+    const { tools, ctx, sql } = setup();
+    const secret = defineTool({
+      name: "note_secret",
+      title: "Secret note",
+      description: "Adds a note, audited by keys.",
+      access: "write",
+      audit: "keys",
+      input: z.object({ id: z.string(), text: z.string() }),
+      run: (c, q) => setup().api.write(c, "POST", "/v1/notes", q),
+    });
+    const reg = createToolRegistry({ tools: [...tools, secret], events });
+    expect(reg.list().find((t) => t.name === "note_add")!.audit).toBeUndefined();
+    expect(reg.list().find((t) => t.name === "note_secret")!.audit).toBe("keys");
+    await reg.call("note_add", { id: "n1", text: "plain" }, writer, ctx);
+    const payload = JSON.parse((sql.prepare("SELECT payload FROM events WHERE type = 'mcp.tool_called'").get() as { payload: string }).payload);
+    expect(payload.args).toEqual({ id: "n1", text: "plain" });
+  });
+});
+
+describe("platformTools.eventsSql", () => {
+  it("false leaves out events_sql and sql_schema but keeps events_recent", () => {
+    const names = (eventsSql?: boolean) =>
+      createToolRegistry({ tools: [], platformTools: { events: true, eventsSql } })
+        .list()
+        .map((t) => t.name)
+        .filter((n) => n.startsWith("events") || n === "sql_schema");
+    expect(names()).toEqual(["events_recent", "events_sql", "sql_schema"]);
+    expect(names(false)).toEqual(["events_recent"]);
+  });
+});

@@ -1,5 +1,5 @@
 import { createMcpHandler, Server } from "@modelcontextprotocol/server";
-import { MCP_RESULT_MAX_CHARS, type McpCaller, type McpToolDescriptor, type McpToolResult } from "@platform/contracts";
+import { MCP_RESULT_MAX_CHARS, type McpAuditArgs, type McpCaller, type McpToolDescriptor, type McpToolResult } from "@platform/contracts";
 import { recentCalls, recordCall } from "./audit";
 import type { EventLog } from "@platform/api";
 import type { Federation, GatewayAppConfig } from "./federation";
@@ -219,6 +219,7 @@ export async function handleMcpRequest(request: Request, o: McpRequestOptions): 
       let result: McpToolResult;
       let app: string | null = null;
       let access: "read" | "write" | null = null;
+      let audit: McpAuditArgs | undefined;
       if (mine && !allowedTool(mine, o.caller.scopes)) {
         access = mine.descriptor.access;
         result = { ok: false, error: { code: "forbidden", message: `${name} needs the ${mine.scope} scope: reconnect and allow it.` } };
@@ -242,8 +243,9 @@ export async function handleMcpRequest(request: Request, o: McpRequestOptions): 
         result = out.result;
         app = out.tool?.app ?? null;
         access = out.tool?.access ?? null;
+        audit = out.tool?.audit;
       }
-      o.waitUntil(recordCall(o.db, { caller: o.caller, tool: name, app, access, args, result, ms: Date.now() - started }));
+      o.waitUntil(recordCall(o.db, { caller: o.caller, tool: name, app, access, args, audit, result, ms: Date.now() - started }));
       console.log(
         JSON.stringify({ msg: "mcp_call", tool: name, app, ok: result.ok, error: result.ok ? undefined : result.error.code, ms: Date.now() - started }),
       );
