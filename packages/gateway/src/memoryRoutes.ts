@@ -41,7 +41,10 @@ export const MEMORY_SYSTEM_CALLER: McpCaller = { userId: "gateway", clientId: "g
 export const MEMORY_EVENTS_PAGE = 200;
 
 export interface MemoryRoutesOptions {
+  /** The apps whose events the memory worker reads (not those bound with `memory: "none"`). */
   apps: GatewayAppConfig[];
+  /** Apps bound with `memory: "none"`: memories naming them are refused. */
+  noMemoryApps?: string[];
   events: EventLog;
   federation(env: unknown): Federation;
   timeZone(env: unknown): string;
@@ -110,6 +113,7 @@ export function createMemoryRoutes(o: MemoryRoutesOptions) {
         db: c.env.DB,
         who: { author: `agent:job:${req.jobId}`, model: req.model ?? null, client: "memory worker", jobId: req.jobId, mayQuoteOwner: false },
         checkEvents: federationEventChecker(o.federation(c.env), o.apps, MEMORY_SYSTEM_CALLER),
+        noMemoryApps: o.noMemoryApps ?? [],
         event: (input) => o.events.forRequest(c, input),
       },
       req,

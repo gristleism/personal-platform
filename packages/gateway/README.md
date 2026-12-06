@@ -64,7 +64,8 @@ Copy `migrations/` (the audit log, memory, the job queue and the event log) into
   `memory_correct`, `memory_end`, `memory_retract`, `memory_conflict_answer` (scope
   `mcp:memory`, or `mcp:write`). Every source is checked: cited events must exist in their app's
   log (asked with the app's `events_sql`). Apps with `privateMemory: true` stay out of
-  `memory_brief` unless named. The nightly run: the cron queues `memory.nightly` once per local
+  `memory_brief` unless named; apps with `memory: "none"` are out of memory entirely (events
+  never read, memories naming them refused). The nightly run: the cron queues `memory.nightly` once per local
   date from 4 AM on the gateway's own job queue; the memory worker on the Mac claims it with a
   `gw_wkr_` token (mint the first token, `gw_dev_`, with `POST /v1/auth/tokens` and the setup
   token, then the worker's with it, `{"name": "Mac mini memory", "kind": "worker"}`), reads

@@ -97,6 +97,20 @@ describe("memory store", () => {
     expect((await searchMemories(db, { asOf: "2026-11-25", limit: 10 })).map((m) => m.text)).toEqual(["Ian takes 200 mg magnesium."]);
   });
 
+  it("refuses memories naming an app bound with memory none", async () => {
+    const { db } = sqliteD1();
+    const c = { ...ctx(db, ownerWho), noMemoryApps: ["epistolary"] };
+    const crm = { sources: [{ said: "Sam is moving to Lisbon" }], confidence: "stated" as const };
+    await expect(applyOne(c, { op: "create", memory: fact("Sam is moving.", { ...crm, apps: ["epistolary"], subject: undefined }) })).rejects.toThrow(
+      /epistolary keeps no memories/,
+    );
+    await expect(
+      applyOne(c, { op: "create", memory: fact("Sam is moving.", { ...crm, apps: ["health"], subject: { app: "epistolary", type: "person", id: "p1" } }) }),
+    ).rejects.toThrow(/epistolary keeps no memories/);
+    const ok = await applyOne(c, { op: "create", memory: fact("Ian takes magnesium.") });
+    expect((await getMemory(db, ok))!.status).toBe("active");
+  });
+
   it("lets only Ian change what Ian said", async () => {
     const { db } = sqliteD1();
     const mine = await applyOne(ctx(db, ownerWho), {

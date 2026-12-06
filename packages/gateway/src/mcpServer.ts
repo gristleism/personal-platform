@@ -22,7 +22,7 @@ export interface McpRequestOptions {
   /** Text the client shows the model about this server. */
   instructions?: string;
   /** The memory tools (docs/memory.md), when memory is on. */
-  memory?: { apps: (GatewayAppConfig & { privateMemory?: boolean })[]; events: EventLog; env: Record<string, unknown> };
+  memory?: { apps: (GatewayAppConfig & { privateMemory?: boolean })[]; noMemoryApps?: string[]; events: EventLog; env: Record<string, unknown> };
 }
 
 const DEFAULT_INSTRUCTIONS =

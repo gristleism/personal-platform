@@ -368,6 +368,15 @@ export interface WriteContext {
   checkEvents: EventChecker;
   event: EventStatement;
   now?: number;
+  /** Apps bound with `memory: "none"`: no memory may name them in `apps` or `subject` (their sources are refused as unknown apps). */
+  noMemoryApps?: string[];
+}
+
+function refuseNoMemoryApps(c: WriteContext, m: MemoryInput): void {
+  const none = new Set(c.noMemoryApps ?? []);
+  if (!none.size) return;
+  const named = [...(m.apps ?? []), ...(m.subject ? [m.subject.app] : [])].filter((a) => none.has(a));
+  if (named.length) throw new MemoryRefused(`${[...new Set(named)].join(", ")} keeps no memories; save that in the app itself.`);
 }
 
 /** A memory a non-owner wants to change: it must be active and, for an agent, not Ian's. */
@@ -387,6 +396,7 @@ async function opStatements(c: WriteContext, op: MemoryOp, now: number): Promise
   switch (op.op) {
     case "create": {
       const m = MemoryInput.parse(op.memory);
+      refuseNoMemoryApps(c, m);
       if (m.confidence === "stated" && !c.who.mayQuoteOwner) throw new MemoryRefused("Only Ian's words make a stated memory.");
       await checkSources(db, m.sources, c.who, c.checkEvents);
       const id = `mem_${ulid(now)}`;
@@ -399,6 +409,7 @@ async function opStatements(c: WriteContext, op: MemoryOp, now: number): Promise
     case "supersede": {
       await target(c, op.id, "superseded");
       const m = MemoryInput.parse(op.memory);
+      refuseNoMemoryApps(c, m);
       if (m.confidence === "stated" && !c.who.mayQuoteOwner) throw new MemoryRefused("Only Ian's words make a stated memory.");
       await checkSources(db, m.sources, c.who, c.checkEvents);
       const id = `mem_${ulid(now)}`;
