@@ -114,15 +114,15 @@ Three producers, all writing through the same gateway tools, so they can be swap
 1. **Nightly memory job on the Mac(s)** (the main one; Ian, 2026-12-05). The gateway gets the
    platform job queue (`0006_jobs.sql` as its `0003_jobs.sql`, `createJobRoutes` at
    `/v1/worker/jobs`, `gw_wkr_` worker tokens) and a cron that enqueues one `memory.nightly`
-   job per local date at 4 AM (dedupe `memory.nightly:<date>`). Any Mac running the memory
+   job per local date from 4 AM (an hourly cron; a date that had a run gets none). Any Mac running the memory
    worker can claim it; the lease makes sure only one does, so a second Mac is a spare, not a
    duplicate. The worker is generic platform code (`@platform/gateway/memoryWorker`, on
    `@platform/worker`'s `createWorker` + `runClaude`, the Claude subscription, no API key);
    personal-gateway holds a small `worker/` package that installs the Agent SDK, its `.env` and
    the LaunchAgent. Each run:
    - the worker (not Claude) asks the gateway for the run context
-     (`GET /v1/memory/context`: per-app cursors, open conflicts, Ian's `stated` memories and the
-     "do not remember" notes) and each app's new events (`GET /v1/memory/events?app=&afterSeq=`,
+     (`GET /v1/memory/context`: per-app cursors, open conflicts and every active memory, Ian's
+     `stated` ones and "do not remember" notes among them) and each app's new events (`GET /v1/memory/events?app=&afterSeq=`,
      read over the bindings, 2,000 at most per app per run, oldest first), plus the active
      memories about the subjects those events touch, and writes them as files in the job folder;
    - Claude (Read and Write only: no web, no MCP, no shell; the worker token never reaches it)
@@ -133,7 +133,7 @@ Three producers, all writing through the same gateway tools, so they can be swap
      `packages/gateway/prompts/memory.nightly.md`;
    - the worker checks the file against the contract and posts it to
      `POST /v1/memory/apply {jobId, ops, cursors}`; the gateway checks every source (each cited
-     event must be among the events served for that job or already cited), applies the ops in one
+     event must exist in its app's log, asked over the binding), applies the ops in one
      D1 batch with the cursor moves, idempotent per job (a retried job re-applies nothing), and
      the job completes. A failed run moves no cursor, so the next one reads the same events.
    Why the Mac: it is the subscription, it already runs Ian's jobs, and Claude there works only on
@@ -208,6 +208,23 @@ a note; `mcp:write` implies it):
 Done when a fresh Claude session, asked "what changed in my stack and my learning this week and
 why", answers from `memory_brief` with sources, and a correction Ian makes survives the next
 nightly run.
+
+## As built (phase 1, v0.24.0)
+
+- Contract `@platform/contracts` `memory.ts` (`MCP_MEMORY_SCOPE`, `Memory`, `MemoryInput`,
+  `MemorySource`, `MemoryOp`, `MemoryContext`, `MemoryApplyRequest`/`Result`, ...).
+- `@platform/gateway`: `src/memory.ts` (the store and its rules), `src/memoryTools.ts` (the ten
+  tools; `memory_sql` reads only the memory tables), `src/memoryRoutes.ts` (tokens `gw_dev_`,
+  `gw_svc_`, `gw_wkr_` with the platform token kit, the job queue at `/v1/jobs` and
+  `/v1/worker/jobs`, `/v1/memory/context|events|apply`, `enqueueMemoryRun`),
+  `src/memoryWorker.ts` (`createMemoryJob`, `runMemoryWorker`), `prompts/memory.nightly.md`,
+  migrations `0002_memory.sql`, `0003_jobs.sql`, `0004_events.sql`.
+- Off unless the gateway's `MEMORY_ENABLED=1`. With it: the `mcp:memory` scope is offered (ticked
+  by default), the tools are listed, `/v1/*` answers, and the cron queues the nightly run. An app
+  binding with `privateMemory: true` stays out of `memory_brief` unless asked.
+- The ops a run may send: `create`, `end`, `supersede` (agents' own memories only), `conflict`,
+  `resolve_conflict` (after Ian answered with `memory_conflict_answer`). Refused ops are listed in
+  the result and skipped; the rest apply.
 
 ## Decisions (Ian, 2026-12-05)
 

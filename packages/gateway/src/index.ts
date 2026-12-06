@@ -7,3 +7,6 @@ export * from "./audit";
 export * from "./federation";
 export * from "./github";
 export * from "./mcpServer";
+export * from "./memory";
+export * from "./memoryTools";
+export * from "./memoryRoutes";

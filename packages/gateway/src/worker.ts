@@ -6,7 +6,8 @@ import {
   type OAuthHelpers,
   type OAuthResourceContext,
 } from "@cloudflare/workers-oauth-provider";
-import { MCP_READ_SCOPE, MCP_WRITE_SCOPE, type McpAppEntrypoint, type McpCaller } from "@platform/contracts";
+import { MCP_MEMORY_SCOPE, MCP_READ_SCOPE, MCP_WRITE_SCOPE, type McpAppEntrypoint, type McpCaller } from "@platform/contracts";
+import { createEventLog } from "@platform/api";
 import { pruneAuditStatement } from "./audit";
 import { createFederation, type Federation, type GatewayAppConfig } from "./federation";
 import {
@@ -21,6 +22,7 @@ import {
   s256,
 } from "./github";
 import { handleMcpRequest } from "./mcpServer";
+import { createMemoryRoutes, enqueueMemoryRun } from "./memoryRoutes";
 
 /**
  * The gateway Worker (`docs/mcp-gateway.md`): one OAuth authorization server
@@ -48,6 +50,12 @@ export interface GatewayEnv {
   MCP_ENABLED?: string;
   /** Kill switch for writes: unless "1", grants never carry mcp:write. */
   MCP_WRITES?: string;
+  /** Memory (docs/memory.md): "1" turns on the memory tools, the mcp:memory scope, the worker routes and the nightly run. */
+  MEMORY_ENABLED?: string;
+  /** The owner's time zone (local dates of memories and events). Default America/New_York. */
+  TIME_ZONE?: string;
+  /** Mints the first gateway token (`POST /v1/auth/tokens`) while no device token exists. A Worker secret. */
+  OWNER_SETUP_TOKEN?: string;
   /** Optional Workers rate limiting binding (key = user id). */
   MCP_RATE_LIMITER?: { limit(o: { key: string }): Promise<{ success: boolean }> };
 }
@@ -55,6 +63,8 @@ export interface GatewayEnv {
 export interface GatewayAppBinding extends GatewayAppConfig {
   /** Name of the service binding (to the app's `McpEntrypoint`) in the gateway's wrangler config. */
   binding: string;
+  /** Its memories stay out of `memory_brief` unless asked for (Health). */
+  privateMemory?: boolean;
 }
 
 export interface GatewayOptions {
@@ -67,6 +77,8 @@ type Props = { userId: string; githubLogin: string; clientName?: string };
 
 const off = (v: string | undefined) => v === "0" || v === "false";
 const writesOn = (env: GatewayEnv) => env.MCP_WRITES === "1";
+const memoryOn = (env: GatewayEnv) => env.MEMORY_ENABLED === "1";
+const timeZoneOf = (env: GatewayEnv) => env.TIME_ZONE || "America/New_York";
 const html = (body: string, status = 200, headers = new Headers()) => {
   headers.set("content-type", "text/html; charset=utf-8");
   headers.set("cache-control", "no-store");
@@ -87,10 +99,18 @@ export function createGateway<E extends GatewayEnv>(options: GatewayOptions) {
     return f;
   };
 
+  const events = createEventLog<never>({ app: "gateway", timeZone: (env) => timeZoneOf(env as GatewayEnv) });
+  const memoryRoutes = createMemoryRoutes({
+    apps: options.apps,
+    events: events as never,
+    federation: (env) => federationFor(env as E),
+    timeZone: (env) => timeZoneOf(env as GatewayEnv),
+  });
+
   const mcpApi = {
     async fetch(request: Request, env: E, ctx: OAuthResourceContext<Props>): Promise<Response> {
       if (off(env.MCP_ENABLED)) return Response.json({ error: "disabled" }, { status: 503 });
-      const scopes = ctx.auth.scope.filter((s) => s !== MCP_WRITE_SCOPE || writesOn(env));
+      const scopes = ctx.auth.scope.filter((s) => (s !== MCP_WRITE_SCOPE || writesOn(env)) && (s !== MCP_MEMORY_SCOPE || memoryOn(env)));
       if (!scopes.includes(MCP_READ_SCOPE)) return Response.json({ error: "insufficient_scope" }, { status: 403 });
       if (env.MCP_RATE_LIMITER) {
         const { success } = await env.MCP_RATE_LIMITER.limit({ key: ctx.props.userId });
@@ -109,6 +129,7 @@ export function createGateway<E extends GatewayEnv>(options: GatewayOptions) {
         waitUntil: (p) => ctx.waitUntil(p),
         serverInfo: options.serverInfo,
         instructions: options.instructions,
+        ...(memoryOn(env) ? { memory: { apps: options.apps, events: events as never, env: env as unknown as Record<string, unknown> } } : {}),
       });
     },
   };
@@ -118,6 +139,10 @@ export function createGateway<E extends GatewayEnv>(options: GatewayOptions) {
       const url = new URL(request.url);
       if (url.pathname === "/health") {
         return Response.json({ ok: true, version: env.GIT_SHA || "unknown", environment: env.ENVIRONMENT });
+      }
+      if (url.pathname.startsWith("/v1/")) {
+        if (!memoryOn(env)) return Response.json({ error: "not_found" }, { status: 404 });
+        return memoryRoutes.app.fetch(request, env, _ctx);
       }
       if (url.pathname === "/") return html(messagePage("Personal gateway", "MCP endpoint: /mcp. Add it to Claude as a custom connector."));
       const oauth = env.OAUTH_PROVIDER!;
@@ -135,7 +160,11 @@ export function createGateway<E extends GatewayEnv>(options: GatewayOptions) {
     },
   };
 
-  const offeredScopes = (env: E) => (writesOn(env) ? [MCP_READ_SCOPE, MCP_WRITE_SCOPE] : [MCP_READ_SCOPE]);
+  const offeredScopes = (env: E) => [
+    MCP_READ_SCOPE,
+    ...(memoryOn(env) ? [MCP_MEMORY_SCOPE] : []),
+    ...(writesOn(env) ? [MCP_WRITE_SCOPE] : []),
+  ];
 
   async function showConsent(request: Request, env: E, oauth: OAuthHelpers) {
     const authRequest = await oauth.parseAuthRequest(request);
@@ -211,7 +240,7 @@ export function createGateway<E extends GatewayEnv>(options: GatewayOptions) {
         tokenEndpoint: "/oauth/token",
         clientRegistrationEndpoint: "/oauth/register",
         clientIdMetadataDocumentEnabled: true,
-        scopesSupported: [MCP_READ_SCOPE, MCP_WRITE_SCOPE, "offline_access"],
+        scopesSupported: [MCP_READ_SCOPE, MCP_MEMORY_SCOPE, MCP_WRITE_SCOPE, "offline_access"],
         requiredScopes: [MCP_READ_SCOPE],
         resourceMetadata: { resource: `${base}/mcp`, authorization_servers: [base], resource_name: "Personal apps" },
         // A grant lives while it is used: 30 days idle, then sign in again.
@@ -228,6 +257,10 @@ export function createGateway<E extends GatewayEnv>(options: GatewayOptions) {
     },
     async scheduled(_controller: ScheduledController, env: E, _ctx: ExecutionContext) {
       await pruneAuditStatement(env.DB).run();
+      if (memoryOn(env)) {
+        const jobId = await enqueueMemoryRun(env.DB, timeZoneOf(env));
+        if (jobId) console.log(JSON.stringify({ msg: "memory_run_queued", jobId }));
+      }
     },
   } satisfies ExportedHandler<E>;
 }

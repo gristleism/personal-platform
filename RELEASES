@@ -24,3 +24,4 @@ v0.20.0  Mobile release: no daily build cap; a native change waits for the owner
 v0.21.0  MCP writes: @platform/api createRouteCaller (app routes in process with a method/path allow list, MCP caller as the actor), write tools need events + MCP_WRITES=1, 30 writes/hour cap, confirm previews
 v0.22.0  Private files: @platform/api createFileRoutes (R2, /v1/files), job files for the worker holding a job, @platform/worker ctx.download
 v0.23.0  Self-hosted runners only: Deploy, Deploy result and Heartbeat run on the app's runner label; merge-when-green never falls back to GitHub-hosted unless ci.fallbackRunner is set (default none)
+v0.24.0  Agent memory (docs/memory.md): @platform/contracts memory.ts; @platform/gateway memory store, memory_* tools and the mcp:memory scope, the gateway job queue + /v1/memory routes for the Mac, memoryWorker + prompt, nightly cron (MEMORY_ENABLED=1)
