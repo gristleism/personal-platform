@@ -88,6 +88,7 @@ export const escapeHtml = (value: string) => value.replace(/[&<>"']/g, (c) => `&
 const SCOPE_WORDS: Record<string, string> = {
   "mcp:read": "Read your apps' data",
   "mcp:write": "Change your apps' data (queue jobs, add items, pause topics); never delete",
+  "mcp:memory": "Save memories about your history, with their sources",
   offline_access: "Stay connected (refresh tokens)",
 };
 
@@ -121,7 +122,7 @@ export function consentPage(facts: ConsentFacts, handle: string, offered: string
   const requested = new Set(facts.scope.length ? facts.scope : ["mcp:read"]);
   const boxes = offered
     .map((s) => {
-      const checked = requested.has(s) ? " checked" : "";
+      const checked = requested.has(s) || s === "mcp:memory" ? " checked" : "";
       return `<label><input type="checkbox" name="scope" value="${escapeHtml(s)}"${checked}> ${escapeHtml(SCOPE_WORDS[s] ?? s)}</label>`;
     })
     .join("");

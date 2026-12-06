@@ -32,7 +32,7 @@ export default createGateway({
 // secret: GITHUB_CLIENT_SECRET
 ```
 
-Copy `migrations/0001_mcp_calls.sql` (the audit log) into the gateway repo's migrations.
+Copy `migrations/` (the audit log, memory, the job queue and the event log) into the gateway repo's migrations.
 
 ## What it does
 
@@ -58,6 +58,38 @@ Copy `migrations/0001_mcp_calls.sql` (the audit log) into the gateway repo's mig
 - **Kill switches**: `MCP_ENABLED=0` answers 503 on `/mcp`; each app has its own `MCP_ENABLED`.
   Optional `MCP_RATE_LIMITER` (a Workers rate limiting binding) limits calls per user.
 - `/health` answers `{ok, version, environment}`.
+- **Memory** (`docs/memory.md`; on with `MEMORY_ENABLED=1`, plus `TIME_ZONE` and the secret
+  `OWNER_SETUP_TOKEN`; the cron must run hourly, e.g. `"17 * * * *"`): tools `memory_brief`,
+  `memory_search`, `memory_get`, `memory_sql` (read) and `memory_note`, `memory_write`,
+  `memory_correct`, `memory_end`, `memory_retract`, `memory_conflict_answer` (scope
+  `mcp:memory`, or `mcp:write`). Every source is checked: cited events must exist in their app's
+  log (asked with the app's `events_sql`). Apps with `privateMemory: true` stay out of
+  `memory_brief` unless named. The nightly run: the cron queues `memory.nightly` once per local
+  date from 4 AM on the gateway's own job queue; the memory worker on the Mac claims it with a
+  `gw_wkr_` token (mint the first token, `gw_dev_`, with `POST /v1/auth/tokens` and the setup
+  token, then the worker's with it, `{"name": "Mac mini memory", "kind": "worker"}`), reads
+  `/v1/memory/context` and `/v1/memory/events`, runs Claude (Read, Write, Glob, Grep only) and posts
+  `/v1/memory/apply`.
+
+## The memory worker (Mac)
+
+```ts
+// worker/src/main.ts in the gateway repo (its package installs @anthropic-ai/claude-agent-sdk)
+import { query } from "@anthropic-ai/claude-agent-sdk";
+import { runMemoryWorker } from "@platform/gateway/memoryWorker";
+
+const result = await runMemoryWorker({
+  gatewayUrl: process.env.GATEWAY_URL!,
+  token: process.env.MEMORY_WORKER_TOKEN!,
+  workerId: process.env.WORKER_ID ?? "mac-mini",
+  jobsDir: process.env.JOBS_DIR!,
+  query,
+});
+process.exit(0); // "updated" or "stopped": launchd starts it again
+```
+
+Phase 1 writes only `fact` and `summary` (`kinds` widens it). Install with
+`platform-install-launchagent` like an app's worker.
 
 ## Exports
 
@@ -65,7 +97,9 @@ Copy `migrations/0001_mcp_calls.sql` (the audit log) into the gateway repo's mig
 `pruneAuditStatement`, `summariseArgs`, the GitHub helpers (`githubAuthorizeUrl`,
 `exchangeGithubCode`, `fetchGithubUser`, `isOwner`, `gatewayUserId`, `s256`, `consentPage`).
 `./worker`: `createGateway(options)` and `GatewayEnv` (imports `cloudflare:workers` through the
-OAuth library).
+OAuth library). `./memoryWorker` (Node): `createMemoryJob`, `runMemoryWorker`, `memoryPrompt`.
+Also at `.`: the memory store (`applyRun`, `applyOne`, `searchMemories`, `memoryBrief`, ...),
+`memoryTools`, `createMemoryRoutes`, `enqueueMemoryRun`.
 
 ## Checks
 
